@@ -1,0 +1,15 @@
+{
+  "name": "opusmith",
+  "version": "0.1.0",
+  "description": "Craft music, not just generate it. Local, editable multitrack music production.",
+  "author": {"name": "Opusmith contributors"},
+  "license": "MIT",
+  "skills": "./skills/",
+  "requires_local_executor": true,
+  "interface": {
+    "displayName": "Opusmith",
+    "shortDescription": "Craft music, not just generate it.",
+    "developerName": "Opusmith contributors",
+    "category": "Productivity"
+  }
+}

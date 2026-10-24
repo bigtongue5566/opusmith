@@ -1,0 +1,214 @@
+{
+  "master": {
+    "duration_seconds": 94.42857142857143,
+    "sample_rate": 44100,
+    "channels": 2,
+    "finite": true,
+    "non_silent": true,
+    "rms_dbfs": -16.018133490364836,
+    "sample_peak_dbfs": -1.0055280618641174,
+    "estimated_true_peak_dbfs": -1.0000002900227403,
+    "integrated_lufs": -15.441667849476563,
+    "clipped_samples": 0,
+    "dc_offset": [
+      3.986743467976339e-05,
+      4.007000825367868e-05
+    ],
+    "stereo_correlation": 0.9862326304572268,
+    "mid_rms_dbfs": -16.048144822836274,
+    "side_rms_dbfs": -37.63817551026826,
+    "active_fraction": 0.9873015873015873,
+    "subjective_listening": "未進行；訊號分析不能代替聆聽。"
+  },
+  "tracks": [
+    {
+      "id": "kick",
+      "notes": 144,
+      "peak_dbfs": -13.209858079844397,
+      "rms_dbfs": -25.81773556251362,
+      "frames": 4164300,
+      "effects": {
+        "highpass_hz": 25.0,
+        "lowpass_hz": 18000.0,
+        "compressor_db": -18.0,
+        "ratio": 2.0,
+        "delay_seconds": 0.375,
+        "delay_mix": 0.0,
+        "reverb_mix": 0.0,
+        "reverb_size": 0.5,
+        "sidechain_from": null,
+        "duck_db": 0.0,
+        "duck_release": 0.18
+      }
+    },
+    {
+      "id": "snare",
+      "notes": 64,
+      "peak_dbfs": -20.214290574938726,
+      "rms_dbfs": -45.29258465822867,
+      "frames": 4164300,
+      "effects": {
+        "highpass_hz": 25.0,
+        "lowpass_hz": 18000.0,
+        "compressor_db": -18.0,
+        "ratio": 2.0,
+        "delay_seconds": 0.375,
+        "delay_mix": 0.0,
+        "reverb_mix": 0.0,
+        "reverb_size": 0.5,
+        "sidechain_from": null,
+        "duck_db": 0.0,
+        "duck_release": 0.18
+      }
+    },
+    {
+      "id": "hat",
+      "notes": 128,
+      "peak_dbfs": -31.602493200658284,
+      "rms_dbfs": -58.90858322149535,
+      "frames": 4164300,
+      "effects": {
+        "highpass_hz": 25.0,
+        "lowpass_hz": 18000.0,
+        "compressor_db": -18.0,
+        "ratio": 2.0,
+        "delay_seconds": 0.375,
+        "delay_mix": 0.0,
+        "reverb_mix": 0.0,
+        "reverb_size": 0.5,
+        "sidechain_from": null,
+        "duck_db": 0.0,
+        "duck_release": 0.18
+      }
+    },
+    {
+      "id": "bass",
+      "notes": 140,
+      "peak_dbfs": -17.76753813854969,
+      "rms_dbfs": -39.82599793227494,
+      "frames": 4164300,
+      "effects": {
+        "highpass_hz": 28.0,
+        "lowpass_hz": 18000.0,
+        "compressor_db": -18.0,
+        "ratio": 2.0,
+        "delay_seconds": 0.375,
+        "delay_mix": 0.0,
+        "reverb_mix": 0.0,
+        "reverb_size": 0.5,
+        "sidechain_from": "kick",
+        "duck_db": 5.0,
+        "duck_release": 0.18
+      }
+    },
+    {
+      "id": "chords",
+      "notes": 96,
+      "peak_dbfs": -27.30165958878044,
+      "rms_dbfs": -45.32565729391257,
+      "frames": 4164300,
+      "effects": {
+        "highpass_hz": 150.0,
+        "lowpass_hz": 18000.0,
+        "compressor_db": -18.0,
+        "ratio": 2.0,
+        "delay_seconds": 0.375,
+        "delay_mix": 0.12,
+        "reverb_mix": 0.19,
+        "reverb_size": 0.5,
+        "sidechain_from": "kick",
+        "duck_db": 4.0,
+        "duck_release": 0.18
+      }
+    },
+    {
+      "id": "theme",
+      "notes": 104,
+      "peak_dbfs": -21.161907252780217,
+      "rms_dbfs": -40.79208182249798,
+      "frames": 4164300,
+      "effects": {
+        "highpass_hz": 150.0,
+        "lowpass_hz": 18000.0,
+        "compressor_db": -18.0,
+        "ratio": 2.0,
+        "delay_seconds": 0.375,
+        "delay_mix": 0.12,
+        "reverb_mix": 0.19,
+        "reverb_size": 0.5,
+        "sidechain_from": "kick",
+        "duck_db": 4.0,
+        "duck_release": 0.18
+      }
+    },
+    {
+      "id": "arp",
+      "notes": 169,
+      "peak_dbfs": -19.219811765930455,
+      "rms_dbfs": -37.25809180505828,
+      "frames": 4164300,
+      "effects": {
+        "highpass_hz": 150.0,
+        "lowpass_hz": 18000.0,
+        "compressor_db": -18.0,
+        "ratio": 2.0,
+        "delay_seconds": 0.375,
+        "delay_mix": 0.12,
+        "reverb_mix": 0.19,
+        "reverb_size": 0.5,
+        "sidechain_from": "kick",
+        "duck_db": 4.0,
+        "duck_release": 0.18
+      }
+    },
+    {
+      "id": "air",
+      "notes": 3,
+      "peak_dbfs": -40.11181290062204,
+      "rms_dbfs": -68.92743235641683,
+      "frames": 4164300,
+      "effects": {
+        "highpass_hz": 25.0,
+        "lowpass_hz": 18000.0,
+        "compressor_db": -18.0,
+        "ratio": 2.0,
+        "delay_seconds": 0.375,
+        "delay_mix": 0.0,
+        "reverb_mix": 0.0,
+        "reverb_size": 0.5,
+        "sidechain_from": null,
+        "duck_db": 0.0,
+        "duck_release": 0.18
+      }
+    }
+  ],
+  "mastering": {
+    "method": "LUFS 量測後施加固定增益，以 4 倍過取樣峰值限制增益，無動態 limiter。",
+    "target_lufs": -14.0,
+    "ceiling_dbfs": -1.0,
+    "gain_db": 9.16395760479491,
+    "target_attained": false
+  },
+  "dependencies": {
+    "opusmith": "0.1.0",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "mido": "1.3.3",
+    "soundfile": "0.14.0",
+    "pedalboard": "0.9.26",
+    "pyloudnorm": "0.2.0"
+  },
+  "sha256": {
+    "master.mp3": "e70f72bbeb67f66c11536a7b4af5e8af3de91e3166080efa160a12bf226f924e",
+    "master.wav": "03e4fbfa322046d365bc74a5477e311834e87bcf5629203458809dbab75d1e6e",
+    "premaster.wav": "1bcf68f9dd40db6e12b63b62d0e2ced9b26feec290b4b7daab5a98558dd8d5cb",
+    "stems/air.flac": "502815098e52b238152154928169da9580573cc2cc412a824bf2ac891c2dc8f3",
+    "stems/arp.flac": "fdcb258cda01ff0239d1b10263ac3051bbb3f56054c329e7d1615476a1f541e4",
+    "stems/bass.flac": "99007374b7de75c58e09fdf777f1ee730c366a7723a6bf372af3dd7b3026cbe2",
+    "stems/chords.flac": "53d32ca8405f21cd418757693764946c25c3ab34be4fc27ec9e5f2a4f2169b9e",
+    "stems/hat.flac": "f11fbf59b9b11349d4635a9b5fb9c61d8c75afa545dc39477dc0903f3a7461ba",
+    "stems/kick.flac": "b861beb1731c1078fe595d21a092e65d580185f20339786d3fe3bbc1b33025b5",
+    "stems/snare.flac": "3bd3e4e7049b668dc7ac39a82d24d2ae31593ed759d03e9c4d1a4e5d74c6a029",
+    "stems/theme.flac": "5b97de5b3353ab33614c86ec8c76d15a94c55cd923a126fcb701ed90d4467247"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "opusmith",
+  "version": "0.1.0",
+  "description": "Craft music, not just generate it. Agent-native composition and reproducible local audio production.",
+  "author": {"name": "Opusmith contributors"},
+  "license": "MIT",
+  "keywords": ["music", "midi", "synthesis", "audio"]
+}

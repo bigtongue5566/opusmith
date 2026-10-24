@@ -1,0 +1,12 @@
+{
+  "LICENSE": "f46fb1afa3d003bc1585e825477a92bbf2479b054f85bf7f1106a8348b1e6f22",
+  "pyproject.toml": "053b91da93a6aae597348dc58af9c9c392a6fd04b1cedddec53769925bb85c52",
+  "uv.lock": "a291fc8b44a5c0c9ec98a1263844c883b3d95fb2802ce6c9c785a18af0decf8c",
+  "src/opusmith/assets.py": "224ff5f3a926d3493d7dfcb3f5d50ffa8c781b51d5fabc4d62ee16c95817a5fb",
+  "src/opusmith/audio.py": "922754684414a17179f52288c3a3f1fac593eb3830a69260c76ae1baeadee19c",
+  "src/opusmith/midi.py": "fc493317c24d8e3c44c2139eaa114ffa56725dcf3e83d3f24b8d4ee09003a9a9",
+  "src/opusmith/model.py": "df72a8d8f36962e4bba9d5a0a6978846a9dfd96453ef4c1afbf36a2966ef7dfc",
+  "src/opusmith/project.py": "d4e6ec006ccdd47ddb0f6794b995b9ef9754c31c2c7fdb111a97a8436d71fd97",
+  "src/opusmith/synth.py": "0fba52766dddeea087b143793dd341412e9bde26fb284c002514c95619cbfdeb",
+  "src/opusmith/__init__.py": "7d9966b8a867b9833fff9b245bb8178b8703d29f03f00aeafc7f7ab4d36a4208"
+}

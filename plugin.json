@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "opusmith",
+  "version": "0.1.0",
+  "description": "Agent-native music composition, sound design and reproducible local audio production.",
+  "author": {"name": "Opusmith contributors"},
+  "license": "MIT",
+  "keywords": ["music", "midi", "composition", "synthesis", "audio"],
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "onboardingSkill": "./skills/opusmith-setup/SKILL.md",
+      "interface": {
+        "displayName": "Opusmith",
+        "shortDescription": "Craft music, not just generate it.",
+        "longDescription": "Compose editable multitrack music with shared production skills, offline synthesis, measured audio quality and local project history.",
+        "developerName": "Opusmith contributors",
+        "category": "Productivity",
+        "capabilities": ["Compose music", "Render audio", "Edit MIDI"],
+        "defaultPrompt": ["使用 Opusmith 創作一首有主題發展的電子音樂，保存可重建多軌專案。"]
+      }
+    }
+  }
+}

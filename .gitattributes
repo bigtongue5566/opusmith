@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.mid binary
+*.zip binary
+*.wav binary
+*.flac binary
+*.mp3 binary
+
+# Preserve the exact bytes referenced by project history and rebuild hashes.
+examples/projects/** -text

@@ -1,0 +1,27 @@
+{
+  "status": "complete",
+  "time_utc": "2026-10-24T17:57:18.508444+00:00",
+  "sha256": {
+    "assets.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "ASSET_CREDITS.md": "2f8acb8b25d1478fd0d9bd74afdbde8ab042b3a1b42608c2587bf52b6ea40531",
+    "COMPOSITION_REPORT.md": "6339b475de6143da54966fff71b5077d270620dfbb36936118920f4af3861aff",
+    "CREATIVE_BRIEF.md": "918e04584270a143a18bc1af98cc166ae6fca3dedcb33a44d93523dcc4174845",
+    "multitrack.mid": "5aeb3d5fb0842908171194a5a2a931b1f0bdce6e627966fbb6c8a8bb1ea98d56",
+    "QUALITY_REPORT.md": "3a75fe0eded77188e747475677202aff0cbf8c6993c8c9dc1ac17b268b822883",
+    "score.json": "86db9d9ee900ef1758d769c8ab5d22be0466f0792cf8bc49808c40c9123344f1",
+    "source.py": "3e1c7249364c9299f3eac6107ad40fb2703bf91ac134ee82df426b6fa25b87df",
+    "audio/master.mp3": "5fece9d3746980a6f2b43dc86df3680f8f90a09fe7ca6d9e12e9667e4eebdc9c",
+    "audio/master.wav": "f1d7753918e1d1cf3ff2da5834ad66968797fc8e7a361588efc67b7a8b5c951a",
+    "audio/premaster.wav": "2c467c196b720038d7b570b7e90684d1068725dcb765ccc2f62bedb61102f9cd",
+    "audio/render.json": "463cfd75aff6a906fe96a1e923d2c837026b9206c200f287b50ae790707a603b",
+    "audio/stems/fracture.flac": "f86a71bddc9476f18be9c7b6ba613eb288c7ae1d0bd571ca1df459099d59374e",
+    "audio/stems/hat.flac": "210c3a58dac5a048a2349b23b55326e81cf7ae5cc7e0b5c67b48d9232424d4cd",
+    "audio/stems/kick.flac": "78e290bb38893fe57711bfba4fe4b8ae8f264d821cec6699ea1b37cdb218c35f",
+    "audio/stems/lift.flac": "4f2e581c20cb2bedd93fd926d77485a59a034f24f66cbfb7808e158565110257",
+    "audio/stems/pulse.flac": "7d012cce045374bae0d7b9902e577115b6751d1be26a87cfb277154700721ac2",
+    "audio/stems/snare.flac": "a61ee33fdc30bcfb7f965c7fbbcdd7792eb13ac7fd317078c1253cad9336f2b9",
+    "audio/stems/spiral.flac": "d270eb28cb099f9ca3f603654a7c113facba97c0d84e84063929d6d06b6c9fe3",
+    "audio/stems/strings.flac": "f0f5426a6e5ee96bf2a59d77014b395af243f6c4b5d94ec6922b751ecacdbc06",
+    "audio/stems/theme.flac": "6fb8c125d653805b20dc62a26bea074123c33707fb7d9fed9e4ef1913809912b"
+  }
+}

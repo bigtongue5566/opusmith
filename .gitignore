@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+.cache/
+.env
+.env.*
+!.env.example
+
+# Full audio, samples and stems are distributed in GitHub Release project ZIPs.
+examples/projects/**/*.wav
+examples/projects/**/*.flac
+examples/projects/**/*.mp3
+

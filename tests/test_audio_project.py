@@ -1,0 +1,122 @@
+import json
+
+import numpy as np
+import pytest
+import soundfile as sf
+from scipy.signal import periodogram
+
+from opusmith import Note, Patch, Score
+from opusmith.audio import analyze, process_asset, render
+from opusmith.midi import replace_region
+from opusmith.project import append_history, create_project, publish, sha, verify_history
+from opusmith.synth import render_track
+
+
+@pytest.mark.parametrize("engine", ["supersaw", "pluck", "acid", "wobble", "reese", "pad",
+                                     "fm", "additive", "wavetable", "kick", "snare", "hat", "noise"])
+def test_every_synth_engine_is_audible_and_deterministic(score, tmp_path, engine):
+    track = score.tracks[0].model_copy(deep=True)
+    track.patch = Patch(engine=engine, wavetable=list(np.sin(np.linspace(0, 2*np.pi, 64, endpoint=False))))
+    first = render_track(track, score, 22050, tmp_path)
+    second = render_track(track, score, 22050, tmp_path)
+    assert np.array_equal(first, second)
+    assert np.isfinite(first).all() and np.max(np.abs(first)) > .001
+    assert np.max(np.abs(first)) < 1
+
+
+def test_actual_pitch_not_noise_or_dummy_audio(score, tmp_path):
+    track = score.tracks[0].model_copy(deep=True)
+    track.patch = Patch(engine="additive", partials=[1], attack=.005, release=.05)
+    data = render_track(track, score, 22050, tmp_path)
+    freq, power = periodogram(data[1000:9000, 0], fs=22050)
+    assert freq[np.argmax(power)] == pytest.approx(440, abs=4)
+
+
+def test_real_render_and_stem_reconstruction(score, tmp_path):
+    out = tmp_path/"render"
+    result = render(score, tmp_path, out, sample_rate=22050)
+    master, sr = sf.read(out/"master.wav", always_2d=True)
+    assert sr == 22050 and result["master"]["non_silent"]
+    assert result["master"]["clipped_samples"] == 0
+    assert result["master"]["estimated_true_peak_dbfs"] <= score.ceiling_db+.02
+    assert (out/"master.mp3").stat().st_size > 1000
+    stems = [sf.read(p, dtype="float32", always_2d=True)[0] for p in sorted((out/"stems").glob("*.flac"))]
+    premaster, _ = sf.read(out/"premaster.wav", dtype="float32", always_2d=True)
+    assert np.max(np.abs(sum(stems)-premaster)) < 1e-6
+    assert master.shape == premaster.shape and len(master) == 5*sr
+    with pytest.raises(FileExistsError):
+        render(score, tmp_path, out)
+
+
+def test_empty_notes_cannot_be_success(score, tmp_path):
+    for track in score.tracks:
+        track.notes = []
+    with pytest.raises(ValueError, match="silent"):
+        render(score, tmp_path, tmp_path/"silent", sample_rate=22050, mp3=False)
+
+
+def test_local_history_exact_prompt_and_tamper_detection(tmp_path):
+    root = tmp_path/"song"
+    prompt = "原文\r\n第二行：不要改寫。\n"
+    create_project(root, prompt, "brief")
+    assert (root/"ORIGINAL_PROMPT.txt").read_bytes() == prompt.encode("utf-8")
+    append_history(root, "改第二段", version="v002", assumptions=["保持節奏"])
+    events = verify_history(root)
+    assert events[0]["text"] == prompt and events[1]["version"] == "v002"
+    (root/"ORIGINAL_PROMPT.txt").write_text("改掉的原文", encoding="utf-8")
+    with pytest.raises(ValueError, match="original prompt"):
+        verify_history(root)
+
+
+def test_revision_reports_versions_and_unrelated_stem_hashes(score, tmp_path):
+    root = create_project(tmp_path/"song", "只改旋律指定區間", "# Brief\nTest")
+    first = publish(root, score, request="first", sample_rate=22050, mp3=False)
+    changed = replace_region(score, "lead", 4, 8, [Note(pitch=76, start=4, duration=1)])
+    second = publish(root, changed, request="只改4–8拍", sample_rate=22050, mp3=False)
+    assert first.name == "v001" and second.name == "v002"
+    assert sha(first/"audio/stems/bass.flac") == sha(second/"audio/stems/bass.flac")
+    assert sha(first/"audio/stems/lead.flac") != sha(second/"audio/stems/lead.flac")
+    assert Score.load(first/"score.json") == score
+    assert json.loads((root/"CURRENT.json").read_text())["version"] == "v002"
+    report = (second/"COMPOSITION_REPORT.md").read_text(encoding="utf-8")
+    assert "旋律" in report and "未進行" in report and "4–8拍" in report
+    assert len(verify_history(root)) == 3
+
+
+def test_failed_render_not_promoted_to_current(score, tmp_path):
+    root = create_project(tmp_path/"song", "test", "brief")
+    for t in score.tracks:
+        t.notes = []
+    with pytest.raises(ValueError):
+        publish(root, score, request="failure case", sample_rate=22050, mp3=False)
+    assert not (root/"CURRENT.json").exists()
+    assert json.loads((root/"versions/v001/version.json").read_text())["status"] == "failed"
+
+
+def test_asset_processing_real_audio_changes_pitch_and_time(tmp_path):
+    sr = 22050
+    source = tmp_path/"source.wav"
+    sf.write(source, .2*np.sin(2*np.pi*440*np.arange(sr*3)/sr), sr)
+    target = tmp_path/"processed.wav"
+    result = process_asset(source, target, start=.2, duration=2, semitones=12, tempo=.8)
+    data, sr2 = sf.read(target)
+    assert 2.3 < result["duration_seconds"] < 2.7
+    freq, power = periodogram(data[:sr2, 0], fs=sr2)
+    assert freq[np.argmax(power)] == pytest.approx(880, abs=5)
+    assert "atempo=" in str(result["filters"])
+
+
+def test_analysis_rejects_nonfinite():
+    with pytest.raises(ValueError, match="nonfinite"):
+        analyze(np.full((22050, 2), float("nan")), 22050)
+
+
+def test_complete_production_needs_no_network(score, tmp_path, monkeypatch):
+    import socket
+
+    def no_network(*args, **kwargs):
+        raise AssertionError("offline production attempted a network connection")
+    monkeypatch.setattr(socket.socket, "connect", no_network)
+    root = create_project(tmp_path/"offline", "完全離線作曲", "離線合成")
+    out = publish(root, score, request="offline", sample_rate=22050)
+    assert (out/"audio/master.wav").exists() and (out/"audio/master.mp3").exists()

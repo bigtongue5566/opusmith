@@ -1,0 +1,16 @@
+{
+  "copied_project": "ambient",
+  "offline": true,
+  "uses_copied_runtime": true,
+  "master_wav_sha256_identical": true,
+  "identical_stems": [
+    "breath.flac",
+    "distant.flac",
+    "ground.flac",
+    "horizon.flac",
+    "stones.flac"
+  ],
+  "model_platforms": "portable files; no model invoked",
+  "stdout": "C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.cache\\portable-ambient\\versions\\v003\n",
+  "stderr": "warning: `VIRTUAL_ENV=C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.venv` does not match the project environment path `rebuild\\.venv` and will be ignored; use `--active` to target the active environment instead\nUsing CPython 3.12.11 interpreter at: C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.venv\\Scripts\\python.exe\nCreating virtual environment at: rebuild\\.venv\n   Building opusmith @ file:///C:/Users/BigTongue/Documents/git%20project/opusmith/.cache/portable-ambient/rebuild\n      Built opusmith @ file:///C:/Users/BigTongue/Documents/git%20project/opusmith/.cache/portable-ambient/rebuild\nInstalled 22 packages in 1.06s\n"
+}

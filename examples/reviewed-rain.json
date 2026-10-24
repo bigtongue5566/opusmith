@@ -1,0 +1,20 @@
+{
+  "title": "Storm Rain Field-recording City Mastered 200614_0004_01.wav",
+  "creator": "szegvari",
+  "source_url": "https://freesound.org/people/szegvari/sounds/522129",
+  "license": "cc0",
+  "license_version": "1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "download_url": "https://cdn.freesound.org/previews/522/522129_2282212-hq.mp3",
+  "openverse_id": "fa53c013-29c4-4ef4-8052-2d9789804707",
+  "quality_limitations": "Freesound HQ MP3 preview, not the original 48 kHz/24-bit WAV; lossy encoding and original mastering retained. Original WAV requires provider login.",
+  "review": {
+    "status": "verified",
+    "checked_at": "2026-10-24T17:57:28.216803+00:00",
+    "reviewer": "Codex development agent",
+    "source_license_matches": true,
+    "evidence": "Opened original Freesound sound 522129: title and szegvari match; the sound page links Creative Commons 0 to CC0 1.0. Opened the CC0 deed independently. Original is a 38.827-second field recording, not a song."
+  },
+  "modifications": [],
+  "used_by_tracks": []
+}

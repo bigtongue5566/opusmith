@@ -1,0 +1,26 @@
+{
+  "status": "complete",
+  "time_utc": "2026-10-24T17:44:43.121662+00:00",
+  "sha256": {
+    "assets.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "ASSET_CREDITS.md": "2f8acb8b25d1478fd0d9bd74afdbde8ab042b3a1b42608c2587bf52b6ea40531",
+    "COMPOSITION_REPORT.md": "dda1033b488f77d8e0fb1170355c51b4664df59dcbd6397dc7f8965aa12367ee",
+    "CREATIVE_BRIEF.md": "1371bb8e6c9b6848c90cd8ed1e09d93d966b1c298885fd2bdf6dc0afdc356a62",
+    "multitrack.mid": "b3ba895f2b79e9207b0d7e036e28a1dadade0a1e087d48fd4b901160f2b3b5f6",
+    "QUALITY_REPORT.md": "a33d5898bc5ef5d644e15c28dc648791a3ca817a8c548401b89489d59d982849",
+    "score.json": "990fd1feca31c57181cbc37d6084c23200aa039352093fe9b11aefd446b4e5c8",
+    "source.py": "3e1c7249364c9299f3eac6107ad40fb2703bf91ac134ee82df426b6fa25b87df",
+    "audio/master.mp3": "e70f72bbeb67f66c11536a7b4af5e8af3de91e3166080efa160a12bf226f924e",
+    "audio/master.wav": "03e4fbfa322046d365bc74a5477e311834e87bcf5629203458809dbab75d1e6e",
+    "audio/premaster.wav": "1bcf68f9dd40db6e12b63b62d0e2ced9b26feec290b4b7daab5a98558dd8d5cb",
+    "audio/render.json": "711bc042de569d9657d6d77104c96cff7a4c66584f38169cc93e168a29f38537",
+    "audio/stems/air.flac": "502815098e52b238152154928169da9580573cc2cc412a824bf2ac891c2dc8f3",
+    "audio/stems/arp.flac": "fdcb258cda01ff0239d1b10263ac3051bbb3f56054c329e7d1615476a1f541e4",
+    "audio/stems/bass.flac": "99007374b7de75c58e09fdf777f1ee730c366a7723a6bf372af3dd7b3026cbe2",
+    "audio/stems/chords.flac": "53d32ca8405f21cd418757693764946c25c3ab34be4fc27ec9e5f2a4f2169b9e",
+    "audio/stems/hat.flac": "f11fbf59b9b11349d4635a9b5fb9c61d8c75afa545dc39477dc0903f3a7461ba",
+    "audio/stems/kick.flac": "b861beb1731c1078fe595d21a092e65d580185f20339786d3fe3bbc1b33025b5",
+    "audio/stems/snare.flac": "3bd3e4e7049b668dc7ac39a82d24d2ae31593ed759d03e9c4d1a4e5d74c6a029",
+    "audio/stems/theme.flac": "5b97de5b3353ab33614c86ec8c76d15a94c55cd923a126fcb701ed90d4467247"
+  }
+}

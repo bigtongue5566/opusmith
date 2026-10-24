@@ -1,0 +1,5 @@
+{
+  "status": "failed",
+  "error": "'latin-1' codec can't encode characters in position 0-3: ordinal not in range(256)",
+  "time_utc": "2026-10-24T17:43:09.363497+00:00"
+}

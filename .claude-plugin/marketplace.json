@@ -1,0 +1,5 @@
+{
+  "name": "opusmith-local",
+  "owner": {"name": "Opusmith contributors"},
+  "plugins": [{"name": "opusmith", "source": "./", "description": "Agent-native music production"}]
+}

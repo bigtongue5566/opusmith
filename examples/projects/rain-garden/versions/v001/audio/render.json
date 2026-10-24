@@ -1,0 +1,172 @@
+{
+  "master": {
+    "duration_seconds": 85.0,
+    "sample_rate": 44100,
+    "channels": 2,
+    "finite": true,
+    "non_silent": true,
+    "rms_dbfs": -14.681818919098466,
+    "sample_peak_dbfs": -1.0055280618641174,
+    "estimated_true_peak_dbfs": -1.0000002900227403,
+    "integrated_lufs": -15.048309373441736,
+    "clipped_samples": 0,
+    "dc_offset": [
+      -2.3301067741954284e-08,
+      -3.292599615178915e-08
+    ],
+    "stereo_correlation": 0.9069462978410178,
+    "mid_rms_dbfs": -14.892205750892709,
+    "side_rms_dbfs": -27.93423941052245,
+    "active_fraction": 0.9611764705882353,
+    "subjective_listening": "未進行；訊號分析不能代替聆聽。"
+  },
+  "tracks": [
+    {
+      "id": "horizon",
+      "notes": 26,
+      "peak_dbfs": -27.219813396766256,
+      "rms_dbfs": -43.67195792715923,
+      "frames": 3748500,
+      "effects": {
+        "highpass_hz": 130.0,
+        "lowpass_hz": 18000,
+        "compressor_db": -18,
+        "ratio": 2,
+        "delay_seconds": 0.375,
+        "delay_mix": 0.13,
+        "reverb_mix": 0.4,
+        "reverb_size": 0.82,
+        "sidechain_from": null,
+        "duck_db": 0.0,
+        "duck_release": 0.18
+      }
+    },
+    {
+      "id": "stones",
+      "notes": 13,
+      "peak_dbfs": -24.812377457615852,
+      "rms_dbfs": -45.36491368746041,
+      "frames": 3748500,
+      "effects": {
+        "highpass_hz": 130.0,
+        "lowpass_hz": 18000,
+        "compressor_db": -18,
+        "ratio": 2,
+        "delay_seconds": 0.375,
+        "delay_mix": 0.13,
+        "reverb_mix": 0.4,
+        "reverb_size": 0.82,
+        "sidechain_from": null,
+        "duck_db": 0.0,
+        "duck_release": 0.18
+      }
+    },
+    {
+      "id": "ground",
+      "notes": 6,
+      "peak_dbfs": -19.782594990149722,
+      "rms_dbfs": -32.162692158091346,
+      "frames": 3748500,
+      "effects": {
+        "highpass_hz": 30.0,
+        "lowpass_hz": 18000,
+        "compressor_db": -18,
+        "ratio": 2,
+        "delay_seconds": 0.375,
+        "delay_mix": 0.0,
+        "reverb_mix": 0.08,
+        "reverb_size": 0.5,
+        "sidechain_from": null,
+        "duck_db": 0.0,
+        "duck_release": 0.18
+      }
+    },
+    {
+      "id": "breath",
+      "notes": 4,
+      "peak_dbfs": -51.12550888603445,
+      "rms_dbfs": -74.28358803598552,
+      "frames": 3748500,
+      "effects": {
+        "highpass_hz": 130.0,
+        "lowpass_hz": 18000,
+        "compressor_db": -18,
+        "ratio": 2,
+        "delay_seconds": 0.375,
+        "delay_mix": 0.13,
+        "reverb_mix": 0.4,
+        "reverb_size": 0.82,
+        "sidechain_from": null,
+        "duck_db": 0.0,
+        "duck_release": 0.18
+      }
+    },
+    {
+      "id": "distant",
+      "notes": 5,
+      "peak_dbfs": -31.324449139751074,
+      "rms_dbfs": -46.70695602799356,
+      "frames": 3748500,
+      "effects": {
+        "highpass_hz": 130.0,
+        "lowpass_hz": 18000,
+        "compressor_db": -18,
+        "ratio": 2,
+        "delay_seconds": 0.375,
+        "delay_mix": 0.13,
+        "reverb_mix": 0.4,
+        "reverb_size": 0.82,
+        "sidechain_from": null,
+        "duck_db": 0.0,
+        "duck_release": 0.18
+      }
+    },
+    {
+      "id": "rain",
+      "notes": 3,
+      "peak_dbfs": -27.42675271536146,
+      "rms_dbfs": -51.259395023553566,
+      "frames": 3748500,
+      "effects": {
+        "highpass_hz": 550.0,
+        "lowpass_hz": 18000,
+        "compressor_db": -18,
+        "ratio": 2,
+        "delay_seconds": 0.375,
+        "delay_mix": 0,
+        "reverb_mix": 0.15,
+        "reverb_size": 0.5,
+        "sidechain_from": null,
+        "duck_db": 0,
+        "duck_release": 0.18
+      }
+    }
+  ],
+  "mastering": {
+    "method": "LUFS 量測後施加固定增益，以 4 倍過取樣峰值限制增益，無動態 limiter。",
+    "target_lufs": -14,
+    "ceiling_dbfs": -1,
+    "gain_db": 16.811609371025263,
+    "target_attained": false
+  },
+  "dependencies": {
+    "opusmith": "0.1.0",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "mido": "1.3.3",
+    "soundfile": "0.14.0",
+    "pedalboard": "0.9.26",
+    "pyloudnorm": "0.2.0"
+  },
+  "sha256": {
+    "master.mp3": "c3248142bb814d9f92634856407d61d343f604cc702a775b777ed2660b30065c",
+    "master.wav": "c8df9c1d89f5dff9780545f9d28c284184c49a65ff54232189f84568bac3ec88",
+    "premaster.wav": "c1ca49471c53859f4f346aa10f24836c3a1bd05da9d872be5e9614db11d2447c",
+    "stems/breath.flac": "bc352bacfd49bfd47528722a1bd74a8a5a6a56796cbedd60c977ef52535c8bfc",
+    "stems/distant.flac": "d42251055fe591ce08d8e8b2927e4cf77ac45881bed16b3dfd75a4ec23916abf",
+    "stems/ground.flac": "ecb56ba0cf3e8c4386d305f74103e635859e3aa104330dec74eea3847b9f3524",
+    "stems/horizon.flac": "bbb55a6da3f070cb2a1e9900385dbc9b78f6b6eacd6fbb2fe0096dd0fe0703a9",
+    "stems/rain.flac": "e505894972ff1c063eb42c07732469a905e0ecaf5a5517b3d7386034ce443771",
+    "stems/stones.flac": "f902148f423f49e9d33c2507acd4823d2f3a7a9dfafec286d063886334ce9c69"
+  }
+}

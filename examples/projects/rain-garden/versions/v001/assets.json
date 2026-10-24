@@ -1,0 +1,87 @@
+[
+  {
+    "title": "Storm Rain Field-recording City Mastered 200614_0004_01.wav",
+    "creator": "szegvari",
+    "source_url": "https://freesound.org/people/szegvari/sounds/522129",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "download_url": "https://cdn.freesound.org/previews/522/522129_2282212-hq.mp3",
+    "openverse_id": "fa53c013-29c4-4ef4-8052-2d9789804707",
+    "quality_limitations": "Freesound HQ MP3 preview, not the original 48 kHz/24-bit WAV; lossy encoding and original mastering retained. Original WAV requires provider login.",
+    "review": {
+      "status": "verified",
+      "checked_at": "2026-10-24T17:57:28.216803+00:00",
+      "reviewer": "Codex development agent",
+      "source_license_matches": true,
+      "evidence": "Opened original Freesound sound 522129: title and szegvari match; the sound page links Creative Commons 0 to CC0 1.0. Opened the CC0 deed independently. Original is a 38.827-second field recording, not a song."
+    },
+    "modifications": [],
+    "used_by_tracks": [],
+    "file": "assets/rain-preview.mp3",
+    "sha256": "e13cf770b76f7a06df899c21d7df7c4ff6803d34f7a19d47f1dff203d5e0147f",
+    "downloaded_at": "2026-10-24T17:57:58.185121+00:00",
+    "final_download_url": "https://cdn.freesound.org/previews/522/522129_2282212-hq.mp3",
+    "bytes": 920832,
+    "audio": {
+      "duration": 38.827395833333334,
+      "sample_rate": 48000,
+      "channels": 2,
+      "format": "MP3"
+    }
+  },
+  {
+    "title": "Storm Rain Field-recording City Mastered 200614_0004_01.wav — processed texture",
+    "creator": "szegvari",
+    "source_url": "https://freesound.org/people/szegvari/sounds/522129",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "download_url": "https://cdn.freesound.org/previews/522/522129_2282212-hq.mp3",
+    "openverse_id": "fa53c013-29c4-4ef4-8052-2d9789804707",
+    "quality_limitations": "Freesound HQ MP3 preview, not the original 48 kHz/24-bit WAV; lossy encoding and original mastering retained. Original WAV requires provider login.",
+    "review": {
+      "status": "verified",
+      "checked_at": "2026-10-24T17:57:28.216803+00:00",
+      "reviewer": "Codex development agent",
+      "source_license_matches": true,
+      "evidence": "Opened original Freesound sound 522129: title and szegvari match; the sound page links Creative Commons 0 to CC0 1.0. Opened the CC0 deed independently. Original is a 38.827-second field recording, not a song."
+    },
+    "modifications": [
+      "裁切4–16秒；降5半音；tempo=.8獨立伸縮；高通550Hz；20ms fade-in"
+    ],
+    "used_by_tracks": [
+      "rain"
+    ],
+    "file": "assets/rain-processed.wav",
+    "sha256": "b5d32244d7eafbaf9070d2c4182108dfae5fedfbecac22c3fdfe2b1667147ff3",
+    "downloaded_at": "2026-10-24T17:57:58.185121+00:00",
+    "final_download_url": "https://cdn.freesound.org/previews/522/522129_2282212-hq.mp3",
+    "bytes": 920832,
+    "audio": {
+      "duration": 38.827395833333334,
+      "sample_rate": 48000,
+      "channels": 2,
+      "format": "MP3"
+    },
+    "derived_from_sha256": "e13cf770b76f7a06df899c21d7df7c4ff6803d34f7a19d47f1dff203d5e0147f",
+    "processed_at": "2026-10-24T17:57:58.321572+00:00",
+    "processing": {
+      "source": "C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\examples\\projects\\rain-garden\\assets\\rain-preview.mp3",
+      "output": "C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\examples\\projects\\rain-garden\\assets\\rain-processed.wav",
+      "filters": [
+        "aresample=44100",
+        "asetrate=33037.67105",
+        "aresample=44100",
+        "atempo=1.0678718833",
+        "highpass=f=550",
+        "afade=t=in:d=0.02"
+      ],
+      "crop_seconds": [
+        4,
+        12
+      ],
+      "duration_seconds": 15.016825396825396
+    }
+  }
+]
