@@ -18,3 +18,9 @@ Let the user choose an ordinary local output folder; do not save songs into plug
 Native specialists are optional: Claude loads plugin agents; Codex uses the provided
 `scripts/install_codex_roles.py` for project-scoped TOML roles. Setup does not modify global
 agent settings or invoke every specialist automatically.
+
+For singing, load `../opusmith/references/vocals.md` only when needed. The optional
+OpenUtau bridge requires .NET SDK 10 and a separate official voicebank download.
+Use `scripts/setup_vocals.py`; never bundle or upload models by default. Traditional
+波音リツ is the reviewed commercial default; 綺萱 DiffSinger is explicitly evaluation-only
+pending the separate vocoder commercial review. Instrumental setup needs neither.

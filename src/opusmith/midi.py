@@ -47,6 +47,8 @@ def write_midi(score: Score, path: Path):
             out.append(mido.Message("control_change", channel=channel, control=cc, value=value))
         events = []
         for n in track.notes:
+            if n.lyric:
+                events.append((round(n.start*960), 1, mido.MetaMessage("lyrics", text=n.lyric)))
             duration = n.duration * (0.55 if n.articulation == "staccato" else 1)
             velocity = min(127, n.velocity + (10 if n.articulation == "accent" else 0))
             events.append((round(n.start*960), 2,
@@ -83,6 +85,7 @@ def read_midi(path: Path) -> Score:
     first_tempo, first_meter = float("inf"), float("inf")
     for ti, source in enumerate(midi.tracks):
         tick, active, buckets, name = 0, {}, {}, f"MIDI {ti}"
+        lyrics = {}
         for msg in source:
             tick += msg.time
             beat = tick / midi.ticks_per_beat
@@ -95,6 +98,8 @@ def read_midi(path: Path) -> Score:
                 first_meter = min(first_meter, beat)
             elif msg.type == "track_name":
                 name = msg.name
+            elif msg.type == "lyrics":
+                lyrics[beat] = msg.text
             if not hasattr(msg, "channel"):
                 continue
             ch = msg.channel
@@ -114,7 +119,8 @@ def read_midi(path: Path) -> Score:
             elif msg.type == "note_off" or (msg.type == "note_on" and msg.velocity == 0):
                 start, vel = active.pop((ch, msg.note), (None, None))
                 if start is not None and beat > start:
-                    t.notes.append(Note(pitch=msg.note, start=start, duration=beat-start, velocity=vel))
+                    t.notes.append(Note(pitch=msg.note, start=start, duration=beat-start, velocity=vel,
+                                        lyric=lyrics.get(start)))
             elif msg.type == "control_change":
                 if msg.control == 64 and msg.value >= 64:
                     raise ValueError("sustain-pedal MIDI requires baking pedal into note lengths")

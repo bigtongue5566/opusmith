@@ -1,0 +1,355 @@
+{
+  "format_version": 1,
+  "renderer": "OpenUtau 0.1.576",
+  "ustx_sha256": "c32d0fed95fd46a706101b89b1b6a63d8b863ce12c25b13474bf69b30a2e89cd",
+  "bank_sha256": "76341dc55bf760249348b88c5729a41860f8320b407be86136cc8201ec257a96",
+  "engine_sha256": "98e3b00dbdc9e952e1ade34feee4dee76491c9576762264c9edb5eb1a39123de",
+  "bridge_sha256": "bfff40e2a2902f352377cfce91ee4f293e89fad24e5bfe341e6fdaae920865c7",
+  "dependencies_sha256": "b55277f4f433ff8c0940691f2c86fc8b86c3a600e36deae1a0c011170e558857",
+  "steps": 20,
+  "license": {
+    "name": "绮萱 2.7.0 自訂條款；聲碼器權重另採 CC BY-NC-SA 4.0",
+    "terms_url": "https://github.com/yqzhishen/qixuan-diffsinger/blob/main/terms_of_use/Terms_of_Use.zh-CN.md",
+    "commercial_output_verified": false,
+    "credit": "歌聲：绮萱；DiffSinger / OpenVPI；此歌聲使用 AI 技術合成",
+    "evidence": "聲庫作者明文允許合成波形／音樂作品不限額商用，要求绮萱、DiffSinger 署名及 AI 揭露。聲碼器 NOTICE 對權重採 NC，未找到其權利人對商業推理／輸出範圍的明確補充；不將 NC 自動等同輸出必然禁商用，亦不預設整條鏈已核准。本版以 evaluation 模式驗證。禁止修改或轉換模型權重；不使用角色插畫。",
+    "terms_sha256": "f0e6626dff76a94bbe795dbe1055a4871dd21f5b8a298293b4e3219bc53a3cf4"
+  },
+  "evaluation_only": true,
+  "audio": {
+    "sample_rate": 44100,
+    "channels": 1,
+    "frames": 311283,
+    "duration_seconds": 7.058571428571429,
+    "source_bit_depth": 16,
+    "peak": 0.215728759765625,
+    "rms": 0.04380308464169502,
+    "non_silent": true
+  },
+  "notes": [
+    {
+      "track": 0,
+      "position": 1920,
+      "duration": 480,
+      "tone": 60,
+      "lyric": "ming",
+      "pitch": {
+        "data": [
+          {
+            "x": -40.0,
+            "y": 0.0,
+            "shape": "io"
+          },
+          {
+            "x": 40.0,
+            "y": 0.0,
+            "shape": "io"
+          }
+        ],
+        "snap_first": true
+      },
+      "vibrato": {
+        "length": 0,
+        "period": 180,
+        "depth": 20,
+        "in": 20,
+        "out": 20,
+        "shift": 0,
+        "drift": 0,
+        "vol_link": 0
+      },
+      "phoneme_expressions": [
+        {
+          "index": 0,
+          "abbr": "vol",
+          "value": 70.86614173228347
+        }
+      ],
+      "phoneme_overrides": []
+    },
+    {
+      "track": 0,
+      "position": 2400,
+      "duration": 480,
+      "tone": 62,
+      "lyric": "tian",
+      "pitch": {
+        "data": [
+          {
+            "x": -40.0,
+            "y": 0.0,
+            "shape": "io"
+          },
+          {
+            "x": 40.0,
+            "y": 0.0,
+            "shape": "io"
+          }
+        ],
+        "snap_first": true
+      },
+      "vibrato": {
+        "length": 0,
+        "period": 180,
+        "depth": 20,
+        "in": 20,
+        "out": 20,
+        "shift": 0,
+        "drift": 0,
+        "vol_link": 0
+      },
+      "phoneme_expressions": [
+        {
+          "index": 0,
+          "abbr": "vol",
+          "value": 70.86614173228347
+        }
+      ],
+      "phoneme_overrides": []
+    },
+    {
+      "track": 0,
+      "position": 2880,
+      "duration": 480,
+      "tone": 63,
+      "lyric": "de",
+      "pitch": {
+        "data": [
+          {
+            "x": -40.0,
+            "y": 0.0,
+            "shape": "io"
+          },
+          {
+            "x": 40.0,
+            "y": 0.0,
+            "shape": "io"
+          }
+        ],
+        "snap_first": true
+      },
+      "vibrato": {
+        "length": 0,
+        "period": 180,
+        "depth": 20,
+        "in": 20,
+        "out": 20,
+        "shift": 0,
+        "drift": 0,
+        "vol_link": 0
+      },
+      "phoneme_expressions": [
+        {
+          "index": 0,
+          "abbr": "vol",
+          "value": 70.86614173228347
+        }
+      ],
+      "phoneme_overrides": []
+    },
+    {
+      "track": 0,
+      "position": 3360,
+      "duration": 480,
+      "tone": 67,
+      "lyric": "guang",
+      "pitch": {
+        "data": [
+          {
+            "x": -40.0,
+            "y": 0.0,
+            "shape": "io"
+          },
+          {
+            "x": 40.0,
+            "y": 0.0,
+            "shape": "io"
+          }
+        ],
+        "snap_first": true
+      },
+      "vibrato": {
+        "length": 0,
+        "period": 180,
+        "depth": 20,
+        "in": 20,
+        "out": 20,
+        "shift": 0,
+        "drift": 0,
+        "vol_link": 0
+      },
+      "phoneme_expressions": [
+        {
+          "index": 0,
+          "abbr": "vol",
+          "value": 70.86614173228347
+        }
+      ],
+      "phoneme_overrides": []
+    },
+    {
+      "track": 0,
+      "position": 3840,
+      "duration": 480,
+      "tone": 65,
+      "lyric": "zhao",
+      "pitch": {
+        "data": [
+          {
+            "x": -40.0,
+            "y": 0.0,
+            "shape": "io"
+          },
+          {
+            "x": 40.0,
+            "y": 0.0,
+            "shape": "io"
+          }
+        ],
+        "snap_first": true
+      },
+      "vibrato": {
+        "length": 0,
+        "period": 180,
+        "depth": 20,
+        "in": 20,
+        "out": 20,
+        "shift": 0,
+        "drift": 0,
+        "vol_link": 0
+      },
+      "phoneme_expressions": [
+        {
+          "index": 0,
+          "abbr": "vol",
+          "value": 70.86614173228347
+        }
+      ],
+      "phoneme_overrides": []
+    },
+    {
+      "track": 0,
+      "position": 4320,
+      "duration": 480,
+      "tone": 63,
+      "lyric": "liang",
+      "pitch": {
+        "data": [
+          {
+            "x": -40.0,
+            "y": 0.0,
+            "shape": "io"
+          },
+          {
+            "x": 40.0,
+            "y": 0.0,
+            "shape": "io"
+          }
+        ],
+        "snap_first": true
+      },
+      "vibrato": {
+        "length": 0,
+        "period": 180,
+        "depth": 20,
+        "in": 20,
+        "out": 20,
+        "shift": 0,
+        "drift": 0,
+        "vol_link": 0
+      },
+      "phoneme_expressions": [
+        {
+          "index": 0,
+          "abbr": "vol",
+          "value": 70.86614173228347
+        }
+      ],
+      "phoneme_overrides": []
+    },
+    {
+      "track": 0,
+      "position": 4800,
+      "duration": 480,
+      "tone": 62,
+      "lyric": "qian",
+      "pitch": {
+        "data": [
+          {
+            "x": -40.0,
+            "y": 0.0,
+            "shape": "io"
+          },
+          {
+            "x": 40.0,
+            "y": 0.0,
+            "shape": "io"
+          }
+        ],
+        "snap_first": true
+      },
+      "vibrato": {
+        "length": 0,
+        "period": 180,
+        "depth": 20,
+        "in": 20,
+        "out": 20,
+        "shift": 0,
+        "drift": 0,
+        "vol_link": 0
+      },
+      "phoneme_expressions": [
+        {
+          "index": 0,
+          "abbr": "vol",
+          "value": 70.86614173228347
+        }
+      ],
+      "phoneme_overrides": []
+    },
+    {
+      "track": 0,
+      "position": 5280,
+      "duration": 960,
+      "tone": 60,
+      "lyric": "fang",
+      "pitch": {
+        "data": [
+          {
+            "x": -40.0,
+            "y": 0.0,
+            "shape": "io"
+          },
+          {
+            "x": 40.0,
+            "y": 0.0,
+            "shape": "io"
+          }
+        ],
+        "snap_first": true
+      },
+      "vibrato": {
+        "length": 0,
+        "period": 180,
+        "depth": 20,
+        "in": 20,
+        "out": 20,
+        "shift": 0,
+        "drift": 0,
+        "vol_link": 0
+      },
+      "phoneme_expressions": [
+        {
+          "index": 0,
+          "abbr": "vol",
+          "value": 70.86614173228347
+        }
+      ],
+      "phoneme_overrides": []
+    }
+  ],
+  "audio_sha256": "4d82a46292cd7ce74a68f15d8b562f3cc4fcfbcb097a61906b30957d9f491039",
+  "phonemes_sha256": "0058bb2f8276c69e879e3b9bfb2c52b87467b409ae2fdc703a8402a4c93e491a",
+  "subjective_listening": "未進行聽覺評估",
+  "engine_log": "{\"status\":\"ok\",\"engine\":\"1.0.0.0\",\"parts\":[{\"track\":0,\"notes\":8,\"phonemes\":[{\"alias\":\"zh/m\",\"error\":false},{\"alias\":\"zh/ing\",\"error\":false},{\"alias\":\"zh/t\",\"error\":false},{\"alias\":\"zh/ian\",\"error\":false},{\"alias\":\"zh/d\",\"error\":false},{\"alias\":\"zh/e\",\"error\":false},{\"alias\":\"zh/g\",\"error\":false},{\"alias\":\"zh/uang\",\"error\":false},{\"alias\":\"zh/zh\",\"error\":false},{\"alias\":\"zh/ao\",\"error\":false},{\"alias\":\"zh/l\",\"error\":false},{\"alias\":\"zh/iang\",\"error\":false},{\"alias\":\"zh/q\",\"error\":false},{\"alias\":\"zh/ian\",\"error\":false},{\"alias\":\"zh/f\",\"error\":false},{\"alias\":\"zh/ang\",\"error\":false}],\"phrases\":1}]}\n"
+}

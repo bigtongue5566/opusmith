@@ -1,0 +1,22 @@
+{
+  "project": "seams-of-dawn",
+  "offline": true,
+  "uses_copied_runtime": true,
+  "requires_vocal_engine_for_frozen_mix": false,
+  "master_wav_identical": true,
+  "identical_stems": {
+    "answer.flac": true,
+    "arp.flac": true,
+    "bass.flac": true,
+    "harmony.flac": true,
+    "hat.flac": true,
+    "kick.flac": true,
+    "lead.flac": true,
+    "pad.flac": true,
+    "snare.flac": true
+  },
+  "model_invocations": 0,
+  "scope": "檔案與凍結音訊可移植性；不冒充兩平台已登入模型現場創作驗收。",
+  "stdout": "",
+  "stderr": "warning: `VIRTUAL_ENV=C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.venv` does not match the project environment path `rebuild\\.venv` and will be ignored; use `--active` to target the active environment instead\nUsing CPython 3.12.11 interpreter at: C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.venv\\Scripts\\python.exe\nCreating virtual environment at: rebuild\\.venv\n   Building opusmith @ file:///C:/Users/BigTongue/Documents/git%20project/opusmith/.cache/vocal-portable-3ddr3r4r/song/rebuild\n      Built opusmith @ file:///C:/Users/BigTongue/Documents/git%20project/opusmith/.cache/vocal-portable-3ddr3r4r/song/rebuild\nInstalled 24 packages in 1.86s\n"
+}

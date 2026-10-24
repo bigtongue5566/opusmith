@@ -1,0 +1,675 @@
+{
+  "format_version": 1,
+  "renderer": "OpenUtau 0.1.576",
+  "ustx_sha256": "b4643ef886b045f408af5a515d7f926327a9edacfb0a4c880e29af910827ac47",
+  "bank_sha256": "e5a008f46beed2fbf7354376bb2ec59beec779eb76d33a139efe58cd3c85e918",
+  "engine_sha256": "98e3b00dbdc9e952e1ade34feee4dee76491c9576762264c9edb5eb1a39123de",
+  "bridge_sha256": "1c513e3c548dc4eecb92f5eed875b827b0c77af957b204a46a62e5f1032cb49f",
+  "dependencies_sha256": "b55277f4f433ff8c0940691f2c86fc8b86c3a600e36deae1a0c011170e558857",
+  "steps": 20,
+  "license": {
+    "name": "波音リツ UTAU 音源使用規約",
+    "terms_url": "https://www.canon-voice.com/terms/",
+    "commercial_output_verified": true,
+    "credit": "歌聲：波音リツ；OpenUtau / WORLDLINE（自願署名）",
+    "evidence": "2026-10-25 核對作者現行 UTAU 規約：免費、商業利用可；現行網站規約優先於舊音源附帶規約。無神經網路聲碼器。角色插畫權利另計，不使用插畫。",
+    "terms_sha256": "e4e2b7c7a431688e916fe2cc4da60a2086d79aa58f3e63bdb155b48dd078100b"
+  },
+  "evaluation_only": false,
+  "audio": {
+    "sample_rate": 44100,
+    "channels": 1,
+    "frames": 6030202,
+    "duration_seconds": 136.73927437641723,
+    "source_bit_depth": 16,
+    "peak": 0.4500732421875,
+    "rms": 0.029274769127368927,
+    "non_silent": true
+  },
+  "notes": [
+    {
+      "track": 0,
+      "position": 109920,
+      "duration": 480,
+      "tone": 64,
+      "lyric": "い",
+      "pitch": {
+        "data": [
+          {
+            "x": -40.0,
+            "y": -1.8,
+            "shape": "io"
+          },
+          {
+            "x": 40.0,
+            "y": 0.0,
+            "shape": "io"
+          }
+        ],
+        "snap_first": true
+      },
+      "vibrato": {
+        "length": 0,
+        "period": 180,
+        "depth": 20,
+        "in": 20,
+        "out": 20,
+        "shift": 0,
+        "drift": 0,
+        "vol_link": 0
+      },
+      "phoneme_expressions": [
+        {
+          "index": 0,
+          "abbr": "vol",
+          "value": 56.69291338582677
+        }
+      ],
+      "phoneme_overrides": []
+    },
+    {
+      "track": 0,
+      "position": 110400,
+      "duration": 480,
+      "tone": 62,
+      "lyric": "あ",
+      "pitch": {
+        "data": [
+          {
+            "x": -40.0,
+            "y": -1.8,
+            "shape": "io"
+          },
+          {
+            "x": 40.0,
+            "y": 0.0,
+            "shape": "io"
+          }
+        ],
+        "snap_first": true
+      },
+      "vibrato": {
+        "length": 0,
+        "period": 180,
+        "depth": 20,
+        "in": 20,
+        "out": 20,
+        "shift": 0,
+        "drift": 0,
+        "vol_link": 0
+      },
+      "phoneme_expressions": [
+        {
+          "index": 0,
+          "abbr": "vol",
+          "value": 56.69291338582677
+        }
+      ],
+      "phoneme_overrides": []
+    },
+    {
+      "track": 0,
+      "position": 110880,
+      "duration": 480,
+      "tone": 64,
+      "lyric": "わ",
+      "pitch": {
+        "data": [
+          {
+            "x": -40.0,
+            "y": -1.8,
+            "shape": "io"
+          },
+          {
+            "x": 40.0,
+            "y": 0.0,
+            "shape": "io"
+          }
+        ],
+        "snap_first": true
+      },
+      "vibrato": {
+        "length": 0,
+        "period": 180,
+        "depth": 20,
+        "in": 20,
+        "out": 20,
+        "shift": 0,
+        "drift": 0,
+        "vol_link": 0
+      },
+      "phoneme_expressions": [
+        {
+          "index": 0,
+          "abbr": "vol",
+          "value": 56.69291338582677
+        }
+      ],
+      "phoneme_overrides": []
+    },
+    {
+      "track": 0,
+      "position": 111360,
+      "duration": 1248,
+      "tone": 65,
+      "lyric": "せ",
+      "pitch": {
+        "data": [
+          {
+            "x": -40.0,
+            "y": -1.8,
+            "shape": "io"
+          },
+          {
+            "x": 40.0,
+            "y": 0.0,
+            "shape": "io"
+          }
+        ],
+        "snap_first": true
+      },
+      "vibrato": {
+        "length": 40,
+        "period": 185,
+        "depth": 20,
+        "in": 20,
+        "out": 20,
+        "shift": 0,
+        "drift": 0,
+        "vol_link": 0
+      },
+      "phoneme_expressions": [
+        {
+          "index": 0,
+          "abbr": "vol",
+          "value": 56.69291338582677
+        }
+      ],
+      "phoneme_overrides": []
+    },
+    {
+      "track": 0,
+      "position": 118080,
+      "duration": 480,
+      "tone": 64,
+      "lyric": "ら",
+      "pitch": {
+        "data": [
+          {
+            "x": -40.0,
+            "y": -1.8,
+            "shape": "io"
+          },
+          {
+            "x": 40.0,
+            "y": 0.0,
+            "shape": "io"
+          }
+        ],
+        "snap_first": true
+      },
+      "vibrato": {
+        "length": 0,
+        "period": 180,
+        "depth": 20,
+        "in": 20,
+        "out": 20,
+        "shift": 0,
+        "drift": 0,
+        "vol_link": 0
+      },
+      "phoneme_expressions": [
+        {
+          "index": 0,
+          "abbr": "vol",
+          "value": 56.69291338582677
+        }
+      ],
+      "phoneme_overrides": []
+    },
+    {
+      "track": 0,
+      "position": 118560,
+      "duration": 480,
+      "tone": 62,
+      "lyric": "へ",
+      "pitch": {
+        "data": [
+          {
+            "x": -40.0,
+            "y": -1.8,
+            "shape": "io"
+          },
+          {
+            "x": 40.0,
+            "y": 0.0,
+            "shape": "io"
+          }
+        ],
+        "snap_first": true
+      },
+      "vibrato": {
+        "length": 0,
+        "period": 180,
+        "depth": 20,
+        "in": 20,
+        "out": 20,
+        "shift": 0,
+        "drift": 0,
+        "vol_link": 0
+      },
+      "phoneme_expressions": [
+        {
+          "index": 0,
+          "abbr": "vol",
+          "value": 56.69291338582677
+        }
+      ],
+      "phoneme_overrides": []
+    },
+    {
+      "track": 0,
+      "position": 119040,
+      "duration": 480,
+      "tone": 60,
+      "lyric": "ゆ",
+      "pitch": {
+        "data": [
+          {
+            "x": -40.0,
+            "y": -1.8,
+            "shape": "io"
+          },
+          {
+            "x": 40.0,
+            "y": 0.0,
+            "shape": "io"
+          }
+        ],
+        "snap_first": true
+      },
+      "vibrato": {
+        "length": 0,
+        "period": 180,
+        "depth": 20,
+        "in": 20,
+        "out": 20,
+        "shift": 0,
+        "drift": 0,
+        "vol_link": 0
+      },
+      "phoneme_expressions": [
+        {
+          "index": 0,
+          "abbr": "vol",
+          "value": 56.69291338582677
+        }
+      ],
+      "phoneme_overrides": []
+    },
+    {
+      "track": 0,
+      "position": 119520,
+      "duration": 1248,
+      "tone": 62,
+      "lyric": "く",
+      "pitch": {
+        "data": [
+          {
+            "x": -40.0,
+            "y": -1.8,
+            "shape": "io"
+          },
+          {
+            "x": 40.0,
+            "y": 0.0,
+            "shape": "io"
+          }
+        ],
+        "snap_first": true
+      },
+      "vibrato": {
+        "length": 40,
+        "period": 185,
+        "depth": 20,
+        "in": 20,
+        "out": 20,
+        "shift": 0,
+        "drift": 0,
+        "vol_link": 0
+      },
+      "phoneme_expressions": [
+        {
+          "index": 0,
+          "abbr": "vol",
+          "value": 56.69291338582677
+        }
+      ],
+      "phoneme_overrides": []
+    },
+    {
+      "track": 0,
+      "position": 125280,
+      "duration": 480,
+      "tone": 69,
+      "lyric": "め",
+      "pitch": {
+        "data": [
+          {
+            "x": -40.0,
+            "y": -1.8,
+            "shape": "io"
+          },
+          {
+            "x": 40.0,
+            "y": 0.0,
+            "shape": "io"
+          }
+        ],
+        "snap_first": true
+      },
+      "vibrato": {
+        "length": 0,
+        "period": 180,
+        "depth": 20,
+        "in": 20,
+        "out": 20,
+        "shift": 0,
+        "drift": 0,
+        "vol_link": 0
+      },
+      "phoneme_expressions": [
+        {
+          "index": 0,
+          "abbr": "vol",
+          "value": 56.69291338582677
+        }
+      ],
+      "phoneme_overrides": []
+    },
+    {
+      "track": 0,
+      "position": 125760,
+      "duration": 480,
+      "tone": 70,
+      "lyric": "も",
+      "pitch": {
+        "data": [
+          {
+            "x": -40.0,
+            "y": -1.8,
+            "shape": "io"
+          },
+          {
+            "x": 40.0,
+            "y": 0.0,
+            "shape": "io"
+          }
+        ],
+        "snap_first": true
+      },
+      "vibrato": {
+        "length": 0,
+        "period": 180,
+        "depth": 20,
+        "in": 20,
+        "out": 20,
+        "shift": 0,
+        "drift": 0,
+        "vol_link": 0
+      },
+      "phoneme_expressions": [
+        {
+          "index": 0,
+          "abbr": "vol",
+          "value": 56.69291338582677
+        }
+      ],
+      "phoneme_overrides": []
+    },
+    {
+      "track": 0,
+      "position": 126240,
+      "duration": 480,
+      "tone": 69,
+      "lyric": "い",
+      "pitch": {
+        "data": [
+          {
+            "x": -40.0,
+            "y": -1.8,
+            "shape": "io"
+          },
+          {
+            "x": 40.0,
+            "y": 0.0,
+            "shape": "io"
+          }
+        ],
+        "snap_first": true
+      },
+      "vibrato": {
+        "length": 0,
+        "period": 180,
+        "depth": 20,
+        "in": 20,
+        "out": 20,
+        "shift": 0,
+        "drift": 0,
+        "vol_link": 0
+      },
+      "phoneme_expressions": [
+        {
+          "index": 0,
+          "abbr": "vol",
+          "value": 56.69291338582677
+        }
+      ],
+      "phoneme_overrides": []
+    },
+    {
+      "track": 0,
+      "position": 126720,
+      "duration": 1248,
+      "tone": 65,
+      "lyric": "ま",
+      "pitch": {
+        "data": [
+          {
+            "x": -40.0,
+            "y": -1.8,
+            "shape": "io"
+          },
+          {
+            "x": 40.0,
+            "y": 0.0,
+            "shape": "io"
+          }
+        ],
+        "snap_first": true
+      },
+      "vibrato": {
+        "length": 40,
+        "period": 185,
+        "depth": 20,
+        "in": 20,
+        "out": 20,
+        "shift": 0,
+        "drift": 0,
+        "vol_link": 0
+      },
+      "phoneme_expressions": [
+        {
+          "index": 0,
+          "abbr": "vol",
+          "value": 56.69291338582677
+        }
+      ],
+      "phoneme_overrides": []
+    },
+    {
+      "track": 0,
+      "position": 132960,
+      "duration": 480,
+      "tone": 65,
+      "lyric": "を",
+      "pitch": {
+        "data": [
+          {
+            "x": -40.0,
+            "y": -1.8,
+            "shape": "io"
+          },
+          {
+            "x": 40.0,
+            "y": 0.0,
+            "shape": "io"
+          }
+        ],
+        "snap_first": true
+      },
+      "vibrato": {
+        "length": 0,
+        "period": 180,
+        "depth": 20,
+        "in": 20,
+        "out": 20,
+        "shift": 0,
+        "drift": 0,
+        "vol_link": 0
+      },
+      "phoneme_expressions": [
+        {
+          "index": 0,
+          "abbr": "vol",
+          "value": 56.69291338582677
+        }
+      ],
+      "phoneme_overrides": []
+    },
+    {
+      "track": 0,
+      "position": 133440,
+      "duration": 480,
+      "tone": 64,
+      "lyric": "う",
+      "pitch": {
+        "data": [
+          {
+            "x": -40.0,
+            "y": -1.8,
+            "shape": "io"
+          },
+          {
+            "x": 40.0,
+            "y": 0.0,
+            "shape": "io"
+          }
+        ],
+        "snap_first": true
+      },
+      "vibrato": {
+        "length": 0,
+        "period": 180,
+        "depth": 20,
+        "in": 20,
+        "out": 20,
+        "shift": 0,
+        "drift": 0,
+        "vol_link": 0
+      },
+      "phoneme_expressions": [
+        {
+          "index": 0,
+          "abbr": "vol",
+          "value": 56.69291338582677
+        }
+      ],
+      "phoneme_overrides": []
+    },
+    {
+      "track": 0,
+      "position": 133920,
+      "duration": 480,
+      "tone": 62,
+      "lyric": "た",
+      "pitch": {
+        "data": [
+          {
+            "x": -40.0,
+            "y": -1.8,
+            "shape": "io"
+          },
+          {
+            "x": 40.0,
+            "y": 0.0,
+            "shape": "io"
+          }
+        ],
+        "snap_first": true
+      },
+      "vibrato": {
+        "length": 0,
+        "period": 180,
+        "depth": 20,
+        "in": 20,
+        "out": 20,
+        "shift": 0,
+        "drift": 0,
+        "vol_link": 0
+      },
+      "phoneme_expressions": [
+        {
+          "index": 0,
+          "abbr": "vol",
+          "value": 56.69291338582677
+        }
+      ],
+      "phoneme_overrides": []
+    },
+    {
+      "track": 0,
+      "position": 134400,
+      "duration": 1248,
+      "tone": 58,
+      "lyric": "う",
+      "pitch": {
+        "data": [
+          {
+            "x": -40.0,
+            "y": -1.8,
+            "shape": "io"
+          },
+          {
+            "x": 40.0,
+            "y": 0.0,
+            "shape": "io"
+          }
+        ],
+        "snap_first": true
+      },
+      "vibrato": {
+        "length": 40,
+        "period": 185,
+        "depth": 20,
+        "in": 20,
+        "out": 20,
+        "shift": 0,
+        "drift": 0,
+        "vol_link": 0
+      },
+      "phoneme_expressions": [
+        {
+          "index": 0,
+          "abbr": "vol",
+          "value": 56.69291338582677
+        }
+      ],
+      "phoneme_overrides": []
+    }
+  ],
+  "audio_sha256": "22867fcf0c77ce447577225e73351a416778a653a9fd6f78f62e0f51b6511cc1",
+  "phonemes_sha256": "0a32d6f2a4de954097ea2c92c8068ab37cdf38879f28a3a133344c9a4806b4c0",
+  "subjective_listening": "未進行聽覺評估",
+  "engine_log": "{\"status\":\"ok\",\"engine\":\"1.0.0.0\",\"parts\":[{\"track\":0,\"notes\":16,\"phonemes\":[{\"alias\":\"- \\u3044D4\",\"error\":false},{\"alias\":\"i \\u3042D4\",\"error\":false},{\"alias\":\"a \\u308FD4\",\"error\":false},{\"alias\":\"a \\u305BD4\",\"error\":false},{\"alias\":\"- \\u3089D4\",\"error\":false},{\"alias\":\"a \\u3078D4\",\"error\":false},{\"alias\":\"e \\u3086\",\"error\":false},{\"alias\":\"u \\u304FD4\",\"error\":false},{\"alias\":\"- \\u3081G4\",\"error\":false},{\"alias\":\"e \\u3082G4\",\"error\":false},{\"alias\":\"o \\u3044G4\",\"error\":false},{\"alias\":\"i \\u307ED4\",\"error\":false},{\"alias\":\"- \\u3092D4\",\"error\":false},{\"alias\":\"o \\u3046D4\",\"error\":false},{\"alias\":\"u \\u305FD4\",\"error\":false},{\"alias\":\"a \\u3046\",\"error\":false}],\"phrases\":4}]}\n"
+}

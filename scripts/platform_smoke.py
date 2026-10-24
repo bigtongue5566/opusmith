@@ -60,10 +60,20 @@ def main():
         for relative in installed[platform]:
             installed_root = (sandbox/relative).parents[2]
             matches = (installed_root/"src/opusmith/synth.py").read_bytes() == (package/"src/opusmith/synth.py").read_bytes()
-            copied_runtime_checks.append({"platform": platform, "source_matches_release": matches})
+            vocal_matches = all((installed_root/p).read_bytes() == (package/p).read_bytes() for p in
+                ("src/opusmith/vocals.py", "skills/opusmith/references/vocals/voicebanks.json",
+                 "adapters/openutau/Program.cs"))
+            copied_runtime_checks.append({"platform": platform, "source_matches_release": matches,
+                                          "vocal_sources_match_release": vocal_matches})
             run(platform+"-runtime", shutil.which("uv"),
                 ["run", "--offline", "--no-dev", "--python", sys.executable, "--project", str(installed_root),
                  "python", str(installed_root/"scripts/doctor.py")], os.environ.copy())
+            run(platform+"-vocal-load", shutil.which("uv"),
+                ["run", "--offline", "--no-dev", "--python", sys.executable,
+                 "--project", str(installed_root), "python", "-c",
+                 "from opusmith.vocals import load_ustx, validate_ustx; import sys; "
+                 "print({'native_vocal_notes':len(validate_ustx(load_ustx(sys.argv[1])))} )",
+                 str(ROOT/"examples/projects/seams-of-dawn/lead.ustx")], os.environ.copy())
     if installed["codex"]:
         installed_root = (sandbox/installed["codex"][0]).parents[2]
         run("codex-roles", shutil.which("uv"),
@@ -75,7 +85,12 @@ def main():
                "model_invocations": 0,
                "limits": "CLI安裝與manifest/檔案驗證；未執行已登入模型的自然語言創作或原生角色委派。"}
     (ROOT/"docs/platform-smoke.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(json.dumps(payload, ensure_ascii=False, indent=2))
+    failed = [r for r in results if r.get("exit_code") != 0]
+    if failed or not all(installed.values()) or not all(
+            r["source_matches_release"] and r["vocal_sources_match_release"] for r in copied_runtime_checks):
+        raise RuntimeError("Platform smoke failed; inspect docs/platform-smoke.json")
+    print(json.dumps({"commands_passed":len(results),"installed_platforms":list(installed),
+                      "vocal_sources_match_release":True,"model_invocations":0},ensure_ascii=False))
 
 
 if __name__ == "__main__":

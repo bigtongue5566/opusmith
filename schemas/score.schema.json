@@ -182,6 +182,18 @@
     "Note": {
       "additionalProperties": false,
       "properties": {
+        "lyric": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lyric"
+        },
         "pitch": {
           "maximum": 127,
           "minimum": 0,
@@ -452,6 +464,17 @@
         "patch": {
           "$ref": "#/$defs/Patch"
         },
+        "vocal": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VocalRender"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "effects": {
           "$ref": "#/$defs/Effects"
         },
@@ -490,6 +513,31 @@
         "patch"
       ],
       "title": "Track",
+      "type": "object"
+    },
+    "VocalRender": {
+      "additionalProperties": false,
+      "description": "Frozen, aligned OpenUtau audio plus editable source and provenance.",
+      "properties": {
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "ustx": {
+          "title": "Ustx",
+          "type": "string"
+        },
+        "receipt": {
+          "title": "Receipt",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "ustx",
+        "receipt"
+      ],
+      "title": "VocalRender",
       "type": "object"
     }
   },

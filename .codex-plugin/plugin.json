@@ -1,6 +1,6 @@
 {
   "name": "opusmith",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Craft music, not just generate it. Local, editable multitrack music production.",
   "author": {"name": "Opusmith contributors"},
   "license": "MIT",

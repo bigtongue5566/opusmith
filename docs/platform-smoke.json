@@ -31,7 +31,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "stdout": "{\n  \"pluginId\": \"opusmith@opusmith-local\",\n  \"name\": \"opusmith\",\n  \"marketplaceName\": \"opusmith-local\",\n  \"version\": \"0.1.0\",\n  \"installedPath\": \"C:\\\\Users\\\\BigTongue\\\\Documents\\\\git project\\\\opusmith\\\\.cache\\\\platform-smoke-2ef53beb\\\\codex\\\\plugins\\\\cache\\\\opusmith-local\\\\opusmith\\\\0.1.0\",\n  \"authPolicy\": \"ON_INSTALL\"\n}\n",
+      "stdout": "{\n  \"pluginId\": \"opusmith@opusmith-local\",\n  \"name\": \"opusmith\",\n  \"marketplaceName\": \"opusmith-local\",\n  \"version\": \"0.2.0\",\n  \"installedPath\": \"C:\\\\Users\\\\BigTongue\\\\Documents\\\\git project\\\\opusmith\\\\.cache\\\\platform-smoke-c0a366fa\\\\codex\\\\plugins\\\\cache\\\\opusmith-local\\\\opusmith\\\\0.2.0\",\n  \"authPolicy\": \"ON_INSTALL\"\n}\n",
       "stderr": ""
     },
     {
@@ -42,7 +42,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "stdout": "{\n  \"installed\": [\n    {\n      \"pluginId\": \"opusmith@opusmith-local\",\n      \"name\": \"opusmith\",\n      \"marketplaceName\": \"opusmith-local\",\n      \"version\": \"0.1.0\",\n      \"installed\": true,\n      \"enabled\": true,\n      \"source\": {\n        \"source\": \"local\",\n        \"path\": \"C:\\\\Users\\\\BigTongue\\\\Documents\\\\git project\\\\opusmith\\\\dist\\\\marketplace\\\\plugins\\\\opusmith\"\n      },\n      \"marketplaceSource\": {\n        \"sourceType\": \"local\",\n        \"source\": \"\\\\\\\\?\\\\C:\\\\Users\\\\BigTongue\\\\Documents\\\\git project\\\\opusmith\\\\dist\\\\marketplace\"\n      },\n      \"installPolicy\": \"AVAILABLE\",\n      \"authPolicy\": \"ON_INSTALL\"\n    }\n  ],\n  \"available\": []\n}\n",
+      "stdout": "{\n  \"installed\": [\n    {\n      \"pluginId\": \"opusmith@opusmith-local\",\n      \"name\": \"opusmith\",\n      \"marketplaceName\": \"opusmith-local\",\n      \"version\": \"0.2.0\",\n      \"installed\": true,\n      \"enabled\": true,\n      \"source\": {\n        \"source\": \"local\",\n        \"path\": \"C:\\\\Users\\\\BigTongue\\\\Documents\\\\git project\\\\opusmith\\\\dist\\\\marketplace\\\\plugins\\\\opusmith\"\n      },\n      \"marketplaceSource\": {\n        \"sourceType\": \"local\",\n        \"source\": \"\\\\\\\\?\\\\C:\\\\Users\\\\BigTongue\\\\Documents\\\\git project\\\\opusmith\\\\dist\\\\marketplace\"\n      },\n      \"installPolicy\": \"AVAILABLE\",\n      \"authPolicy\": \"ON_INSTALL\"\n    }\n  ],\n  \"available\": []\n}\n",
       "stderr": ""
     },
     {
@@ -99,7 +99,7 @@
         "--json"
       ],
       "exit_code": 0,
-      "stdout": "[\n  {\n    \"id\": \"opusmith@opusmith-local\",\n    \"version\": \"0.1.0\",\n    \"scope\": \"user\",\n    \"enabled\": true,\n    \"installPath\": \"C:\\\\Users\\\\BigTongue\\\\Documents\\\\git project\\\\opusmith\\\\.cache\\\\platform-smoke-2ef53beb\\\\claude\\\\plugins\\\\cache\\\\opusmith-local\\\\opusmith\\\\0.1.0\",\n    \"readFromFolder\": \"C:\\\\Users\\\\BigTongue\\\\Documents\\\\git project\\\\opusmith\\\\dist\\\\marketplace\\\\plugins\\\\opusmith\",\n    \"folderVersion\": \"0.1.0\",\n    \"installedAt\": \"2026-10-24T18:14:35.287Z\",\n    \"lastUpdated\": \"2026-10-24T18:14:35.287Z\",\n    \"projectEnabled\": false\n  }\n]\n",
+      "stdout": "[\n  {\n    \"id\": \"opusmith@opusmith-local\",\n    \"version\": \"0.2.0\",\n    \"scope\": \"user\",\n    \"enabled\": true,\n    \"installPath\": \"C:\\\\Users\\\\BigTongue\\\\Documents\\\\git project\\\\opusmith\\\\.cache\\\\platform-smoke-c0a366fa\\\\claude\\\\plugins\\\\cache\\\\opusmith-local\\\\opusmith\\\\0.2.0\",\n    \"readFromFolder\": \"C:\\\\Users\\\\BigTongue\\\\Documents\\\\git project\\\\opusmith\\\\dist\\\\marketplace\\\\plugins\\\\opusmith\",\n    \"folderVersion\": \"0.2.0\",\n    \"installedAt\": \"2026-10-24T19:44:23.508Z\",\n    \"lastUpdated\": \"2026-10-24T19:44:23.508Z\",\n    \"projectEnabled\": false\n  }\n]\n",
       "stderr": ""
     },
     {
@@ -111,13 +111,32 @@
         "--python",
         "C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.venv\\Scripts\\python.exe",
         "--project",
-        "C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.cache\\platform-smoke-2ef53beb\\codex\\plugins\\cache\\opusmith-local\\opusmith\\0.1.0",
+        "C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.cache\\platform-smoke-c0a366fa\\codex\\plugins\\cache\\opusmith-local\\opusmith\\0.2.0",
         "python",
-        "C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.cache\\platform-smoke-2ef53beb\\codex\\plugins\\cache\\opusmith-local\\opusmith\\0.1.0\\scripts\\doctor.py"
+        "C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.cache\\platform-smoke-c0a366fa\\codex\\plugins\\cache\\opusmith-local\\opusmith\\0.2.0\\scripts\\doctor.py"
       ],
       "exit_code": 0,
-      "stdout": "{\n  \"status\": \"ok\",\n  \"real_audio\": {\n    \"duration_seconds\": 5.0,\n    \"sample_rate\": 22050,\n    \"channels\": 2,\n    \"finite\": true,\n    \"non_silent\": true,\n    \"rms_dbfs\": -20.185358949076946,\n    \"sample_peak_dbfs\": -6.009550529472131,\n    \"estimated_true_peak_dbfs\": -5.985703341760686,\n    \"integrated_lufs\": -14.000000199168785,\n    \"clipped_samples\": 0,\n    \"dc_offset\": [\n      2.7618202693702187e-06,\n      2.7618202693702187e-06\n    ],\n    \"stereo_correlation\": 1.0,\n    \"mid_rms_dbfs\": -20.185359299874083,\n    \"side_rms_dbfs\": -240.0,\n    \"active_fraction\": 0.42,\n    \"subjective_listening\": \"未進行；訊號分析不能代替聆聽。\"\n  },\n  \"dependencies\": {\n    \"opusmith\": \"0.1.0\",\n    \"numpy\": \"2.5.4\",\n    \"scipy\": \"1.18.1\",\n    \"mido\": \"1.3.3\",\n    \"soundfile\": \"0.14.0\",\n    \"pedalboard\": \"0.9.26\",\n    \"pyloudnorm\": \"0.2.0\"\n  }\n}\n",
-      "stderr": "warning: `VIRTUAL_ENV=C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.venv` does not match the project environment path `codex\\plugins\\cache\\opusmith-local\\opusmith\\0.1.0\\.venv` and will be ignored; use `--active` to target the active environment instead\nUsing CPython 3.12.11 interpreter at: C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.venv\\Scripts\\python.exe\nCreating virtual environment at: codex\\plugins\\cache\\opusmith-local\\opusmith\\0.1.0\\.venv\n   Building opusmith @ file:///C:/Users/BigTongue/Documents/git%20project/opusmith/.cache/platform-smoke-2ef53beb/codex/plugins/cache/opusmith-local/opusmith/0.1.0\n      Built opusmith @ file:///C:/Users/BigTongue/Documents/git%20project/opusmith/.cache/platform-smoke-2ef53beb/codex/plugins/cache/opusmith-local/opusmith/0.1.0\nInstalled 22 packages in 956ms\n"
+      "stdout": "{\n  \"status\": \"ok\",\n  \"real_audio\": {\n    \"duration_seconds\": 5.0,\n    \"sample_rate\": 22050,\n    \"channels\": 2,\n    \"finite\": true,\n    \"non_silent\": true,\n    \"rms_dbfs\": -20.185358949076946,\n    \"sample_peak_dbfs\": -6.009550529472131,\n    \"estimated_true_peak_dbfs\": -5.985703341760686,\n    \"integrated_lufs\": -14.000000199168785,\n    \"clipped_samples\": 0,\n    \"dc_offset\": [\n      2.7618202693702187e-06,\n      2.7618202693702187e-06\n    ],\n    \"stereo_correlation\": 1.0,\n    \"mid_rms_dbfs\": -20.185359299874083,\n    \"side_rms_dbfs\": -240.0,\n    \"active_fraction\": 0.42,\n    \"subjective_listening\": \"未進行；訊號分析不能代替聆聽。\"\n  },\n  \"dependencies\": {\n    \"opusmith\": \"0.2.0\",\n    \"numpy\": \"2.5.4\",\n    \"scipy\": \"1.18.1\",\n    \"mido\": \"1.3.3\",\n    \"soundfile\": \"0.14.0\",\n    \"pedalboard\": \"0.9.26\",\n    \"pyloudnorm\": \"0.2.0\"\n  }\n}\n",
+      "stderr": "warning: `VIRTUAL_ENV=C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.venv` does not match the project environment path `codex\\plugins\\cache\\opusmith-local\\opusmith\\0.2.0\\.venv` and will be ignored; use `--active` to target the active environment instead\nUsing CPython 3.12.11 interpreter at: C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.venv\\Scripts\\python.exe\nCreating virtual environment at: codex\\plugins\\cache\\opusmith-local\\opusmith\\0.2.0\\.venv\n   Building opusmith @ file:///C:/Users/BigTongue/Documents/git%20project/opusmith/.cache/platform-smoke-c0a366fa/codex/plugins/cache/opusmith-local/opusmith/0.2.0\n      Built opusmith @ file:///C:/Users/BigTongue/Documents/git%20project/opusmith/.cache/platform-smoke-c0a366fa/codex/plugins/cache/opusmith-local/opusmith/0.2.0\nInstalled 24 packages in 1.23s\n"
+    },
+    {
+      "platform": "codex-vocal-load",
+      "arguments": [
+        "run",
+        "--offline",
+        "--no-dev",
+        "--python",
+        "C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.venv\\Scripts\\python.exe",
+        "--project",
+        "C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.cache\\platform-smoke-c0a366fa\\codex\\plugins\\cache\\opusmith-local\\opusmith\\0.2.0",
+        "python",
+        "-c",
+        "from opusmith.vocals import load_ustx, validate_ustx; import sys; print({'native_vocal_notes':len(validate_ustx(load_ustx(sys.argv[1])))} )",
+        "C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\examples\\projects\\seams-of-dawn\\lead.ustx"
+      ],
+      "exit_code": 0,
+      "stdout": "{'native_vocal_notes': 149}\n",
+      "stderr": "warning: `VIRTUAL_ENV=C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.venv` does not match the project environment path `codex\\plugins\\cache\\opusmith-local\\opusmith\\0.2.0\\.venv` and will be ignored; use `--active` to target the active environment instead\n"
     },
     {
       "platform": "claude-runtime",
@@ -128,13 +147,32 @@
         "--python",
         "C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.venv\\Scripts\\python.exe",
         "--project",
-        "C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.cache\\platform-smoke-2ef53beb\\claude\\plugins\\cache\\opusmith-local\\opusmith\\0.1.0",
+        "C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.cache\\platform-smoke-c0a366fa\\claude\\plugins\\cache\\opusmith-local\\opusmith\\0.2.0",
         "python",
-        "C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.cache\\platform-smoke-2ef53beb\\claude\\plugins\\cache\\opusmith-local\\opusmith\\0.1.0\\scripts\\doctor.py"
+        "C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.cache\\platform-smoke-c0a366fa\\claude\\plugins\\cache\\opusmith-local\\opusmith\\0.2.0\\scripts\\doctor.py"
       ],
       "exit_code": 0,
-      "stdout": "{\n  \"status\": \"ok\",\n  \"real_audio\": {\n    \"duration_seconds\": 5.0,\n    \"sample_rate\": 22050,\n    \"channels\": 2,\n    \"finite\": true,\n    \"non_silent\": true,\n    \"rms_dbfs\": -20.185358949076946,\n    \"sample_peak_dbfs\": -6.009550529472131,\n    \"estimated_true_peak_dbfs\": -5.985703341760686,\n    \"integrated_lufs\": -14.000000199168785,\n    \"clipped_samples\": 0,\n    \"dc_offset\": [\n      2.7618202693702187e-06,\n      2.7618202693702187e-06\n    ],\n    \"stereo_correlation\": 1.0,\n    \"mid_rms_dbfs\": -20.185359299874083,\n    \"side_rms_dbfs\": -240.0,\n    \"active_fraction\": 0.42,\n    \"subjective_listening\": \"未進行；訊號分析不能代替聆聽。\"\n  },\n  \"dependencies\": {\n    \"opusmith\": \"0.1.0\",\n    \"numpy\": \"2.5.4\",\n    \"scipy\": \"1.18.1\",\n    \"mido\": \"1.3.3\",\n    \"soundfile\": \"0.14.0\",\n    \"pedalboard\": \"0.9.26\",\n    \"pyloudnorm\": \"0.2.0\"\n  }\n}\n",
-      "stderr": "warning: `VIRTUAL_ENV=C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.venv` does not match the project environment path `claude\\plugins\\cache\\opusmith-local\\opusmith\\0.1.0\\.venv` and will be ignored; use `--active` to target the active environment instead\nUsing CPython 3.12.11 interpreter at: C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.venv\\Scripts\\python.exe\nCreating virtual environment at: claude\\plugins\\cache\\opusmith-local\\opusmith\\0.1.0\\.venv\n   Building opusmith @ file:///C:/Users/BigTongue/Documents/git%20project/opusmith/.cache/platform-smoke-2ef53beb/claude/plugins/cache/opusmith-local/opusmith/0.1.0\n      Built opusmith @ file:///C:/Users/BigTongue/Documents/git%20project/opusmith/.cache/platform-smoke-2ef53beb/claude/plugins/cache/opusmith-local/opusmith/0.1.0\nInstalled 22 packages in 1.24s\n"
+      "stdout": "{\n  \"status\": \"ok\",\n  \"real_audio\": {\n    \"duration_seconds\": 5.0,\n    \"sample_rate\": 22050,\n    \"channels\": 2,\n    \"finite\": true,\n    \"non_silent\": true,\n    \"rms_dbfs\": -20.185358949076946,\n    \"sample_peak_dbfs\": -6.009550529472131,\n    \"estimated_true_peak_dbfs\": -5.985703341760686,\n    \"integrated_lufs\": -14.000000199168785,\n    \"clipped_samples\": 0,\n    \"dc_offset\": [\n      2.7618202693702187e-06,\n      2.7618202693702187e-06\n    ],\n    \"stereo_correlation\": 1.0,\n    \"mid_rms_dbfs\": -20.185359299874083,\n    \"side_rms_dbfs\": -240.0,\n    \"active_fraction\": 0.42,\n    \"subjective_listening\": \"未進行；訊號分析不能代替聆聽。\"\n  },\n  \"dependencies\": {\n    \"opusmith\": \"0.2.0\",\n    \"numpy\": \"2.5.4\",\n    \"scipy\": \"1.18.1\",\n    \"mido\": \"1.3.3\",\n    \"soundfile\": \"0.14.0\",\n    \"pedalboard\": \"0.9.26\",\n    \"pyloudnorm\": \"0.2.0\"\n  }\n}\n",
+      "stderr": "warning: `VIRTUAL_ENV=C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.venv` does not match the project environment path `claude\\plugins\\cache\\opusmith-local\\opusmith\\0.2.0\\.venv` and will be ignored; use `--active` to target the active environment instead\nUsing CPython 3.12.11 interpreter at: C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.venv\\Scripts\\python.exe\nCreating virtual environment at: claude\\plugins\\cache\\opusmith-local\\opusmith\\0.2.0\\.venv\n   Building opusmith @ file:///C:/Users/BigTongue/Documents/git%20project/opusmith/.cache/platform-smoke-c0a366fa/claude/plugins/cache/opusmith-local/opusmith/0.2.0\n      Built opusmith @ file:///C:/Users/BigTongue/Documents/git%20project/opusmith/.cache/platform-smoke-c0a366fa/claude/plugins/cache/opusmith-local/opusmith/0.2.0\nInstalled 24 packages in 2.03s\n"
+    },
+    {
+      "platform": "claude-vocal-load",
+      "arguments": [
+        "run",
+        "--offline",
+        "--no-dev",
+        "--python",
+        "C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.venv\\Scripts\\python.exe",
+        "--project",
+        "C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.cache\\platform-smoke-c0a366fa\\claude\\plugins\\cache\\opusmith-local\\opusmith\\0.2.0",
+        "python",
+        "-c",
+        "from opusmith.vocals import load_ustx, validate_ustx; import sys; print({'native_vocal_notes':len(validate_ustx(load_ustx(sys.argv[1])))} )",
+        "C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\examples\\projects\\seams-of-dawn\\lead.ustx"
+      ],
+      "exit_code": 0,
+      "stdout": "{'native_vocal_notes': 149}\n",
+      "stderr": "warning: `VIRTUAL_ENV=C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.venv` does not match the project environment path `claude\\plugins\\cache\\opusmith-local\\opusmith\\0.2.0\\.venv` and will be ignored; use `--active` to target the active environment instead\n"
     },
     {
       "platform": "codex-roles",
@@ -145,32 +183,34 @@
         "--python",
         "C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.venv\\Scripts\\python.exe",
         "--project",
-        "C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.cache\\platform-smoke-2ef53beb\\codex\\plugins\\cache\\opusmith-local\\opusmith\\0.1.0",
+        "C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.cache\\platform-smoke-c0a366fa\\codex\\plugins\\cache\\opusmith-local\\opusmith\\0.2.0",
         "python",
-        "C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.cache\\platform-smoke-2ef53beb\\codex\\plugins\\cache\\opusmith-local\\opusmith\\0.1.0\\scripts\\install_codex_roles.py",
-        "C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.cache\\platform-smoke-2ef53beb\\song-workspace"
+        "C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.cache\\platform-smoke-c0a366fa\\codex\\plugins\\cache\\opusmith-local\\opusmith\\0.2.0\\scripts\\install_codex_roles.py",
+        "C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.cache\\platform-smoke-c0a366fa\\song-workspace"
       ],
       "exit_code": 0,
-      "stdout": "C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.cache\\platform-smoke-2ef53beb\\song-workspace\\.codex\\agents\n",
-      "stderr": "warning: `VIRTUAL_ENV=C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.venv` does not match the project environment path `codex\\plugins\\cache\\opusmith-local\\opusmith\\0.1.0\\.venv` and will be ignored; use `--active` to target the active environment instead\n"
+      "stdout": "C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.cache\\platform-smoke-c0a366fa\\song-workspace\\.codex\\agents\n",
+      "stderr": "warning: `VIRTUAL_ENV=C:\\Users\\BigTongue\\Documents\\git project\\opusmith\\.venv` does not match the project environment path `codex\\plugins\\cache\\opusmith-local\\opusmith\\0.2.0\\.venv` and will be ignored; use `--active` to target the active environment instead\n"
     }
   ],
   "installed_skill_files": {
     "codex": [
-      "codex\\plugins\\cache\\opusmith-local\\opusmith\\0.1.0\\skills\\opusmith\\SKILL.md"
+      "codex\\plugins\\cache\\opusmith-local\\opusmith\\0.2.0\\skills\\opusmith\\SKILL.md"
     ],
     "claude": [
-      "claude\\plugins\\cache\\opusmith-local\\opusmith\\0.1.0\\skills\\opusmith\\SKILL.md"
+      "claude\\plugins\\cache\\opusmith-local\\opusmith\\0.2.0\\skills\\opusmith\\SKILL.md"
     ]
   },
   "copied_runtime_checks": [
     {
       "platform": "codex",
-      "source_matches_release": true
+      "source_matches_release": true,
+      "vocal_sources_match_release": true
     },
     {
       "platform": "claude",
-      "source_matches_release": true
+      "source_matches_release": true,
+      "vocal_sources_match_release": true
     }
   ],
   "model_invocations": 0,

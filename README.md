@@ -3,19 +3,21 @@
 **Craft music, not just generate it.**
 
 Opusmith 讓目前的 Codex 或 Claude Code Agent 自主作曲、編曲、設計合成音色、渲染與修訂作品。
-共用 Skills 與音樂知識，使用各平台原生 Subagents，不呼叫其他 LLM、Text-to-MIDI 或 Text-to-Audio。
+共用 Skills 與音樂知識，使用各平台原生 Subagents，不呼叫其他 LLM、Text-to-MIDI 或整曲生成服務。
+v0.2 新增本地 OpenUtau 歌聲：由 Agent 寫詞、作曲與調聲，再以傳統 UTAU 或 DiffSinger 渲染。
 每首作品是本地可編輯專案，保留多軌 MIDI、JSON Score、Python、音色參數、WAV/MP3、Stems、
 提示詞與版本、授權帳本及繁體中文報告。創作由 Agent 決定，Helpers 只約束工程正確性。
 
 ## 快速開始
 
 原始碼：[bigtongue5566/opusmith](https://github.com/bigtongue5566/opusmith)。
-[GitHub Releases](https://github.com/bigtongue5566/opusmith/releases/tag/v0.1.0)
-提供通用 Plugin、雙平台本地 marketplace，以及六首完整可重建作品與 MP3。
+[GitHub Releases](https://github.com/bigtongue5566/opusmith/releases/tag/v0.2.0)
+提供通用 Plugin、雙平台本地 marketplace、八份可編輯示範與 MP3；其中綺萱範例僅供非商業評估。
 
 需要 `uv`、Python 3.11+；`uv` 可自動取得合適 Python。Windows x64 已實測；其他系統需要
 NumPy、SciPy、Pedalboard、SoundFile 與 FFmpeg wheels 支援，尚未在實機全面測試。
-不需要 API key、外部模型、付費 DAW、GM SoundFont 或大型 sample library。
+器樂路徑不需要 API key、外部模型、付費 DAW、GM SoundFont 或大型 sample library。
+人聲為可選能力，另需 .NET SDK 10、OpenUtau 及聲庫；初次下載後可離線渲染。
 
 ```powershell
 git clone https://github.com/bigtongue5566/opusmith.git
@@ -32,7 +34,7 @@ Doctor 真的合成音樂、匯出再匯入 MIDI、編碼 MP3 並驗證 WAV 非�
 ## 安裝 Plugin
 
 兩平台使用**同一份** `skills/`、`roles/`、Python 與作品格式。
-解壓 `dist/opusmith-0.1.0.zip` 可取得通用 Plugin；Codex 本地安裝使用另附 marketplace 包。
+解壓 `dist/opusmith-0.2.0.zip` 可取得通用 Plugin；Codex 本地安裝使用另附 marketplace 包。
 首次由原始碼建立發行包：
 
 ```powershell
@@ -87,12 +89,12 @@ Plugin cache 若唯讀，將 `UV_PROJECT_ENVIRONMENT` 指向本地可寫快取�
 
 ## 真實作品與重建
 
-[examples/projects](examples/projects) 有五種指定風格與一首外部素材作品，
+[examples/projects](examples/projects) 有五種指定風格、一首外部素材作品、完整人聲歌曲及 DiffSinger 短句，
 每首 `CURRENT.json` 指向最近成功版本；`versions/` 保存歷史與失敗狀態。
 [作品索引](docs/EXAMPLES.md) 列出目前版本、時間、量測與試聽位置。
 Git 保留作品的 MIDI、Score、來源程式、創作紀錄與報告；大型音訊不放入 Git。
-請從 [v0.1.0 Release](https://github.com/bigtongue5566/opusmith/releases/tag/v0.1.0)
-下載 `opusmith-project-<風格>-0.1.0.zip`，解壓後即含該作品的完整歷史、音訊、Stems 及所需素材。
+請從 [v0.2.0 Release](https://github.com/bigtongue5566/opusmith/releases/tag/v0.2.0)
+下載 `opusmith-project-<作品>-0.2.0.zip`，解壓後即含該作品的完整歷史、音訊、Stems 及所需素材。
 MP3 亦可個別下載。完整作品包與小型 Plugin ZIP 分開，避免安裝 Plugin 時下載全部音樂。
 
 ```powershell
@@ -113,7 +115,31 @@ uv run --project "<song>/rebuild" python "<song>/source.py" --rerender "<song>"
 
 跨機器需先下載 Python wheels；相同套件／平台可重現 PCM，跨架構可能有浮點差異。
 Stems 是同起點、含個別處理的 24-bit FLAC；相加對應浮點 premaster，Master 另有固定增益。
-MIDI 只包含標準音符／CC／Pitch Bend／標記，不攜帶自訂 patch 或 DSP；JSON 與 Python 一併保存。
+MIDI 包含標準音符／歌詞／CC／Pitch Bend／標記，不攜帶自訂 patch、DSP 或完整 USTX 調聲；JSON、Python 與原生人聲專案一併保存。
+
+## OpenUtau 人聲
+
+預設聲庫為**波音リツ・キレ連續音**：免費、作者條款明確允許商用的獨立 UTAU 日語聲庫。
+以 OpenUtau 原生 VCV phonemizer 與 WORLDLINE-R 真正合成，不以音效或合成器假冒歌聲。
+《光の縫い目》是 2:39、九軌的完整驗收作品，包含原創主唱、和聲與局部修訂紀錄。
+
+安裝 [.NET SDK 10](https://dotnet.microsoft.com/download/dotnet/10.0)，再執行：
+
+```powershell
+uv run scripts/setup_vocals.py --bank ritsu-kire --dotnet "<dotnet.exe 的完整路徑>"
+uv run --offline python examples/vocal_song.py --settings ".cache/vocal-tools/ritsu-kire-settings.json" --output "my-vocal-song"
+uv run --offline python examples/vocal_song.py --settings ".cache/vocal-tools/ritsu-kire-settings.json" --output "my-vocal-song" --revise
+```
+
+自動安裝目前針對 Windows x64；其他 OS 可提供相應官方 0.1.576 runtime 路徑，但尚未實機驗證。
+首次從官方網址下載約 430MB 壓縮檔，SHA256 鎖定；不將聲庫或模型放進 Plugin。
+Python Helpers 保留歌詞、原生音高／顫音／音素表情、乾聲及引擎／授權收據；可在 OpenUtau 手動調聲。
+歌聲乾聲為上游原生 44.1kHz mono 16-bit，最終多軌混音為 24-bit WAV/FLAC。
+
+OpenVPI/DiffSinger 已用**綺萱 2.7.0** 實際產生中文歌聲。聲庫條款明文允許不限額商用輸出，
+但所需聲碼器權重另採 NC；本版未宣告其完整商業鏈已核准，僅開放明確標示的非商業評估。
+這不等於斷言所有聲碼器輸出禁止商用。正式商用路徑先使用已核對的波音リツ傳統音源。
+完整操作與授權區別見 [人聲製作指南](docs/VOCALS.md)。角色圖片不隨本套件使用或再分發。
 
 ## 知識與工具
 
@@ -123,6 +149,7 @@ MIDI 只包含標準音符／CC／Pitch Bend／標記，不攜帶自訂 patch �
 - [製作知識](skills/opusmith/references/production)：理論、動機發展、配器、真實 Patch、混音與母帶。
 - [Python 用法](skills/opusmith/references/tools.md)：Score、SMF、局部修改、渲染與外部音源接口。
 - [素材規範](skills/opusmith/references/assets.md)：Openverse、原始來源核對、下載與加工紀錄。
+- [人聲與調聲](skills/opusmith/references/vocals.md)：OpenUtau、USTX、音素、歌詞、表情與聲庫授權。
 - [驗收紀錄](docs/VALIDATION.md)：自動測試、真實輸出與尚未完成的驗收範圍。
 
 離線音色涵蓋 subtractive/supersaw、FM、additive、wavetable、Reese、噪音與合成鼓。
@@ -143,4 +170,4 @@ Natural language 在兩個已登入平台的完整現場創作驗收仍需實際
 外部素材為可選。預設只納入已核對 CC0 或 CC BY；NC/ND/unknown 拒絕，SA 需另外個案審查。
 Openverse 結果不視為授權證明。API 故障不阻止合成路徑。全部資料留本地，無自動上傳。
 
-MIT 為程式與知識庫授權；外部音訊的授權見各作品 `ASSET_CREDITS.md`。
+MIT 為本專案程式與知識庫授權；外部音訊、聲庫與歌聲的條款見各作品 `ASSET_CREDITS.md` 及收據。

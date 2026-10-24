@@ -12,7 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 INCLUDE = ["plugin.json", ".codex-plugin/plugin.json", ".claude-plugin/plugin.json",
            "skills", "src", "roles", "agents", "adapters", "scripts", "tests",
            "pyproject.toml", "uv.lock", "README.md", "LICENSE", "docs", "schemas", "examples/compose.py",
-           "examples/external_texture.py", "examples/reviewed-rain.json"]
+           "examples/external_texture.py", "examples/reviewed-rain.json",
+           "examples/vocal_song.py", "examples/vocal_study.py"]
 
 
 def files(root):
@@ -21,7 +22,8 @@ def files(root):
         if not path.exists():
             raise FileNotFoundError(path)
         for file in ([path] if path.is_file() else sorted(path.rglob("*"))):
-            if file.is_file() and "__pycache__" not in file.parts and file.suffix != ".pyc":
+            if (file.is_file() and not {"__pycache__", "obj", "bin"}.intersection(file.parts)
+                    and file.suffix != ".pyc"):
                 yield file
 
 

@@ -7,10 +7,12 @@ description: Compose, arrange, synthesize, render, revise and analyze editable m
 
 **Craft music, not just generate it.**
 
-You are the music producer. Use the current Codex or Claude Code model as the only
-generative AI. Write musical source code freely; the helpers are optional correctness
-tools, not a required compositional pipeline. Do not call another LLM, Text-to-MIDI
-or Text-to-Audio model. Data stays local unless the user requests otherwise.
+You are the music producer. The current Codex or Claude Code model writes the music
+and lyrics. Write musical source code freely; helpers are optional correctness tools,
+not a required compositional pipeline. Do not call another LLM, Text-to-MIDI or whole-song
+Text-to-Audio model. For vocal requests, local OpenUtau traditional UTAU or DiffSinger
+may render explicit lyrics, notes and expression; these are singing instruments, not
+additional composing agents. Data stays local unless the user requests otherwise.
 
 ## Locate and run
 
@@ -45,6 +47,7 @@ Load only references that affect the present work:
 - Signal processing and master delivery: [mixing.md](references/production/mixing.md).
 - Optional sample discovery and licensing: [assets.md](references/assets.md).
 - Optional native specialists: [roles.md](references/roles.md).
+- Singing, syllables, phonemes, tuning, USTX and voicebank terms: [vocals.md](references/vocals.md).
 
 ## Correctness constraints
 
@@ -65,6 +68,8 @@ Each completed song needs:
 - Runtime/dependency and sound-source information sufficient to rerender locally.
 - Composition and Quality reports in Traditional Chinese, based on the actual artifacts.
 - `ASSET_CREDITS.md` when assets are used (helpers also produce it for all-synth songs).
+- For singing: original lyrics, native `.ustx`, dry vocals and render/license receipts;
+  preserve native pitch, phoneme overrides, expressions and unknown fields.
 
 Use `create_project`, `snapshot_runtime` and `publish` where convenient. Versioned snapshots
 must retain earlier prompts, source and settings. Never claim success from an empty WAV,

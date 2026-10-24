@@ -16,6 +16,7 @@ class Model(BaseModel):
 
 
 class Note(Model):
+    lyric: str | None = None
     pitch: int = Field(ge=0, le=127)
     start: float = Field(ge=0)
     duration: float = Field(gt=0)
@@ -94,6 +95,13 @@ class Effects(Model):
     duck_release: float = Field(default=0.18, ge=0.01, le=2)
 
 
+class VocalRender(Model):
+    """Frozen, aligned OpenUtau audio plus editable source and provenance."""
+    file: str
+    ustx: str
+    receipt: str
+
+
 class Track(Model):
     id: str = Field(pattern=r"^[a-z][a-z0-9_-]{0,47}$")
     name: str = Field(min_length=1)
@@ -103,6 +111,7 @@ class Track(Model):
     gain_db: float = Field(default=-12, ge=-96, le=12)
     pan: float = Field(default=0, ge=-1, le=1)
     patch: Patch
+    vocal: VocalRender | None = None
     effects: Effects = Field(default_factory=Effects)
     notes: list[Note] = Field(default_factory=list)
     controls: list[Control] = Field(default_factory=list)

@@ -1,0 +1,235 @@
+{
+  "master": {
+    "duration_seconds": 158.83873015873016,
+    "sample_rate": 44100,
+    "channels": 2,
+    "finite": true,
+    "non_silent": true,
+    "rms_dbfs": -18.53089988641622,
+    "sample_peak_dbfs": -1.0222623863932363,
+    "estimated_true_peak_dbfs": -0.9999979664602403,
+    "integrated_lufs": -14.353072551180443,
+    "clipped_samples": 0,
+    "dc_offset": [
+      3.7375709780462785e-06,
+      3.401684807613492e-06
+    ],
+    "stereo_correlation": 0.9584737346675264,
+    "mid_rms_dbfs": -18.62252828649371,
+    "side_rms_dbfs": -35.3341784340452,
+    "active_fraction": 0.9861548143486469,
+    "subjective_listening": "未進行；訊號分析不能代替聆聽。"
+  },
+  "tracks": [
+    {
+      "id": "kick",
+      "notes": 240,
+      "peak_dbfs": -23.202536381628693,
+      "rms_dbfs": -38.38278423659922,
+      "frames": 7004788,
+      "effects": {
+        "highpass_hz": 25.0,
+        "lowpass_hz": 18000.0,
+        "compressor_db": -18.0,
+        "ratio": 2.0,
+        "delay_seconds": 0.375,
+        "delay_mix": 0.0,
+        "reverb_mix": 0.0,
+        "reverb_size": 0.5,
+        "sidechain_from": null,
+        "duck_db": 0.0,
+        "duck_release": 0.18
+      }
+    },
+    {
+      "id": "snare",
+      "notes": 120,
+      "peak_dbfs": -31.087001185566727,
+      "rms_dbfs": -58.06268980974724,
+      "frames": 7004788,
+      "effects": {
+        "highpass_hz": 25.0,
+        "lowpass_hz": 18000.0,
+        "compressor_db": -18.0,
+        "ratio": 2.0,
+        "delay_seconds": 0.375,
+        "delay_mix": 0.0,
+        "reverb_mix": 0.0,
+        "reverb_size": 0.5,
+        "sidechain_from": null,
+        "duck_db": 0.0,
+        "duck_release": 0.18
+      }
+    },
+    {
+      "id": "hat",
+      "notes": 368,
+      "peak_dbfs": -41.037475638896915,
+      "rms_dbfs": -67.78803306540473,
+      "frames": 7004788,
+      "effects": {
+        "highpass_hz": 25.0,
+        "lowpass_hz": 18000.0,
+        "compressor_db": -18.0,
+        "ratio": 2.0,
+        "delay_seconds": 0.375,
+        "delay_mix": 0.0,
+        "reverb_mix": 0.0,
+        "reverb_size": 0.5,
+        "sidechain_from": null,
+        "duck_db": 0.0,
+        "duck_release": 0.18
+      }
+    },
+    {
+      "id": "bass",
+      "notes": 312,
+      "peak_dbfs": -27.215302575659127,
+      "rms_dbfs": -48.083373188557104,
+      "frames": 7004788,
+      "effects": {
+        "highpass_hz": 25.0,
+        "lowpass_hz": 18000.0,
+        "compressor_db": -18.0,
+        "ratio": 2.0,
+        "delay_seconds": 0.375,
+        "delay_mix": 0.0,
+        "reverb_mix": 0.0,
+        "reverb_size": 0.5,
+        "sidechain_from": null,
+        "duck_db": 0.0,
+        "duck_release": 0.18
+      }
+    },
+    {
+      "id": "pad",
+      "notes": 160,
+      "peak_dbfs": -37.479642974311766,
+      "rms_dbfs": -55.54741200478463,
+      "frames": 7004788,
+      "effects": {
+        "highpass_hz": 140.0,
+        "lowpass_hz": 18000.0,
+        "compressor_db": -18.0,
+        "ratio": 2.0,
+        "delay_seconds": 0.3629032258064516,
+        "delay_mix": 0.12,
+        "reverb_mix": 0.22,
+        "reverb_size": 0.5,
+        "sidechain_from": "kick",
+        "duck_db": 3.0,
+        "duck_release": 0.18
+      }
+    },
+    {
+      "id": "arp",
+      "notes": 576,
+      "peak_dbfs": -30.3255082391224,
+      "rms_dbfs": -45.75807995224349,
+      "frames": 7004788,
+      "effects": {
+        "highpass_hz": 140.0,
+        "lowpass_hz": 18000.0,
+        "compressor_db": -18.0,
+        "ratio": 2.0,
+        "delay_seconds": 0.3629032258064516,
+        "delay_mix": 0.12,
+        "reverb_mix": 0.22,
+        "reverb_size": 0.5,
+        "sidechain_from": "kick",
+        "duck_db": 3.0,
+        "duck_release": 0.18
+      }
+    },
+    {
+      "id": "answer",
+      "notes": 48,
+      "peak_dbfs": -36.50141770777729,
+      "rms_dbfs": -63.909146901167105,
+      "frames": 7004788,
+      "effects": {
+        "highpass_hz": 140.0,
+        "lowpass_hz": 18000.0,
+        "compressor_db": -18.0,
+        "ratio": 2.0,
+        "delay_seconds": 0.3629032258064516,
+        "delay_mix": 0.12,
+        "reverb_mix": 0.22,
+        "reverb_size": 0.5,
+        "sidechain_from": "kick",
+        "duck_db": 3.0,
+        "duck_release": 0.18
+      }
+    },
+    {
+      "id": "lead",
+      "notes": 149,
+      "peak_dbfs": -14.152060196139596,
+      "rms_dbfs": -30.22754918561642,
+      "frames": 7004788,
+      "effects": {
+        "highpass_hz": 105.0,
+        "lowpass_hz": 11000.0,
+        "compressor_db": -24.0,
+        "ratio": 2.5,
+        "delay_seconds": 0.3629032258064516,
+        "delay_mix": 0.1,
+        "reverb_mix": 0.16,
+        "reverb_size": 0.5,
+        "sidechain_from": null,
+        "duck_db": 0.0,
+        "duck_release": 0.18
+      }
+    },
+    {
+      "id": "harmony",
+      "notes": 16,
+      "peak_dbfs": -22.292262032896573,
+      "rms_dbfs": -48.082351574409266,
+      "frames": 7004788,
+      "effects": {
+        "highpass_hz": 105.0,
+        "lowpass_hz": 11000.0,
+        "compressor_db": -24.0,
+        "ratio": 2.5,
+        "delay_seconds": 0.3629032258064516,
+        "delay_mix": 0.1,
+        "reverb_mix": 0.16,
+        "reverb_size": 0.5,
+        "sidechain_from": null,
+        "duck_db": 0.0,
+        "duck_release": 0.18
+      }
+    }
+  ],
+  "mastering": {
+    "method": "LUFS 量測後施加固定增益，以 4 倍過取樣峰值限制增益，無動態 limiter。",
+    "target_lufs": -14.0,
+    "ceiling_dbfs": -1.0,
+    "gain_db": 10.845951631128353,
+    "target_attained": true
+  },
+  "dependencies": {
+    "opusmith": "0.2.0",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "mido": "1.3.3",
+    "soundfile": "0.14.0",
+    "pedalboard": "0.9.26",
+    "pyloudnorm": "0.2.0"
+  },
+  "sha256": {
+    "master.mp3": "ede1a3e9fc77108fcdf1973c3aca38a22cb41341ed0149480b54958e145394c8",
+    "master.wav": "95f893ccbf641bee91bb7ddb9e7696a48484f64623aae9f7f73f41540b2d3d29",
+    "premaster.wav": "02d8422da7e7272b35a46cc29900a6ac889e428c2544930962c1fded8c4b5547",
+    "stems/answer.flac": "31c2d63de855ee7645219abd483109aa6cdd765054828efa6dea16e1981b46dd",
+    "stems/arp.flac": "0bb5a78f0594dce5c6d4edbfc66c8bc0dda9219d620ac19dee47b77837b137dc",
+    "stems/bass.flac": "f25ece659310f2553d2408f3ecdf5fe7fa0ecf7d091592715deefcb4f31b9d2b",
+    "stems/harmony.flac": "308e593d82bf2ac7a0a5276020492136de923e0d4c602fa262ad1f4de0e7a8dd",
+    "stems/hat.flac": "aa3187d714616ee240065b7be8fc8b65ecbf339022549a6ae2d524d25eea6497",
+    "stems/kick.flac": "90b204c3c5375bef812d5f174c2cbb5332af0c1e5860db1b1ff8f8bce15032ff",
+    "stems/lead.flac": "001efaebea2a5ae14358b088c0c6c2559c61eccb023bb01a0583aa59a4ffcf8b",
+    "stems/pad.flac": "dc613c6f82acfde12abe04eaf566b7d92f820872dd26bdf7fa45f010dcbf9856",
+    "stems/snare.flac": "05b8b18cbb8e9396de494d1477f2997e0278c131d3ada85dc95063c8c7de1a23"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "untouched_stems_identical": {
+    "answer": true,
+    "arp": true,
+    "bass": true,
+    "harmony": true,
+    "hat": true,
+    "kick": true,
+    "pad": true,
+    "snare": true
+  },
+  "untouched_vocal_notes_identical": true,
+  "untouched_dry_pcm_identical": true,
+  "retained_dry_base": "lead-v1",
+  "before": "v002",
+  "after": "v003"
+}

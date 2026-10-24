@@ -146,15 +146,26 @@ def render_track(track: Track, score: Score, sr: int, root: Path) -> np.ndarray:
     seed = int.from_bytes(hashlib.sha256(track.id.encode()).digest()[:4], "little")
     rng = np.random.default_rng((score.seed+seed) % 2**32)
     sample_data = None
-    if track.patch.engine == "sample":
+    if track.vocal:
+        data, source_sr = sf.read(inside(root, track.vocal.file), dtype="float32", always_2d=True)
+        if data.shape[1] not in (1, 2) or not np.isfinite(data).all():
+            raise ValueError("vocal audio must be finite mono/stereo")
+        if source_sr != sr:
+            import math
+            divisor = math.gcd(source_sr, sr)
+            data = resample_poly(data, sr//divisor, source_sr//divisor, axis=0)
+        if len(data) > frames:
+            raise ValueError("vocal extends beyond score and tail")
+        out[:len(data)] = data
+    elif track.patch.engine == "sample":
         sample_data = sf.read(inside(root, track.patch.sample), dtype="float32", always_2d=True)
-    for note in sorted(track.notes, key=lambda n: (n.start, n.pitch)):
+    for note in ([] if track.vocal else sorted(track.notes, key=lambda n: (n.start, n.pitch))):
         voice = _voice(note, track, score, sr, root, rng, sample_data)
         start = round(note.start*60/score.bpm*sr)
         count = min(len(voice), frames-start)
         out[start:start+count] += voice[:count]
     p = track.patch
-    if p.engine not in ("kick", "snare", "hat", "sample"):
+    if not track.vocal and p.engine not in ("kick", "snare", "hat", "sample"):
         filt = LadderFilter(mode=LadderFilter.LPF24, cutoff_hz=min(p.cutoff_hz, sr*.45),
                             resonance=min(.95, p.resonance/15), drive=p.drive)
         dynamic = p.engine in ("wobble", "acid") or any(

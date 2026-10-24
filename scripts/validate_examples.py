@@ -14,7 +14,8 @@ from opusmith.midi import read_midi
 from opusmith.project import sha, verify_history
 
 ROOT = Path(__file__).resolve().parents[1]
-RELEASE = "https://github.com/bigtongue5566/opusmith/releases/download/v0.1.0"
+VERSION = json.loads((ROOT/"plugin.json").read_text(encoding="utf-8"))["version"]
+RELEASE = "https://github.com/bigtongue5566/opusmith/releases/download/v"+VERSION
 
 
 def validate(root=ROOT):
@@ -49,6 +50,7 @@ def validate(root=ROOT):
         rows.append({"project": song.name, "title": score.title, "version": version.name,
                      "genres": score.genres, "tracks": len(score.tracks),
                      "notes": sum(len(t.notes) for t in score.tracks), "sections": len(score.sections),
+                     "commercial_ready": manifest.get("commercial_ready", True),
                      "bpm": score.bpm, "master": stats,
                      "mp3": (version/"audio/master.mp3").relative_to(root).as_posix(),
                      "wav": (version/"audio/master.wav").relative_to(root).as_posix()})
@@ -73,10 +75,11 @@ def validate(root=ROOT):
              "音訊已真正渲染、解碼與量測；未進行主觀聽覺評估。五種風格完全離線合成；雨後花園另含核對素材。",
              "", "| 作品 | 風格 | WAV秒數 | 音軌／音符 | LUFS | 試聽 |", "|---|---|---:|---:|---:|---|"]
     for row in rows:
-        lines.append(f"| {row['title']} | {', '.join(row['genres'])} | {row['master']['duration_seconds']:.2f} | "
+        status = "（僅供非商業評估）" if not row["commercial_ready"] else ""
+        lines.append(f"| {row['title']}{status} | {', '.join(row['genres'])} | {row['master']['duration_seconds']:.2f} | "
                      f"{row['tracks']}/{row['notes']} | {row['master']['integrated_lufs']:.2f} | "
-                     f"[MP3]({RELEASE}/opusmith-{row['project']}-0.1.0.mp3) · "
-                     f"[完整作品 ZIP]({RELEASE}/opusmith-project-{row['project']}-0.1.0.zip) |")
+                     f"[MP3]({RELEASE}/opusmith-{row['project']}-{VERSION}.mp3) · "
+                     f"[完整作品 ZIP]({RELEASE}/opusmith-project-{row['project']}-{VERSION}.zip) |")
     lines += ["", "每首資料夾的 CURRENT.json 指向最近成功版本，包含 Score、MIDI、來源程式、Brief、報告及 Stems。",
               "曲式、和弦／音符、patch 與實際效果見各作品的 COMPOSITION_REPORT.md。", "",
               "Git 僅保存 MIDI、Score、來源程式、紀錄與報告；WAV、MP3、Stems 及素材完整收錄於上列作品 ZIP。", "",

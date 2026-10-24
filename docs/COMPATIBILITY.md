@@ -9,6 +9,7 @@
 | 自訂角色 | 專案 `.codex/agents/*.toml`，由 opt-in installer 複製 | Plugin `agents/*.md` 原生載入 |
 | 角色邏輯 | 由 `roles/*.md` 產生 adapter | 同一來源，不維護第二套音樂邏輯 |
 | 音樂 runtime | `uv` + 同一 Python package | 同一 package、JSON、SMF、音訊及歷史 |
+| 人聲 | 共用 OpenUtau bridge／USTX／乾聲／收據；可選 .NET 10 | 同一實作與檔案，無另一套模型客戶端 |
 | MCP/runtime | 無自訂 MCP、Web API、Agent Runtime | 同左 |
 
 採用規格來自 [OpenAI Plugin packaging](https://developers.openai.com/plugins/build/plugins)、

@@ -1,0 +1,152 @@
+{
+  "format_version": 1,
+  "title": "明天的光 — DiffSinger 非商業技術評估",
+  "bpm": 112.0,
+  "key": "C minor",
+  "meter": [
+    4,
+    4
+  ],
+  "length_beats": 16.0,
+  "seed": 42,
+  "genres": [
+    "Vocal study"
+  ],
+  "sections": [
+    {
+      "name": "留白與歌句",
+      "start": 0.0,
+      "end": 16.0,
+      "intent": ""
+    }
+  ],
+  "tracks": [
+    {
+      "id": "voice",
+      "name": "绮萱 DiffSinger",
+      "role": "instrument",
+      "program": 0,
+      "is_drum": false,
+      "gain_db": -10.0,
+      "pan": 0.0,
+      "patch": {
+        "engine": "fm",
+        "attack": 0.008,
+        "decay": 0.2,
+        "sustain": 0.55,
+        "release": 0.25,
+        "cutoff_hz": 6000.0,
+        "resonance": 0.7,
+        "detune_cents": 12.0,
+        "voices": 5,
+        "lfo_hz": 2.0,
+        "fm_ratio": 2.0,
+        "fm_index": 2.0,
+        "drive": 1.0,
+        "sample": null,
+        "root_note": 60,
+        "wavetable": [],
+        "partials": [
+          1.0,
+          0.4,
+          0.2,
+          0.1
+        ]
+      },
+      "vocal": {
+        "file": "vocals/voice-v1/dry.wav",
+        "ustx": "vocals/voice-v1/project.ustx",
+        "receipt": "vocals/voice-v1/receipt.json"
+      },
+      "effects": {
+        "highpass_hz": 25.0,
+        "lowpass_hz": 18000.0,
+        "compressor_db": -18.0,
+        "ratio": 2.0,
+        "delay_seconds": 0.375,
+        "delay_mix": 0.0,
+        "reverb_mix": 0.0,
+        "reverb_size": 0.5,
+        "sidechain_from": null,
+        "duck_db": 0.0,
+        "duck_release": 0.18
+      },
+      "notes": [
+        {
+          "lyric": "ming",
+          "pitch": 60,
+          "start": 4.0,
+          "duration": 1.0,
+          "velocity": 100,
+          "articulation": "normal"
+        },
+        {
+          "lyric": "tian",
+          "pitch": 62,
+          "start": 5.0,
+          "duration": 1.0,
+          "velocity": 100,
+          "articulation": "normal"
+        },
+        {
+          "lyric": "de",
+          "pitch": 63,
+          "start": 6.0,
+          "duration": 1.0,
+          "velocity": 100,
+          "articulation": "normal"
+        },
+        {
+          "lyric": "guang",
+          "pitch": 67,
+          "start": 7.0,
+          "duration": 1.0,
+          "velocity": 100,
+          "articulation": "normal"
+        },
+        {
+          "lyric": "zhao",
+          "pitch": 65,
+          "start": 8.0,
+          "duration": 1.0,
+          "velocity": 100,
+          "articulation": "normal"
+        },
+        {
+          "lyric": "liang",
+          "pitch": 63,
+          "start": 9.0,
+          "duration": 1.0,
+          "velocity": 100,
+          "articulation": "normal"
+        },
+        {
+          "lyric": "qian",
+          "pitch": 62,
+          "start": 10.0,
+          "duration": 1.0,
+          "velocity": 100,
+          "articulation": "normal"
+        },
+        {
+          "lyric": "fang",
+          "pitch": 60,
+          "start": 11.0,
+          "duration": 2.0,
+          "velocity": 100,
+          "articulation": "normal"
+        }
+      ],
+      "controls": [],
+      "bends": [],
+      "automation": []
+    }
+  ],
+  "decisions": [
+    "實際神經網路歌聲；明確標示 AI 合成、绮萱及 DiffSinger。",
+    "本範例商業用途尚未核准；不重新分發任何聲庫或聲碼器權重。"
+  ],
+  "target_lufs": -14.0,
+  "ceiling_db": -1.0,
+  "tail_seconds": 2.0
+}

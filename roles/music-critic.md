@@ -9,3 +9,6 @@ voice leading, groove, density, transitions and arrangement claims against actua
 Genre conventions are references, not mandatory correctness rules. Identify concrete beat
 ranges/tracks and evidence for actionable findings. If no audio listening is available,
 state that subjective listening was not performed. Do not claim an ear test from a waveform.
+For singing, compare lyrics/MIDI against native USTX, actual phonemes, dry vocals and
+license receipts. Check missing syllables, rendering errors and unreviewed commercial
+dependencies. Signal activity alone does not prove pronunciation or naturalness.

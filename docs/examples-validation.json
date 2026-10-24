@@ -10,6 +10,7 @@
       "tracks": 5,
       "notes": 48,
       "sections": 4,
+      "commercial_ready": true,
       "bpm": 72.0,
       "master": {
         "duration_seconds": 85.0,
@@ -45,6 +46,7 @@
       "tracks": 8,
       "notes": 644,
       "sections": 6,
+      "commercial_ready": true,
       "bpm": 140.0,
       "master": {
         "duration_seconds": 85.28573696145125,
@@ -80,6 +82,7 @@
       "tracks": 8,
       "notes": 848,
       "sections": 5,
+      "commercial_ready": true,
       "bpm": 126.0,
       "master": {
         "duration_seconds": 94.42857142857143,
@@ -106,6 +109,42 @@
       "wav": "examples/projects/progressive-house/versions/v004/audio/master.wav"
     },
     {
+      "project": "qixuan-study",
+      "title": "明天的光 — DiffSinger 非商業技術評估",
+      "version": "v001",
+      "genres": [
+        "Vocal study"
+      ],
+      "tracks": 1,
+      "notes": 8,
+      "sections": 1,
+      "commercial_ready": false,
+      "bpm": 112.0,
+      "master": {
+        "duration_seconds": 10.571428571428571,
+        "sample_rate": 44100,
+        "channels": 2,
+        "finite": true,
+        "non_silent": true,
+        "rms_dbfs": -19.889523511436757,
+        "sample_peak_dbfs": -4.358411607054123,
+        "estimated_true_peak_dbfs": -4.352884313863232,
+        "integrated_lufs": -14.000000049113035,
+        "clipped_samples": 0,
+        "dc_offset": [
+          -2.7459304163812703e-08,
+          -2.7459304163812703e-08
+        ],
+        "stereo_correlation": 1.0,
+        "mid_rms_dbfs": -19.88952326595414,
+        "side_rms_dbfs": -240.0,
+        "active_fraction": 0.49056603773584906,
+        "subjective_listening": "未進行；訊號分析不能代替聆聽。"
+      },
+      "mp3": "examples/projects/qixuan-study/versions/v001/audio/master.mp3",
+      "wav": "examples/projects/qixuan-study/versions/v001/audio/master.wav"
+    },
+    {
       "project": "rain-garden",
       "title": "雨後花園 · Rain Garden",
       "version": "v002",
@@ -115,6 +154,7 @@
       "tracks": 6,
       "notes": 51,
       "sections": 4,
+      "commercial_ready": true,
       "bpm": 72.0,
       "master": {
         "duration_seconds": 85.0,
@@ -141,6 +181,43 @@
       "wav": "examples/projects/rain-garden/versions/v002/audio/master.wav"
     },
     {
+      "project": "seams-of-dawn",
+      "title": "光の縫い目 — Seams of Dawn",
+      "version": "v003",
+      "genres": [
+        "Progressive House",
+        "Vocal electronic"
+      ],
+      "tracks": 9,
+      "notes": 1989,
+      "sections": 7,
+      "commercial_ready": true,
+      "bpm": 124.0,
+      "master": {
+        "duration_seconds": 158.83873015873016,
+        "sample_rate": 44100,
+        "channels": 2,
+        "finite": true,
+        "non_silent": true,
+        "rms_dbfs": -18.53089988641622,
+        "sample_peak_dbfs": -1.0222623863932363,
+        "estimated_true_peak_dbfs": -0.9999979664602403,
+        "integrated_lufs": -14.353072551180443,
+        "clipped_samples": 0,
+        "dc_offset": [
+          3.7375709780462785e-06,
+          3.401684807613492e-06
+        ],
+        "stereo_correlation": 0.9584737346675264,
+        "mid_rms_dbfs": -18.62252828649371,
+        "side_rms_dbfs": -35.3341784340452,
+        "active_fraction": 0.9861548143486469,
+        "subjective_listening": "未進行；訊號分析不能代替聆聽。"
+      },
+      "mp3": "examples/projects/seams-of-dawn/versions/v003/audio/master.mp3",
+      "wav": "examples/projects/seams-of-dawn/versions/v003/audio/master.wav"
+    },
+    {
       "project": "techno",
       "title": "迴轉晶格 · Rotating Lattice",
       "version": "v002",
@@ -151,6 +228,7 @@
       "tracks": 6,
       "notes": 942,
       "sections": 5,
+      "commercial_ready": true,
       "bpm": 134.0,
       "master": {
         "duration_seconds": 74.64179138321995,
@@ -188,6 +266,7 @@
       "tracks": 9,
       "notes": 1099,
       "sections": 6,
+      "commercial_ready": true,
       "bpm": 140.0,
       "master": {
         "duration_seconds": 99.0,

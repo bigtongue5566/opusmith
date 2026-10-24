@@ -1,0 +1,153 @@
+{
+  "projects": [
+    {
+      "project": "seams-of-dawn",
+      "version": "v003",
+      "tracks": 9,
+      "vocal_notes": 165,
+      "commercial_ready": true,
+      "master": {
+        "duration_seconds": 158.83873015873016,
+        "sample_rate": 44100,
+        "channels": 2,
+        "finite": true,
+        "non_silent": true,
+        "rms_dbfs": -18.53089988641622,
+        "sample_peak_dbfs": -1.0222623863932363,
+        "estimated_true_peak_dbfs": -0.9999979664602403,
+        "integrated_lufs": -14.353072551180443,
+        "clipped_samples": 0,
+        "dc_offset": [
+          3.7375709780462785e-06,
+          3.401684807613492e-06
+        ],
+        "stereo_correlation": 0.9584737346675264,
+        "mid_rms_dbfs": -18.62252828649371,
+        "side_rms_dbfs": -35.3341784340452,
+        "active_fraction": 0.9861548143486469,
+        "subjective_listening": "未進行；訊號分析不能代替聆聽。"
+      },
+      "voices": [
+        {
+          "track": "lead",
+          "renderer": "OpenUtau 0.1.576",
+          "license": {
+            "name": "波音リツ UTAU 音源使用規約",
+            "terms_url": "https://www.canon-voice.com/terms/",
+            "commercial_output_verified": true,
+            "credit": "歌聲：波音リツ；OpenUtau / WORLDLINE（自願署名）",
+            "evidence": "2026-10-25 核對作者現行 UTAU 規約：免費、商業利用可；現行網站規約優先於舊音源附帶規約。無神經網路聲碼器。角色插畫權利另計，不使用插畫。",
+            "terms_sha256": "e4e2b7c7a431688e916fe2cc4da60a2086d79aa58f3e63bdb155b48dd078100b"
+          },
+          "raw_audio": {
+            "sample_rate": 44100,
+            "channels": 1,
+            "frames": 6034508,
+            "duration_seconds": 136.83691609977325,
+            "source_bit_depth": 16,
+            "peak": 0.54876708984375,
+            "rms": 0.10093846917152405,
+            "non_silent": true
+          }
+        },
+        {
+          "track": "harmony",
+          "renderer": "OpenUtau 0.1.576",
+          "license": {
+            "name": "波音リツ UTAU 音源使用規約",
+            "terms_url": "https://www.canon-voice.com/terms/",
+            "commercial_output_verified": true,
+            "credit": "歌聲：波音リツ；OpenUtau / WORLDLINE（自願署名）",
+            "evidence": "2026-10-25 核對作者現行 UTAU 規約：免費、商業利用可；現行網站規約優先於舊音源附帶規約。無神經網路聲碼器。角色插畫權利另計，不使用插畫。",
+            "terms_sha256": "e4e2b7c7a431688e916fe2cc4da60a2086d79aa58f3e63bdb155b48dd078100b"
+          },
+          "raw_audio": {
+            "sample_rate": 44100,
+            "channels": 1,
+            "frames": 6030202,
+            "duration_seconds": 136.73927437641723,
+            "source_bit_depth": 16,
+            "peak": 0.4500732421875,
+            "rms": 0.029274769127368927,
+            "non_silent": true
+          }
+        }
+      ]
+    },
+    {
+      "project": "qixuan-study",
+      "version": "v001",
+      "tracks": 1,
+      "vocal_notes": 8,
+      "commercial_ready": false,
+      "master": {
+        "duration_seconds": 10.571428571428571,
+        "sample_rate": 44100,
+        "channels": 2,
+        "finite": true,
+        "non_silent": true,
+        "rms_dbfs": -19.889523511436757,
+        "sample_peak_dbfs": -4.358411607054123,
+        "estimated_true_peak_dbfs": -4.352884313863232,
+        "integrated_lufs": -14.000000049113035,
+        "clipped_samples": 0,
+        "dc_offset": [
+          -2.7459304163812703e-08,
+          -2.7459304163812703e-08
+        ],
+        "stereo_correlation": 1.0,
+        "mid_rms_dbfs": -19.88952326595414,
+        "side_rms_dbfs": -240.0,
+        "active_fraction": 0.49056603773584906,
+        "subjective_listening": "未進行；訊號分析不能代替聆聽。"
+      },
+      "voices": [
+        {
+          "track": "voice",
+          "renderer": "OpenUtau 0.1.576",
+          "license": {
+            "name": "绮萱 2.7.0 自訂條款；聲碼器權重另採 CC BY-NC-SA 4.0",
+            "terms_url": "https://github.com/yqzhishen/qixuan-diffsinger/blob/main/terms_of_use/Terms_of_Use.zh-CN.md",
+            "commercial_output_verified": false,
+            "credit": "歌聲：绮萱；DiffSinger / OpenVPI；此歌聲使用 AI 技術合成",
+            "evidence": "聲庫作者明文允許合成波形／音樂作品不限額商用，要求绮萱、DiffSinger 署名及 AI 揭露。聲碼器 NOTICE 對權重採 NC，未找到其權利人對商業推理／輸出範圍的明確補充；不將 NC 自動等同輸出必然禁商用，亦不預設整條鏈已核准。本版以 evaluation 模式驗證。禁止修改或轉換模型權重；不使用角色插畫。",
+            "terms_sha256": "f0e6626dff76a94bbe795dbe1055a4871dd21f5b8a298293b4e3219bc53a3cf4"
+          },
+          "raw_audio": {
+            "sample_rate": 44100,
+            "channels": 1,
+            "frames": 311283,
+            "duration_seconds": 7.058571428571429,
+            "source_bit_depth": 16,
+            "peak": 0.215728759765625,
+            "rms": 0.04380308464169502,
+            "non_silent": true
+          }
+        }
+      ]
+    }
+  ],
+  "revision": {
+    "untouched_stems_identical": {
+      "answer": true,
+      "arp": true,
+      "bass": true,
+      "harmony": true,
+      "hat": true,
+      "kick": true,
+      "pad": true,
+      "snare": true
+    },
+    "untouched_vocal_notes_identical": true,
+    "untouched_dry_pcm_identical": true,
+    "retained_dry_base": "lead-v1",
+    "before": "v002",
+    "after": "v003"
+  },
+  "replaced_dry_seconds": [
+    123.37097505668935,
+    130.1774149659864
+  ],
+  "untouched_dry_pcm_identical": true,
+  "subjective_listening": "未進行主觀聽覺評估；亦未以訊號活性冒充咬字或自然度驗收。"
+}

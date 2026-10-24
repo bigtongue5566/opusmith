@@ -1,0 +1,454 @@
+name: 光の縫い目 — Seams of Dawn
+ustx_version: '0.10'
+tempos:
+- position: 0
+  bpm: 124.0
+time_signatures:
+- bar_position: 0
+  beat_per_bar: 4
+  beat_unit: 4
+tracks:
+- track_name: harmony
+  singer: 波音リツ・キレ音源Ver1.0
+  phonemizer: OpenUtau.Plugin.Builtin.JapaneseVCVPhonemizer
+  renderer_settings:
+    renderer: WORLDLINE-R
+voice_parts:
+- name: 波音リツ 和聲
+  track_no: 0
+  position: 0
+  duration: 153600
+  notes:
+  - position: 109920
+    duration: 480
+    tone: 64
+    lyric: い
+    pitch:
+      data:
+      - x: -40.0
+        y: -1.8
+        shape: io
+      - x: 40.0
+        y: 0.0
+        shape: io
+      snap_first: true
+    vibrato:
+      length: 0
+      period: 180
+      depth: 20
+      in: 20
+      out: 20
+      shift: 0
+      drift: 0
+      vol_link: 0
+    phoneme_expressions:
+    - index: 0
+      abbr: vol
+      value: 56.69291338582677
+    phoneme_overrides: []
+  - position: 110400
+    duration: 480
+    tone: 62
+    lyric: あ
+    pitch:
+      data:
+      - x: -40.0
+        y: -1.8
+        shape: io
+      - x: 40.0
+        y: 0.0
+        shape: io
+      snap_first: true
+    vibrato:
+      length: 0
+      period: 180
+      depth: 20
+      in: 20
+      out: 20
+      shift: 0
+      drift: 0
+      vol_link: 0
+    phoneme_expressions:
+    - index: 0
+      abbr: vol
+      value: 56.69291338582677
+    phoneme_overrides: []
+  - position: 110880
+    duration: 480
+    tone: 64
+    lyric: わ
+    pitch:
+      data:
+      - x: -40.0
+        y: -1.8
+        shape: io
+      - x: 40.0
+        y: 0.0
+        shape: io
+      snap_first: true
+    vibrato:
+      length: 0
+      period: 180
+      depth: 20
+      in: 20
+      out: 20
+      shift: 0
+      drift: 0
+      vol_link: 0
+    phoneme_expressions:
+    - index: 0
+      abbr: vol
+      value: 56.69291338582677
+    phoneme_overrides: []
+  - position: 111360
+    duration: 1248
+    tone: 65
+    lyric: せ
+    pitch:
+      data:
+      - x: -40.0
+        y: -1.8
+        shape: io
+      - x: 40.0
+        y: 0.0
+        shape: io
+      snap_first: true
+    vibrato:
+      length: 40
+      period: 185
+      depth: 20
+      in: 20
+      out: 20
+      shift: 0
+      drift: 0
+      vol_link: 0
+    phoneme_expressions:
+    - index: 0
+      abbr: vol
+      value: 56.69291338582677
+    phoneme_overrides: []
+  - position: 118080
+    duration: 480
+    tone: 64
+    lyric: ら
+    pitch:
+      data:
+      - x: -40.0
+        y: -1.8
+        shape: io
+      - x: 40.0
+        y: 0.0
+        shape: io
+      snap_first: true
+    vibrato:
+      length: 0
+      period: 180
+      depth: 20
+      in: 20
+      out: 20
+      shift: 0
+      drift: 0
+      vol_link: 0
+    phoneme_expressions:
+    - index: 0
+      abbr: vol
+      value: 56.69291338582677
+    phoneme_overrides: []
+  - position: 118560
+    duration: 480
+    tone: 62
+    lyric: へ
+    pitch:
+      data:
+      - x: -40.0
+        y: -1.8
+        shape: io
+      - x: 40.0
+        y: 0.0
+        shape: io
+      snap_first: true
+    vibrato:
+      length: 0
+      period: 180
+      depth: 20
+      in: 20
+      out: 20
+      shift: 0
+      drift: 0
+      vol_link: 0
+    phoneme_expressions:
+    - index: 0
+      abbr: vol
+      value: 56.69291338582677
+    phoneme_overrides: []
+  - position: 119040
+    duration: 480
+    tone: 60
+    lyric: ゆ
+    pitch:
+      data:
+      - x: -40.0
+        y: -1.8
+        shape: io
+      - x: 40.0
+        y: 0.0
+        shape: io
+      snap_first: true
+    vibrato:
+      length: 0
+      period: 180
+      depth: 20
+      in: 20
+      out: 20
+      shift: 0
+      drift: 0
+      vol_link: 0
+    phoneme_expressions:
+    - index: 0
+      abbr: vol
+      value: 56.69291338582677
+    phoneme_overrides: []
+  - position: 119520
+    duration: 1248
+    tone: 62
+    lyric: く
+    pitch:
+      data:
+      - x: -40.0
+        y: -1.8
+        shape: io
+      - x: 40.0
+        y: 0.0
+        shape: io
+      snap_first: true
+    vibrato:
+      length: 40
+      period: 185
+      depth: 20
+      in: 20
+      out: 20
+      shift: 0
+      drift: 0
+      vol_link: 0
+    phoneme_expressions:
+    - index: 0
+      abbr: vol
+      value: 56.69291338582677
+    phoneme_overrides: []
+  - position: 125280
+    duration: 480
+    tone: 69
+    lyric: め
+    pitch:
+      data:
+      - x: -40.0
+        y: -1.8
+        shape: io
+      - x: 40.0
+        y: 0.0
+        shape: io
+      snap_first: true
+    vibrato:
+      length: 0
+      period: 180
+      depth: 20
+      in: 20
+      out: 20
+      shift: 0
+      drift: 0
+      vol_link: 0
+    phoneme_expressions:
+    - index: 0
+      abbr: vol
+      value: 56.69291338582677
+    phoneme_overrides: []
+  - position: 125760
+    duration: 480
+    tone: 70
+    lyric: も
+    pitch:
+      data:
+      - x: -40.0
+        y: -1.8
+        shape: io
+      - x: 40.0
+        y: 0.0
+        shape: io
+      snap_first: true
+    vibrato:
+      length: 0
+      period: 180
+      depth: 20
+      in: 20
+      out: 20
+      shift: 0
+      drift: 0
+      vol_link: 0
+    phoneme_expressions:
+    - index: 0
+      abbr: vol
+      value: 56.69291338582677
+    phoneme_overrides: []
+  - position: 126240
+    duration: 480
+    tone: 69
+    lyric: い
+    pitch:
+      data:
+      - x: -40.0
+        y: -1.8
+        shape: io
+      - x: 40.0
+        y: 0.0
+        shape: io
+      snap_first: true
+    vibrato:
+      length: 0
+      period: 180
+      depth: 20
+      in: 20
+      out: 20
+      shift: 0
+      drift: 0
+      vol_link: 0
+    phoneme_expressions:
+    - index: 0
+      abbr: vol
+      value: 56.69291338582677
+    phoneme_overrides: []
+  - position: 126720
+    duration: 1248
+    tone: 65
+    lyric: ま
+    pitch:
+      data:
+      - x: -40.0
+        y: -1.8
+        shape: io
+      - x: 40.0
+        y: 0.0
+        shape: io
+      snap_first: true
+    vibrato:
+      length: 40
+      period: 185
+      depth: 20
+      in: 20
+      out: 20
+      shift: 0
+      drift: 0
+      vol_link: 0
+    phoneme_expressions:
+    - index: 0
+      abbr: vol
+      value: 56.69291338582677
+    phoneme_overrides: []
+  - position: 132960
+    duration: 480
+    tone: 65
+    lyric: を
+    pitch:
+      data:
+      - x: -40.0
+        y: -1.8
+        shape: io
+      - x: 40.0
+        y: 0.0
+        shape: io
+      snap_first: true
+    vibrato:
+      length: 0
+      period: 180
+      depth: 20
+      in: 20
+      out: 20
+      shift: 0
+      drift: 0
+      vol_link: 0
+    phoneme_expressions:
+    - index: 0
+      abbr: vol
+      value: 56.69291338582677
+    phoneme_overrides: []
+  - position: 133440
+    duration: 480
+    tone: 64
+    lyric: う
+    pitch:
+      data:
+      - x: -40.0
+        y: -1.8
+        shape: io
+      - x: 40.0
+        y: 0.0
+        shape: io
+      snap_first: true
+    vibrato:
+      length: 0
+      period: 180
+      depth: 20
+      in: 20
+      out: 20
+      shift: 0
+      drift: 0
+      vol_link: 0
+    phoneme_expressions:
+    - index: 0
+      abbr: vol
+      value: 56.69291338582677
+    phoneme_overrides: []
+  - position: 133920
+    duration: 480
+    tone: 62
+    lyric: た
+    pitch:
+      data:
+      - x: -40.0
+        y: -1.8
+        shape: io
+      - x: 40.0
+        y: 0.0
+        shape: io
+      snap_first: true
+    vibrato:
+      length: 0
+      period: 180
+      depth: 20
+      in: 20
+      out: 20
+      shift: 0
+      drift: 0
+      vol_link: 0
+    phoneme_expressions:
+    - index: 0
+      abbr: vol
+      value: 56.69291338582677
+    phoneme_overrides: []
+  - position: 134400
+    duration: 1248
+    tone: 58
+    lyric: う
+    pitch:
+      data:
+      - x: -40.0
+        y: -1.8
+        shape: io
+      - x: 40.0
+        y: 0.0
+        shape: io
+      snap_first: true
+    vibrato:
+      length: 40
+      period: 185
+      depth: 20
+      in: 20
+      out: 20
+      shift: 0
+      drift: 0
+      vol_link: 0
+    phoneme_expressions:
+    - index: 0
+      abbr: vol
+      value: 56.69291338582677
+    phoneme_overrides: []
+wave_parts: []

@@ -77,7 +77,7 @@ def _asset_check(root: Path, score: Score) -> list[dict]:
 
     ledger = json.loads((root/"assets.json").read_text(encoding="utf-8"))
     for track in score.tracks:
-        if track.patch.engine != "sample":
+        if track.vocal or track.patch.engine != "sample":
             continue
         file = inside(root, track.patch.sample)
         if not file.is_file():
@@ -99,15 +99,26 @@ def snapshot_runtime(root: Path, repository: Path):
         shutil.copyfile(repository/name, dest/name)
     if (repository/"LICENSE").exists():
         shutil.copyfile(repository/"LICENSE", dest/"LICENSE")
+    # Optional singing can be rebuilt without relying on the Agent conversation.
+    for relative in ("adapters/openutau", "skills/opusmith/references/vocals"):
+        if (repository/relative).is_dir():
+            shutil.copytree(repository/relative, dest/relative,
+                            ignore=shutil.ignore_patterns("bin", "obj", "__pycache__"))
+    if (repository/"scripts/setup_vocals.py").is_file():
+        (dest/"scripts").mkdir(exist_ok=True)
+        shutil.copyfile(repository/"scripts/setup_vocals.py", dest/"scripts/setup_vocals.py")
 
 
 def publish(root: Path, score: Score, *, request: str, author: str = "agent",
-            assumptions: list[str] | None = None, sample_rate: int = 44100, mp3: bool = True) -> Path:
+            assumptions: list[str] | None = None, sample_rate: int = 44100, mp3: bool = True,
+            commercial_ready: bool = True) -> Path:
     """Versioned render. Failures leave a labelled failed version, never a success report."""
     root = Path(root)
     score = Score.model_validate(score.model_dump())
     verify_history(root)
     assets = _asset_check(root, score)
+    from .vocals import verify_vocals
+    vocals = verify_vocals(root, score, commercial=commercial_ready)
     lock = root/".publishing"
     with lock.open("x", encoding="utf-8"):
         pass
@@ -120,6 +131,25 @@ def publish(root: Path, score: Score, *, request: str, author: str = "agent",
         score.save(out/"score.json")
         shutil.copyfile(root/"CREATIVE_BRIEF.md", out/"CREATIVE_BRIEF.md")
         shutil.copyfile(root/"assets.json", out/"assets.json")
+        if (root/"LYRICS.md").is_file():
+            shutil.copyfile(root/"LYRICS.md", out/"LYRICS.md")
+        if vocals:
+            json_write(out/"vocals.json", vocals)
+            for track in score.tracks:
+                if track.vocal:
+                    for relative in track.vocal.model_dump().values():
+                        target = inside(out, relative)
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copyfile(inside(root, relative), target)
+                    phonemes = inside(root, track.vocal.receipt).parent/"phonemes.json"
+                    if phonemes.exists():
+                        shutil.copyfile(phonemes, inside(out, track.vocal.receipt).parent/phonemes.name)
+                    record = next(v for v in vocals if v["track_id"] == track.id)
+                    for name in record.get("support_files", {}):
+                        relative = (Path(track.vocal.receipt).parent/name).as_posix()
+                        target = inside(out, relative)
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copyfile(inside(root, relative), target)
         for source_file in root.glob("*.py"):
             shutil.copyfile(source_file, out/source_file.name)
         if (root/"source").is_dir():
@@ -131,6 +161,10 @@ def publish(root: Path, score: Score, *, request: str, author: str = "agent",
             runtime.mkdir()
             for name in ("pyproject.toml", "uv.lock"):
                 shutil.copyfile(root/"rebuild"/name, runtime/name)
+            for name in ("scripts", "adapters", "skills"):
+                if (root/"rebuild"/name).is_dir():
+                    shutil.copytree(root/"rebuild"/name, runtime/name,
+                                    ignore=shutil.ignore_patterns("bin", "obj", "__pycache__"))
             shutil.copytree(Path(__file__).resolve().parent, runtime/"src/opusmith",
                             ignore=shutil.ignore_patterns("__pycache__"))
             shutil.copytree(runtime/"src", root/"rebuild/src", dirs_exist_ok=True,
@@ -142,9 +176,18 @@ def publish(root: Path, score: Score, *, request: str, author: str = "agent",
             from .assets import write_credits
 
             write_credits(out/"ASSET_CREDITS.md", assets)
+            if vocals:
+                with (out/"ASSET_CREDITS.md").open("a", encoding="utf-8") as credits:
+                    credits.write("\n## 合成歌聲\n\n")
+                    for v in vocals:
+                        credits.write(f"- {v['track_id']}：{v['license']['credit']}；"
+                                      f"[使用條款]({v['license']['terms_url']})。\n")
+                        if v.get("evaluation_only"):
+                            credits.write("  本作品僅供非商業技術評估；尚未核准整條歌聲鏈的商業用途。\n")
             _reports(score, result, out, verify_history(root), assets)
             files = {p.relative_to(out).as_posix(): sha(p) for p in out.rglob("*") if p.is_file()}
-            json_write(out/"version.json", {"status": "complete", "time_utc": now(), "sha256": files})
+            json_write(out/"version.json", {"status": "complete", "time_utc": now(), "sha256": files,
+                                          "commercial_ready": commercial_ready})
         except Exception as exc:
             json_write(out/"version.json", {"status": "failed", "error": str(exc), "time_utc": now()})
             raise
@@ -181,8 +224,8 @@ def _reports(score: Score, result: dict, out: Path, history: list[dict], assets:
                     f"{len(t.notes)} 個音符；音域 MIDI {min(pitches) if pitches else '—'}–"
                     f"{max(pitches) if pitches else '—'}；音高類別 {', '.join(names[n] for n in pcs)}。",
                     f"前 12 個實際音符（拍:音高/長度）：{prefix}",
-                    f"音源 `{t.patch.engine}`；可重現參數：", "```json",
-                    json.dumps(t.patch.model_dump(exclude={"wavetable"}), ensure_ascii=False), "```",
+                    f"音源 `{'OpenUtau' if t.vocal else t.patch.engine}`；可重現參數：", "```json",
+                    json.dumps(t.vocal.model_dump() if t.vocal else t.patch.model_dump(exclude={"wavetable"}), ensure_ascii=False), "```",
                     f"增益 {t.gain_db:g} dB，Pan {t.pan:g}；{len(t.controls)} CC、"
                     f"{len(t.bends)} Pitch Bend、{len(t.automation)} Automation lanes。",
                     f"實際 DSP 設定：`{json.dumps(t.effects.model_dump(), ensure_ascii=False)}`", ""]
@@ -195,11 +238,17 @@ def _reports(score: Score, result: dict, out: Path, history: list[dict], assets:
                 f"LUFS 目標達成：{result['mastering']['target_attained']}。", "",
                 "Stems 為同起點、含個別效果及 ducking 的 24-bit FLAC；相加對應浮點 premaster，"
                 "Master 另施加 render.json 記載的固定增益。", "",
-                "所有音源皆為本地確定性合成或已核對素材，無外部生成模型。", ""]
+                "音源由 score.json 記載；附有 vocal 的音軌使用本地 OpenUtau 歌聲渲染，"
+                "其聲庫、引擎、授權與原始乾聲詳 vocals.json 及對應 receipt.json。"
+                "其餘音軌使用本地合成或已核對素材。未呼叫外部作曲／音訊生成服務。", ""]
     content += [f"- {e['time_utc']} · {e['version'] or '初始化'} · {e['author']} · {e['text']}"
                 for e in history]
     content += ["", "## 未完成／評估限制", "", master["subjective_listening"],
                 "未自動驗證風格辨識、藝術感染力或全部自然語言條件；需由目前 Agent 對照原始提示詞。"]
+    if (out/"vocals.json").exists():
+        vocal_records = json.loads((out/"vocals.json").read_text(encoding="utf-8"))
+        if any(v.get("evaluation_only") for v in vocal_records):
+            content += ["", "**此版本僅供非商業技術評估，歌聲整條商業授權鏈尚未核准。**"]
     (out/"COMPOSITION_REPORT.md").write_text("\n".join(content)+"\n", encoding="utf-8")
     quality = ["# 品質報告", "", "## 工程正確性", "",
                "Score 已通過範圍／段落／引用驗證；MIDI、真實 WAV、Stems 與版本快照已產生。",
