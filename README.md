@@ -34,6 +34,29 @@ Doctor 真的合成音樂、匯出再匯入 MIDI、編碼 MP3 並驗證 WAV 非�
 ## 安裝 Plugin
 
 兩平台使用**同一份** `skills/`、`roles/`、Python 與作品格式。
+
+### 從 GitHub 安裝
+
+在 Codex 的外掛頁面新增 Marketplace，貼上 `https://github.com/bigtongue5566/opusmith`，再選擇 **Opusmith** 安裝。也可在終端機執行以下指令。
+
+```powershell
+codex plugin marketplace add https://github.com/bigtongue5566/opusmith
+codex plugin add opusmith@opusmith-local
+```
+
+已在 Codex 加入此 GitHub 來源的使用者，執行 `codex plugin marketplace upgrade opusmith-local` 即可更新清單。
+
+在 Claude Code 對話中執行以下指令。
+
+```text
+/plugin marketplace add bigtongue5566/opusmith
+/plugin install opusmith@opusmith-local
+```
+
+兩個平台都沿用 `opusmith-local` 名稱。請在 GitHub 與本地發行包之間擇一安裝，完成後開新對話。
+
+### 從本地發行包安裝
+
 解壓 `dist/opusmith-0.2.0.zip` 可取得通用 Plugin；Codex 本地安裝使用另附 marketplace 包。
 首次由原始碼建立發行包：
 
