@@ -1,6 +1,6 @@
 """Small, optional music helpers. The host agent makes the creative decisions."""
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 from .model import Note, Patch, Score, Section, Track
 

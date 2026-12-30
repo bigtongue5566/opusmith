@@ -120,3 +120,39 @@ def test_complete_production_needs_no_network(score, tmp_path, monkeypatch):
     root = create_project(tmp_path/"offline", "完全離線作曲", "離線合成")
     out = publish(root, score, request="offline", sample_rate=22050)
     assert (out/"audio/master.wav").exists() and (out/"audio/master.mp3").exists()
+
+
+def test_review_bound_to_published_master(tmp_path, score):
+    from opusmith.project import record_listening_review
+    root = create_project(tmp_path/"song", "test", "brief")
+    version = publish(root, score, request="one", sample_rate=22050, mp3=False)
+    snapshots = {name: sha(version/name) for name in ("QUALITY_REPORT.md", "COMPOSITION_REPORT.md")}
+    review = dict(master_sha256=sha(version/"audio/master.wav"), reviewer="test", method="fixture",
+                  verdict="revise", observations=[dict(time="0s", note="tone")])
+    for change in (dict(master_sha256="0"*64), dict(observations=[]), dict(method=" ")):
+        with pytest.raises(ValueError):
+            record_listening_review(root, review | change)
+    path = record_listening_review(root, review)
+    assert json.loads(path.read_text(encoding="utf-8")) == review
+    record_listening_review(root, review)
+    for name, digest in snapshots.items():
+        assert sha(version/name) == digest
+        assert (root/name).read_text(encoding="utf-8").count("revise") == 1
+    publish(root, score, request="two", sample_rate=22050, mp3=False)
+    assert "revise" not in (root/"QUALITY_REPORT.md").read_text(encoding="utf-8")
+    assert path.exists()
+    assert not (root/"listening-reviews/v002.json").exists()
+
+
+def test_review_rejects_replaced_master_even_with_matching_review(tmp_path, score):
+    from opusmith.project import record_listening_review
+    root = create_project(tmp_path/"song", "test", "brief")
+    version = publish(root, score, request="one", sample_rate=22050, mp3=False)
+    master = version/"audio/master.wav"
+    master.write_bytes(b"replaced")
+    review = dict(master_sha256=sha(master), reviewer="test", method="fixture",
+                  verdict="revise", observations=[dict(time="0s", note="tone")])
+    with pytest.raises(ValueError, match="母帶與匯出紀錄不符"):
+        record_listening_review(root, review)
+    assert not (root/"listening-reviews/v001.json").exists()
+    assert sha(root/"QUALITY_REPORT.md") == sha(version/"QUALITY_REPORT.md")

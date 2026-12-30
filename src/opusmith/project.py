@@ -201,6 +201,70 @@ def publish(root: Path, score: Score, *, request: str, author: str = "agent",
         lock.unlink(missing_ok=True)
 
 
+def _validate_listening(review: dict, digest: str) -> None:
+    if not isinstance(review, dict) or review.get("master_sha256") != digest:
+        raise ValueError("試聽紀錄與本次檔案的 SHA256 不符")
+
+    def complete(obj, fields):
+        return isinstance(obj, dict) and all(
+            isinstance(obj.get(k), str) and obj[k].strip() for k in fields
+        )
+
+    notes = review.get("observations")
+    if (not complete(review, ("reviewer", "method", "verdict")) or not isinstance(notes, list)
+            or not notes or not all(complete(note, ("time", "note")) for note in notes)):
+        raise ValueError("需要試聽者、方法、具體時間與聽感、結論")
+
+
+def record_listening_review(root: Path, review: dict) -> Path:
+    """Record an observed listening session without modifying the published snapshot."""
+    root = Path(root)
+    lock = root / ".publishing"
+    with lock.open("x", encoding="utf-8"):
+        pass
+    try:
+        current = json.loads((root / "CURRENT.json").read_text(encoding="utf-8"))
+        version = current["version"]
+        if (not isinstance(version, str) or not version.startswith("v") or not version[1:].isdigit()
+                or current["path"] != f"versions/{version}"):
+            raise ValueError("無效的版本資訊")
+        out = inside(root, current["path"])
+        manifest = json.loads((out / "version.json").read_text(encoding="utf-8"))
+        digest = sha(out / "audio/master.wav")
+        if manifest["status"] != "complete" or manifest["sha256"]["audio/master.wav"] != digest:
+            raise ValueError("母帶與匯出紀錄不符")
+        _validate_listening(review, digest)
+        lines = [f"試聽者：{review['reviewer']}。{review['method']}", ""]
+        lines.extend(f"- {item['time']}　{item['note']}" for item in review["observations"])
+        lines.extend(["", review["verdict"], "", f"母帶 SHA256：{digest}", ""])
+        rendered = out / "audio/render.json"
+        if sha(rendered) != manifest["sha256"]["audio/render.json"]:
+            raise ValueError("音訊量測與匯出紀錄不符")
+        pending = json.loads(rendered.read_text(encoding="utf-8"))["master"]["subjective_listening"]
+        reports = {}
+        for name in ("QUALITY_REPORT.md", "COMPOSITION_REPORT.md"):
+            if sha(out / name) != manifest["sha256"][name]:
+                raise ValueError("報告與匯出紀錄不符")
+            text = (out / name).read_text(encoding="utf-8")
+            # Only replace the final status line. Prompt history may contain the same text.
+            before, marker, after = text.rpartition(f"\n{pending}\n")
+            if not marker:
+                raise ValueError("找不到報告中的試聽欄位")
+            if name == "QUALITY_REPORT.md":
+                before = before.replace('"subjective_listening":', '"subjective_listening_at_export":')
+            elif before.endswith("## 未完成／評估限制\n"):
+                before = before.removesuffix("## 未完成／評估限制\n") + "## 試聽與評估限制\n"
+            reports[name] = "\n".join([before, *lines, after])
+        path = inside(root, f"listening-reviews/{version}.json")
+        path.parent.mkdir(exist_ok=True)
+        json_write(path, review)
+        for name, text in reports.items():
+            (root / name).write_text(text, encoding="utf-8")
+        return path
+    finally:
+        lock.unlink(missing_ok=True)
+
+
 def _reports(score: Score, result: dict, out: Path, history: list[dict], assets: list[dict]):
     master = result["master"]
     content = [f"# {score.title} — 作品構成報告", "",

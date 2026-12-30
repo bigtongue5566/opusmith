@@ -8,6 +8,16 @@ v0.2 新增本地 OpenUtau 歌聲：由 Agent 寫詞、作曲與調聲，再以�
 每首作品是本地可編輯專案，保留多軌 MIDI、JSON Score、Python、音色參數、WAV/MP3、Stems、
 提示詞與版本、授權帳本及繁體中文報告。創作由 Agent 決定，Helpers 只約束工程正確性。
 
+## 交付前試聽
+
+從 0.2.1 起，Opusmith 會要求 Agent 在交付前試聽當前版本的母帶，記下具體時間、聽感和修改建議。
+如果執行環境無法接收音訊，報告會保留未試聽狀態。修改配樂後需重新試聽。
+
+完成試聽後，依照 [試聽紀錄格式](skills/opusmith/SKILL.md#交付前試聽) 準備 JSON，
+在專案腳本中呼叫 `record_listening_review(root, review)`。程式會比對紀錄、母帶及匯出清單的 SHA256，
+將評語寫入 `listening-reviews/vNNN.json` 並更新專案根目錄的 `QUALITY_REPORT.md` 與
+`COMPOSITION_REPORT.md`。版本快照保留匯出時的內容。
+
 ## 快速開始
 
 原始碼：[bigtongue5566/opusmith](https://github.com/bigtongue5566/opusmith)。

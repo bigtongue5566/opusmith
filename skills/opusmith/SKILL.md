@@ -104,3 +104,23 @@ metadata alone is not source/license verification.
 Delegate only when useful through the host's native subagents. Give each specialist an
 exclusive file/track/range or a read-only review task; the main producer owns integration,
 prompt history and final publishing. Never build an agent runtime.
+
+## 交付前試聽
+
+依 CURRENT.json 找到本次匯出的 audio/master.wav，透過 Agent 能接收音訊的工具實際聽取。
+短片或短曲完整聽完，長作分段檢查開頭、各段轉折、高潮與收尾，註明覆蓋範圍及聲道限制。
+對照需求檢查重複感、音色是否刺耳、節奏與段落對比、遮蔽及尾音，提出具體時間與修法。
+發現影響交付的問題時修訂並重聽，保留前一版。量測、播放指令、波形和先前版本的評語都無法證明本次已試聽。
+無法接收音訊時保留待試聽狀態，提供試聽檔，不能編造紀錄或把 AI 評估寫成人工聆聽。
+
+另存 UTF-8 JSON。master_sha256 填入本次完整檔案的 SHA256 小寫十六進位，
+reviewer 填試聽者及 AI 或人工身分，method 填方式與限制，observations 是含 time 及 note 的物件陣列，
+verdict 填整體判斷及剩餘問題。所有欄位必填。紀錄表示已評估，結論可以是不合格。
+
+於 publish 完成並聽取後，在專案腳本中寫入紀錄，交付根目錄更新後的兩份報告。
+版本快照保留匯出當下的狀態，後續試聽紀錄另存 listening-reviews/vNNN.json。
+
+    import json
+    from pathlib import Path
+    from opusmith.project import record_listening_review
+    record_listening_review(root, json.loads(Path("listening-review.json").read_text(encoding="utf-8")))
