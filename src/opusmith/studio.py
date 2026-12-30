@@ -1,0 +1,219 @@
+"""Declarative, bounded arrangements. No scripts, dynamic imports or external assets in a plan."""
+from __future__ import annotations
+
+from pathlib import Path
+
+import numpy as np
+import soundfile as sf
+from pydantic import Field, StrictInt, model_validator
+
+from .audio import render
+from .midi import write_midi
+from .model import Automation, Effects, Model, Note, Patch, Score, Section, Track
+
+
+class Clip(Model):
+    at: float = Field(ge=0)
+    length: float = Field(gt=0)
+    repeat: int = Field(default=1, ge=1, le=128)
+    # Relative quarter-note beat, MIDI pitch, gate, velocity.
+    notes: list[tuple[float, StrictInt, float, StrictInt]] = Field(min_length=1, max_length=256)
+    transpose: int = Field(default=0, ge=-48, le=48)
+    swing: float = Field(default=0, ge=-.22, le=.22)
+
+    def events(self, end):
+        for offset, pitch, duration, velocity in self.notes:
+            if not 0 <= offset < self.length or duration <= 0:
+                raise ValueError("clip needs 0 <= offset < length and duration > 0")
+            shift = self.swing if abs(offset % 1 - .5) < 1e-6 else 0
+            for i in range(self.repeat):
+                start = self.at + i*self.length + offset + shift
+                if start >= end-1e-7:
+                    break
+                yield Note(start=start, pitch=pitch+self.transpose,
+                           duration=min(end-start, duration), velocity=velocity)
+
+
+class Part(Model):
+    id: str = Field(pattern=r"^[a-z][a-z0-9_-]{0,47}$")
+    role: str = Field(min_length=1, max_length=48)
+    gain_db: float = Field(ge=-60, le=0)
+    pan: float = Field(default=0, ge=-1, le=1)
+    program: int = Field(default=0, ge=0, le=127)
+    patch: Patch
+    effects: Effects = Field(default_factory=Effects)
+    automation: dict[str, list[tuple[float, float]]] = Field(default_factory=dict)
+    clips: list[Clip] = Field(min_length=1, max_length=64)
+
+    @model_validator(mode="after")
+    def bounded(self):
+        p = self.patch
+        if p.engine == "sample" or p.sample is not None:
+            raise ValueError("file-backed instruments require a local asset project")
+        if p.release > 3 or len(p.wavetable) > 512 or len(p.partials) > 20:
+            raise ValueError("reduce release to <=3 s, wavetable to <=512 or partials to <=20")
+        if not self.automation.keys() <= {"gain_db", "pan", "cutoff_hz", "lfo_hz"}:
+            raise ValueError("unsupported automation lane")
+        if any(len(points) > 64 for points in self.automation.values()):
+            raise ValueError("reduce automation points")
+        return self
+
+
+class Arrangement(Model):
+    title: str = Field(min_length=1, max_length=100)
+    style: str = Field(min_length=1, max_length=100)
+    intent: str = Field(min_length=1, max_length=600)
+    bpm: float = Field(ge=30, le=300)
+    meter: tuple[int, int] = (4, 4)
+    key: str = Field(default="unspecified", max_length=60)
+    sections: list[tuple[float, str]] = Field(min_length=1, max_length=40)
+    tracks: list[Part] = Field(min_length=1, max_length=12)
+
+    def score(self, seconds: float, target_lufs=-18) -> Score:
+        if not .5 <= seconds <= 180:
+            raise ValueError("duration outside preview budget")
+        end = seconds*self.bpm/60
+        starts = [beat for beat, _ in self.sections]
+        if starts[0] != 0 or starts != sorted(set(starts)) or starts[-1] >= end:
+            raise ValueError(f"section starts must increase from beat 0 to below {end}")
+        sections = [Section(name=name, start=beat, end=stop)
+                    for (beat, name), stop in zip(self.sections, starts[1:]+[end])]
+        tracks, total, work = [], 0, 0.
+        for part in self.tracks:
+            patch = part.patch
+            notes = []
+            cost = {"chamber": 3*patch.voices, "supersaw": patch.voices, "pad": patch.voices,
+                    "felt": 4, "additive": max(1, len(patch.partials)/4)}.get(patch.engine, 1)
+            for clip in part.clips:
+                if clip.at >= end:
+                    raise ValueError(f"{part.id}: clip starts beyond beat {end}")
+                for note in clip.events(end):
+                    if note.duration < .002:
+                        raise ValueError(f"{part.id}: note shorter than .002 beat")
+                    total += 1
+                    work += cost * (note.duration * 60 / self.bpm + patch.release)
+                    if total > 2400 or work > max(800, seconds*100):
+                        raise ValueError("reduce note count, voices, length or release")
+                    notes.append(note)
+            if not notes:
+                raise ValueError(f"{part.id}: no notes within picture")
+            tracks.append(Track(id=part.id, name=part.id, role=part.role, program=part.program,
+                                is_drum=patch.engine in ("kick", "snare", "hat"),
+                                gain_db=part.gain_db, pan=part.pan, patch=patch, effects=part.effects,
+                                automation=[Automation(parameter=k, points=v)
+                                            for k, v in part.automation.items()],
+                                notes=sorted(notes, key=lambda n: (n.start, n.pitch))))
+        return Score(title=self.title, genres=[self.style], decisions=[self.intent],
+                     key=self.key, bpm=self.bpm, meter=self.meter, length_beats=end,
+                     sections=sections, tracks=tracks, target_lufs=target_lufs,
+                     ceiling_db=-1.8, tail_seconds=.35)
+
+
+def distinct(a: Score, b: Score) -> bool:
+    """Ignore titles, labels, gain, transposition and track order."""
+    def fingerprint(s):
+        contour = []
+        rhythm = set()
+        for t in s.tracks:
+            notes = sorted(t.notes, key=lambda n: (n.start, n.pitch))
+            if not notes:
+                continue
+            contour.append(tuple(n.pitch-notes[0].pitch for n in notes))
+            rhythm.update(round(n.start*60/s.bpm, 2) for n in notes)
+        return (sorted(contour), rhythm, sorted(t.patch.engine for t in s.tracks),
+                (s.bpm, s.meter))
+    left, right = fingerprint(a), fingerprint(b)
+    return sum(x != y for x, y in zip(left, right)) >= 2
+
+
+def inspect_mix(score: Score, wav: Path, stats: dict, cues: list[dict]) -> dict:
+    """Measure the actual audio over the picture, including quiet and motion cues."""
+    audio, sr = sf.read(wav, always_2d=True)
+    if not cues or abs(cues[-1]["end_sec"]-score.seconds) > .001:
+        raise ValueError("cues must cover the score")
+    frames = round(score.seconds*sr)
+    if len(audio) < frames:
+        raise ValueError("short master")
+    audio = audio[:frames]
+    size = sr//10
+    blocks = audio[:frames//size*size].reshape(-1, size, 2)
+    powers = np.mean(blocks**2, axis=(1, 2))
+    spectrum = np.mean(abs(np.fft.rfft(blocks*np.hanning(size)[None, :, None], axis=1))**2,
+                       axis=(0, 2))
+    freq = np.fft.rfftfreq(size, 1/sr)
+    low = float(spectrum[freq < 100].sum()/max(spectrum.sum(), 1e-15))
+    high = float(spectrum[freq >= 3500].sum()/max(spectrum.sum(), 1e-15))
+    bands = {"below_100": round(low, 4), "above_3500": round(high, 4)}
+    roles = {t.id: t.role for t in score.tracks}
+    stems = {t["id"]: round(t["rms_dbfs"], 1) for t in stats["tracks"]}
+    flags, levels, sync = [], [], []
+    cost = 0.
+    if low > .48:
+        flags.append("sub-heavy: check kick/bass lengths and register")
+        cost += 6*(low-.48)
+    if high > .28:
+        flags.append("check bright layers and high hats")
+        cost += 5*(high-.28)
+    if np.mean(powers < 1e-6) > .15:
+        flags.append("check extended silence")
+        cost += 2
+    lead = [level for name, level in stems.items() if roles[name] in ("lead", "theme")]
+    bed = [level for name, level in stems.items() if roles[name] in ("chords", "pad", "harmony")]
+    if lead and bed and max(lead) > max(bed)+7:
+        flags.append("foreground exceeds harmony by >7 dB; review gain and sustain")
+        cost += (max(lead)-max(bed)-7)*.35
+    previous = 0
+    onsets = [n.start*60/score.bpm for t in score.tracks for n in t.notes]
+    for cue in cues:
+        start, end = cue["start_sec"], cue["end_sec"]
+        if start != previous or not start < end or end > score.seconds+.001:
+            raise ValueError("invalid picture timeline")
+        previous = end
+        x = audio[round(start*sr):round(end*sr)]
+        if not len(x):
+            raise ValueError("empty picture interval")
+        levels.append(round(float(10*np.log10(max(np.mean(x*x), 1e-12))), 1))
+        if "motion_sec" in cue:
+            sync.append(round(min(abs(t-cue["motion_sec"]) for t in onsets), 3))
+    action = [v for v, c in zip(levels, cues) if not c.get("quiet")]
+    quiet = [v for v, c in zip(levels, cues) if c.get("quiet")]
+    if action and quiet:
+        contrast = float(np.mean(action)-np.mean(quiet))
+        cost += max(0., 2-contrast, contrast-9)*.3
+        if not 2 <= contrast <= 9:
+            flags.append("check dialogue contrast against the picture")
+    if min(levels) <= -50:
+        flags.append("uncovered scene")
+    master = stats["master"]
+    lufs = master["integrated_lufs"]
+    if lufs is None or abs(lufs-score.target_lufs) > 4:
+        flags.append("check transient peaks and target loudness")
+    return dict(stem_rms_db=stems, scene_rms_db=levels, motion_onset_gap_s=sync,
+                spectral_fraction=bands, lufs=None if lufs is None else round(lufs, 2),
+                peak_db=round(master["estimated_true_peak_dbfs"], 2),
+                warnings=flags, penalty=round(cost, 3), subjective="not_listened")
+
+
+def audition(plan: dict, folder: Path, cues: list[dict]):
+    """Real half-rate draft, including export validation. Never overwrite another take."""
+    if not cues:
+        raise ValueError("missing cues")
+    score = Arrangement.model_validate(plan).score(cues[-1]["end_sec"])
+    folder.mkdir(parents=True, exist_ok=False)
+    score.save(folder/"score.json")
+    write_midi(score, folder/"multitrack.mid")
+    stats = render(score, folder, folder/"audio", sample_rate=22050, mp3=False)
+    return inspect_mix(score, folder/"audio/master.wav", stats, cues)
+
+
+def guide(topic: str) -> str:
+    """Only read bundled music documentation, never a caller-supplied path."""
+    base = Path(__file__).resolve().parent/"guides"
+    if not base.is_dir():
+        base = Path(__file__).resolve().parents[2]/"skills/opusmith/references"
+    options = {"studio": base/"studio.md"}
+    for category in ("genres", "production"):
+        options.update({p.stem: p for p in (base/category).glob("*.md")})
+    if topic not in options:
+        raise ValueError("available guides: " + ", ".join(sorted(options)))
+    return options[topic].read_text(encoding="utf-8")

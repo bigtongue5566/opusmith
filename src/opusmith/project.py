@@ -282,6 +282,97 @@ def compare_listening_reviews(root: Path, versions: list[str], *, rationale: str
             "rationale": rationale, "candidates": rows}
 
 
+def _picture_balance(out, manifest, limits):
+    """Use the verified, post-effects stem measurements. Limits are supplied by the brief."""
+    import math
+
+    if not limits:
+        return [], 0.0
+    rendered = out / "audio/render.json"
+    if sha(rendered) != manifest["sha256"]["audio/render.json"]:
+        raise ValueError("分軌量測與匯出紀錄不符")
+    levels = {t["id"]: t["rms_dbfs"] for t in
+              json.loads(rendered.read_text(encoding="utf-8"))["tracks"]}
+    checks = []
+    for (foreground, reference), (low, high) in limits.items():
+        if (foreground == reference or not math.isfinite(low) or not math.isfinite(high)
+                or low > high or foreground not in levels or reference not in levels):
+            raise ValueError("分軌名稱或平衡範圍無效")
+        a, b = levels[foreground], levels[reference]
+        if any(v is None or not math.isfinite(v) or v <= -100 for v in (a, b)):
+            raise ValueError("分軌沒有可比較的訊號")
+        delta = a - b
+        checks.append(dict(track=foreground, reference=reference, delta_db=delta,
+                           range_db=[low, high], excess_db=max(0., low-delta, delta-high)))
+    return checks, sum(c["excess_db"] for c in checks)
+
+
+def compare_picture_mixes(root: Path, versions: list[str], *, picture: Path, cues: list[dict],
+                          target_lufs: float = -18, stem_limits: dict | None = None,
+                          studio: bool = False) -> dict:
+    """Technical selection for a locked picture when listening is unavailable."""
+    import math
+    import soundfile as sf
+    import numpy as np
+
+    root = Path(root)
+    if len(versions) < 2 or not cues or not math.isfinite(target_lufs):
+        raise ValueError("需要至少兩版、畫面時間軸與目標響度")
+    start = 0.0
+    for cue in cues:
+        end = cue["end_sec"]
+        if cue["start_sec"] != start or not math.isfinite(end) or end <= start:
+            raise ValueError("鏡頭時間必須從零開始且連續")
+        start = end
+    candidates, seen = [], set()
+    for version in versions:
+        out, manifest, digest = _master(root, version)
+        if digest in seen:
+            raise ValueError("比較需要不同的母帶")
+        seen.add(digest)
+        with sf.SoundFile(out / "audio/master.wav") as handle:
+            rate = handle.samplerate
+            if len(handle) < round(start * rate):
+                raise ValueError("母帶未覆蓋畫面")
+            audio = handle.read(round(start * rate), always_2d=True)
+        from .audio import analyze
+        metrics = analyze(audio, rate)
+        levels = [float(np.sqrt(np.mean(audio[round(c["start_sec"]*rate):
+                                               round(c["end_sec"]*rate)]**2))) for c in cues]
+        dialogue = [v for c, v in zip(cues, levels) if c.get("quiet")]
+        action = [v for c, v in zip(cues, levels) if not c.get("quiet")]
+        loudness = metrics["integrated_lufs"]
+        passed = (metrics["finite"] and metrics["non_silent"] and not metrics["clipped_samples"]
+                  and metrics["estimated_true_peak_dbfs"] <= -.9 and min(levels) > .003
+                  and loudness is not None and abs(loudness - target_lufs) <= 8)
+        balance, penalty = _picture_balance(out, manifest, stem_limits)
+        cost = None
+        if passed:
+            error = abs(loudness - target_lufs)
+            cost = max(0., error-.5) + penalty if stem_limits else error
+            if dialogue and action:
+                ratio = float(np.mean(dialogue) / np.mean(action))
+                # A quiet scene needs continuity. Do not reward dropping to near silence.
+                cost += 3 * (abs(.62-ratio) if stem_limits else ratio)
+        review = None
+        if studio:
+            from .studio import inspect_mix
+            for name in ("audio/render.json", "score.json"):
+                if sha(out/name) != manifest["sha256"][name]:
+                    raise ValueError("studio evidence changed")
+            score = Score.load(out/"score.json")
+            stats = json.loads((out/"audio/render.json").read_text(encoding="utf-8"))
+            review = inspect_mix(score, out/"audio/master.wav", stats, cues)
+            if passed:
+                cost = max(0., abs(loudness-target_lufs)-.5) + penalty + review["penalty"]
+        candidates.append(dict(version=version, master_sha256=digest, lufs=loudness, studio=review,
+                               section_rms=levels, balance=balance, cost=cost, technical_passed=bool(passed)))
+    usable = [c for c in candidates if c["technical_passed"]]
+    chosen = min(usable, key=lambda c: c["cost"])["version"] if usable else None
+    return dict(selected=chosen, candidates=candidates, picture_sha256=sha(Path(picture)),
+                cues=cues, subjective="not_listened", selection="technical_only")
+
+
 def record_listening_review(root: Path, review: dict, *, version: str | None = None) -> Path:
     """Record an observed listening session without modifying the published snapshot."""
     root = Path(root)

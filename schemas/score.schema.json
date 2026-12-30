@@ -121,6 +121,34 @@
           "title": "Ratio",
           "type": "number"
         },
+        "chorus_mix": {
+          "default": 0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Chorus Mix",
+          "type": "number"
+        },
+        "phaser_mix": {
+          "default": 0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Phaser Mix",
+          "type": "number"
+        },
+        "modulation_hz": {
+          "default": 0.6,
+          "maximum": 12,
+          "minimum": 0.01,
+          "title": "Modulation Hz",
+          "type": "number"
+        },
+        "saturation_db": {
+          "default": 0,
+          "maximum": 24,
+          "minimum": 0,
+          "title": "Saturation Db",
+          "type": "number"
+        },
         "delay_seconds": {
           "default": 0.375,
           "maximum": 4,
@@ -249,6 +277,8 @@
             "reese",
             "pad",
             "fm",
+            "felt",
+            "chamber",
             "additive",
             "wavetable",
             "kick",

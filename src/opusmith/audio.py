@@ -11,7 +11,7 @@ import imageio_ffmpeg
 import numpy as np
 import pyloudnorm as pyln
 import soundfile as sf
-from pedalboard import Compressor, Delay, HighpassFilter, LowpassFilter, Pedalboard, Reverb
+from pedalboard import Chorus, Distortion, Gain, Phaser, Compressor, Delay, HighpassFilter, LowpassFilter, Pedalboard, Reverb
 from scipy.signal import resample_poly
 
 from .model import Score, json_write
@@ -87,6 +87,13 @@ def render(score: Score, project: Path, output: Path, *, sample_rate: int = 4410
         chain.append(LowpassFilter(cutoff_frequency_hz=min(fx.lowpass_hz, sample_rate*.45)))
         chain.append(Compressor(threshold_db=fx.compressor_db, ratio=fx.ratio,
                                 attack_ms=8, release_ms=100))
+        if fx.saturation_db:
+            chain.append(Distortion(drive_db=fx.saturation_db))
+            chain.append(Gain(gain_db=-fx.saturation_db))
+        if fx.chorus_mix:
+            chain.append(Chorus(rate_hz=fx.modulation_hz, mix=fx.chorus_mix))
+        if fx.phaser_mix:
+            chain.append(Phaser(rate_hz=fx.modulation_hz, mix=fx.phaser_mix))
         if fx.delay_mix:
             chain.append(Delay(delay_seconds=fx.delay_seconds, feedback=.25, mix=fx.delay_mix))
         if fx.reverb_mix:

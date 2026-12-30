@@ -1,6 +1,6 @@
 [project]
 name = "opusmith"
-version = "0.2.2"
+version = "0.3.0"
 description = "Agent-native, reproducible music production for Codex and Claude Code"
 requires-python = ">=3.11"
 license = "MIT"
@@ -38,3 +38,6 @@ extend-exclude = [".cache", ".venv", "dist", "examples/projects", "rebuild"]
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F"]
 
+
+[tool.hatch.build.targets.wheel.force-include]
+"skills/opusmith/references" = "opusmith/guides"

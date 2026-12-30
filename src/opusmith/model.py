@@ -54,7 +54,7 @@ class Automation(Model):
 
 class Patch(Model):
     engine: Literal["supersaw", "pluck", "acid", "wobble", "reese", "pad", "fm",
-                    "additive", "wavetable", "kick", "snare", "hat", "noise", "sample"]
+                    "felt", "chamber", "additive", "wavetable", "kick", "snare", "hat", "noise", "sample"]
     attack: float = Field(default=0.008, ge=0.001, le=10)
     decay: float = Field(default=0.2, ge=0.001, le=10)
     sustain: float = Field(default=0.55, ge=0, le=1)
@@ -86,6 +86,10 @@ class Effects(Model):
     lowpass_hz: float = Field(default=18000, ge=20, le=20000)
     compressor_db: float = Field(default=-18, ge=-60, le=0)
     ratio: float = Field(default=2, ge=1, le=20)
+    chorus_mix: float = Field(default=0, ge=0, le=1)
+    phaser_mix: float = Field(default=0, ge=0, le=1)
+    modulation_hz: float = Field(default=.6, ge=.01, le=12)
+    saturation_db: float = Field(default=0, ge=0, le=24)
     delay_seconds: float = Field(default=0.375, ge=0.001, le=4)
     delay_mix: float = Field(default=0, ge=0, le=0.6)
     reverb_mix: float = Field(default=0, ge=0, le=0.7)

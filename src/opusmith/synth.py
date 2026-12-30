@@ -84,6 +84,36 @@ def _voice(note: Note, track: Track, score: Score, sr: int, root: Path,
     elif p.engine == "fm":
         index = p.fm_index*np.exp(-t/max(p.decay, .001))
         raw = np.sin(2*np.pi*phase+index*np.sin(2*np.pi*phase*p.fm_ratio))
+    elif p.engine == "felt":
+        # Hammer energy excites short bright modes first, then the paired strings ring.
+        # Slight stiffness and unequal damping keep held notes from sounding like a buzzer.
+        energy = note.velocity / 127
+        raw = np.zeros(count)
+        for h, weight in enumerate((1, .63, .44, .29, .20, .16, .11, .075, .055, .04), 1):
+            ratio = h * (1 + .00017*(h*h-1))
+            strength = weight * energy**((h-1)*.23)
+            decay = np.exp(-t * (.65 + .38*(h-1)**1.45) * np.sqrt(freq/330))
+            angle = 2*np.pi*phase*ratio
+            pair = np.sin(angle) + .39*np.sin(angle*2**(p.detune_cents/1200))
+            raw += strength * decay * pair * (freq*ratio < osr*.44)
+        raw += rng.normal(0, .15, count) * energy * np.exp(-t/.016)
+        raw *= .49
+    elif p.engine == "chamber":
+        # Independently phased desks with delayed vibrato and velocity-sensitive harmonics.
+        stereo = np.zeros((count, 2))
+        for i in range(p.voices):
+            spread = 2*i/(p.voices-1)-1 if p.voices > 1 else 0
+            vibrato = np.sin(2*np.pi*rng.uniform(4.6, 5.5)*t + rng.uniform(0, 2*np.pi))
+            cents = spread*p.detune_cents + 6*vibrato*(1-np.exp(-t/.33))
+            cycles = np.cumsum(freq*2**(cents/1200))/osr + rng.random()
+            tone = np.zeros(count)
+            for h, amp in enumerate((1, .49, .35, .29, .23, .18, .14, .11, .08, .06, .048, .035), 1):
+                strength = amp * (note.velocity/127)**((h-1)*.18)
+                tone += strength*np.sin(2*np.pi*h*cycles)*(freq*h < osr*.44)
+            tone *= (.9+.1*vibrato) / (1.85*np.sqrt(p.voices))
+            stereo[:, 0] += tone*np.sqrt((1-.7*spread)/2)
+            stereo[:, 1] += tone*np.sqrt((1+.7*spread)/2)
+        stereo *= env[:, None]
     elif p.engine == "additive":
         raw = np.zeros(count)
         for h, amplitude in enumerate(p.partials, 1):
