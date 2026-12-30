@@ -38,11 +38,61 @@ def routing(t):
     return "music"
 
 
+def _picture_gain(score, stems, members, rate, frames):
+    """Conservative mid-band competition control with a separate reading envelope."""
+    if not score.picture_mix or not members.get("front"):
+        return {}, []
+    # Fractional 50 ms blocks at 22.05 kHz must not accumulate clock drift.
+    edges = np.rint(np.arange(int(np.ceil(score.seconds*20)))*rate/20).astype(int)
+    stop = round(score.seconds*rate)
+    edges = edges[edges < stop]
+    lengths = np.diff(np.append(edges, stop))
+
+    def power(keys):
+        stereo = np.zeros((frames, 2), dtype=np.float32)
+        for key in keys:
+            stereo += sf.read(stems/f"{key}.flac", dtype="float32", always_2d=True)[0]
+        mid = _band(stereo, rate, (350, 3500))
+        energy = np.mean(mid[:stop]**2, axis=1, dtype=np.float64)
+        return np.add.reduceat(energy, edges)/lengths
+
+    front = power(members["front"])
+    bed = power(members.get("music", []))
+    t = (edges+lengths*.5)/rate
+    quiet = np.zeros(len(t), dtype=bool)
+    for start, stop in score.reading_windows:
+        quiet |= (t >= start) & (t < stop)
+    # Only react while there is energy. Do not mistake silence for spectral competition.
+    ratio = 10*np.log10((front+1e-12)/(bed+1e-12))
+    both = (front > 1e-7) & (bed > 1e-7)
+    reductions = {
+        "front": np.where(quiet & (front > 1e-7), np.clip((ratio+6)*.4, 0, 3), 0),
+        "music": np.where(~quiet & both, np.clip((6-abs(ratio))*.25, 0, 1.5), 0),
+    }
+    result = {}
+    for bus, values in reductions.items():
+        if bus in members and values.any():
+            # Smooth over 150 ms, with a continuous gain curve between analysis frames.
+            smooth = uniform_filter1d(values, 3, mode="nearest")
+            smooth[quiet != (bus == "front")] = 0
+            result[bus] = (np.append(t, score.seconds), np.append(smooth, 0.))
+    windows = []
+    for i in range(0, len(t), 10):
+        start = i/20
+        sl = slice(i, i+10)
+        f, b = float(front[sl].mean()), float(bed[sl].mean())
+        delta = round(float(10*np.log10(f/b)), 2) if min(f, b) > 1e-7 else None
+        windows.append([round(start, 3), round(min(score.seconds, (i+10)/20), 3),
+                        delta, bool(quiet[sl].any())])
+    return result, windows
+
+
 def groups(score, stems, mix, rate, track_stats):
     """Apply one detector per bus to the component stems. Their sum stays the premaster."""
     members = defaultdict(list)
     for t in score.tracks:
         members[routing(t)].append(t.id)
+    curves, windows = _picture_gain(score, stems, members, rate, len(mix))
     report = {}
     signals = {t["id"]: t for t in track_stats}
     mix.fill(0)
@@ -57,10 +107,17 @@ def groups(score, stems, mix, rate, track_stats):
         envelope, peak = _compression(bus, rate, rms+delta, ratio, 2.5,
                                       32 if name == "drums" else 85)
         report[name] = dict(tracks=ids, max_reduction_db=peak, threshold_dbfs=rms+delta)
+        if name == "front" and windows:
+            report[name]["windows"] = windows
+        if name in curves:
+            times, reduction = curves[name]
+            report[name]["picture_db"] = round(float(reduction.max()), 3)
+            gain_db = np.interp(np.arange(len(mix))/rate, times, reduction, right=0.)
+            envelope *= 10**(-gain_db/20)
         for key in ids:
             file = stems/f"{key}.flac"
             x = sf.read(file, dtype="float32", always_2d=True)[0]
-            if peak:
+            if peak or name in curves:
                 sf.write(file, x*envelope[:, None], rate, subtype="PCM_24")
                 x = sf.read(file, dtype="float32", always_2d=True)[0]
             mix += x

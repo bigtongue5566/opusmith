@@ -310,7 +310,7 @@ def _picture_balance(out, manifest, limits):
 
 def compare_picture_mixes(root: Path, versions: list[str], *, picture: Path, cues: list[dict],
                           target_lufs: float = -18, stem_limits: dict | None = None,
-                          studio: bool = False) -> dict:
+                          studio: bool = False, preferred: str | None = None) -> dict:
     """Technical selection for a locked picture when listening is unavailable."""
     import math
     import soundfile as sf
@@ -366,11 +366,22 @@ def compare_picture_mixes(root: Path, versions: list[str], *, picture: Path, cue
             review = inspect_mix(score, out/"audio/master.wav", stats, cues)
             if passed:
                 cost = max(0., abs(loudness-target_lufs)-.5) + penalty + review["penalty"]
+        preference = review["editorial"]["cost"] if review else 0.
         candidates.append(dict(version=version, master_sha256=digest, lufs=loudness, studio=review,
+                               preference_cost=preference,
+                               total_cost=round(cost+preference, 6) if passed else None,
                                section_rms=levels, balance=balance, cost=cost, technical_passed=bool(passed)))
     usable = [c for c in candidates if c["technical_passed"]]
-    chosen = min(usable, key=lambda c: c["cost"])["version"] if usable else None
+    best = min((c["total_cost"] for c in usable), default=None)
+    tied = [c for c in usable if c["total_cost"] == best]
+    chosen = None
+    reason = "no_eligible_master"
+    if tied:
+        chosen = min(tied, key=lambda c: (c["version"] != preferred, c["master_sha256"]))["version"]
+        reason = ("lowest_cost" if len(tied) == 1 else
+                  "preferred_tie" if chosen == preferred else "master_hash_tie")
     return dict(selected=chosen, candidates=candidates, picture_sha256=sha(Path(picture)),
+                tied=sorted(c["version"] for c in tied) if len(tied) > 1 else [], reason=reason,
                 cues=cues, subjective="not_listened", selection="technical_only")
 
 

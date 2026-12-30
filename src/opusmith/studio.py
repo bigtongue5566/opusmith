@@ -8,6 +8,8 @@ import numpy as np
 import soundfile as sf
 from pydantic import Field, StrictInt, model_validator
 
+from .editorial import evaluate
+from .phrasing import Phrase, similarity
 from .audio import render
 from .directions import lookup, purpose_id, references
 from .midi import write_midi
@@ -112,6 +114,9 @@ def perform(part, notes, bpm, end):
 
 class Arrangement(Model):
     production: bool = False
+    picture_mix: bool = False
+    reading_windows: list[tuple[float, float]] = Field(default_factory=list, max_length=64)
+    phrases: list[Phrase] = Field(default_factory=list, max_length=32)
     motifs: dict[str, Events] = Field(default_factory=dict, max_length=32)
     title: str = Field(min_length=1, max_length=100)
     purpose: str = Field(default="", max_length=60)
@@ -140,6 +145,7 @@ class Arrangement(Model):
             notes = []
             cost = {"prism": 2*patch.voices, "chamber": 3*patch.voices, "supersaw": patch.voices, "pad": patch.voices,
                     "drift": patch.voices, "felt": 4, "additive": max(1, len(patch.partials)/4)}.get(patch.engine, 1)
+            base_work = work
             for clip in part.clips:
                 if clip.at >= end:
                     raise ValueError(f"{part.id}: clip starts beyond beat {end}")
@@ -160,7 +166,20 @@ class Arrangement(Model):
                                 automation=[Automation(parameter=k, points=v)
                                             for k, v in part.automation.items()],
                                 notes=sorted(notes, key=lambda n: (n.start, n.pitch))))
-        return Score(title=self.title, production=self.production, purpose=purpose_id(self.purpose) if self.purpose else "",
+            if self.phrases:
+                for edit in self.phrases:
+                    if edit.track == part.id:
+                        edit.apply(tracks[-1], self.bpm, seconds)
+                work = base_work + cost*sum(n.duration*60/self.bpm + patch.release
+                                            for n in tracks[-1].notes)
+                if work > max(800, seconds*100):
+                    raise ValueError("reduce phrase render cost")
+        if any(e.track not in {p.id for p in self.tracks} for e in self.phrases):
+            raise ValueError("unknown phrase track")
+        if sum(len(t.notes) for t in tracks) > 2400:
+            raise ValueError("too many notes after edits")
+        return Score(title=self.title, production=self.production,
+                     picture_mix=self.picture_mix, reading_windows=self.reading_windows, purpose=purpose_id(self.purpose) if self.purpose else "",
                      genres=[self.style], decisions=[self.intent],
                      key=self.key, bpm=self.bpm, meter=self.meter, length_beats=end,
                      sections=sections, tracks=tracks, target_lufs=target_lufs,
@@ -169,19 +188,7 @@ class Arrangement(Model):
 
 def distinct(a: Score, b: Score) -> bool:
     """Ignore titles, labels, gain, transposition and track order."""
-    def fingerprint(s):
-        contour = []
-        rhythm = set()
-        for t in s.tracks:
-            notes = sorted(t.notes, key=lambda n: (n.start, n.pitch))
-            if not notes:
-                continue
-            contour.append(tuple(n.pitch-notes[0].pitch for n in notes))
-            rhythm.update(round(n.start*60/s.bpm, 2) for n in notes)
-        return (sorted(contour), rhythm, sorted(t.patch.engine for t in s.tracks),
-                (s.bpm, s.meter))
-    left, right = fingerprint(a), fingerprint(b)
-    return sum(x != y for x, y in zip(left, right)) >= 2
+    return not similarity(a, b)["near"]
 
 
 def inspect_mix(score: Score, wav: Path, stats: dict, cues: list[dict]) -> dict:
@@ -263,7 +270,7 @@ def inspect_mix(score: Score, wav: Path, stats: dict, cues: list[dict]) -> dict:
         contrast = float(np.mean(action)-np.mean(quiet))
         cost += max(0., 2-contrast, contrast-9)*.3
         if not 2 <= contrast <= 9:
-            flags.append("check dialogue contrast against the picture")
+            flags.append("check reading contrast against the picture")
     if min(levels) <= -50:
         flags.append("uncovered scene")
     span = max(levels)-min(levels)
@@ -280,7 +287,11 @@ def inspect_mix(score: Score, wav: Path, stats: dict, cues: list[dict]) -> dict:
                  if section.start <= n.start < section.end]
         sections.append([section.name[:24], round(section.start*60/score.bpm, 2), len(times)])
     chain = stats["mastering"]
+    buses = chain.get("buses", {})
+    editorial = evaluate(score, audio, sr, cues, bands, rate, span, buses)
     return dict(section_events=sections, dynamics=chain.get("dynamics", {}),
+                editorial=editorial, front_windows=buses.get("front", {}).get("windows", []),
+                picture_reduction_db={k: v["picture_db"] for k, v in buses.items() if "picture_db" in v},
                 bus_reduction_db={k: v["max_reduction_db"] for k, v in chain.get("buses", {}).items()},
                 purpose=score.purpose, style=score.genres, foreground_attacks_per_s=round(rate, 2),
                 scene_range_db=round(span, 1), short_foreground_notes=busy, stem_rms_db=stems, scene_rms_db=levels, motion_onset_gap_s=sync,

@@ -150,6 +150,8 @@ class Section(Model):
 class Score(Model):
     format_version: Literal[1] = 1
     production: bool = False
+    picture_mix: bool = False
+    reading_windows: list[tuple[float, float]] = Field(default_factory=list, max_length=64)
     title: str = Field(min_length=1)
     bpm: float = Field(gt=0, le=400)
     key: str = "unspecified"
@@ -167,6 +169,10 @@ class Score(Model):
 
     @model_validator(mode="after")
     def coherent(self):
+        if self.picture_mix and not self.production:
+            raise ValueError("picture_mix requires production")
+        if any(not 0 <= start < stop <= self.seconds+1e-7 for start, stop in self.reading_windows):
+            raise ValueError("reading window outside score")
         num, den = self.meter
         if num < 1 or num > 32 or den not in (1, 2, 4, 8, 16, 32):
             raise ValueError("invalid time signature")

@@ -220,6 +220,12 @@ grand 和 kit 含 50 個 [Versilian VCSL](https://github.com/sgossner/VCSL) 的 
 
 詳見 [自由編曲與試作](skills/opusmith/references/studio.md)。編曲物件可自訂拍號、曲速、循環長度與次數、切分、移調、配器與效果自動化。合唱、相位、飽和、柔音琴鍵和弦樂合成擴充了可用音色。支援檢查兩版差異、22.05 kHz 試作與依畫面分段量測。技術比較不會代填主觀試聽紀錄。
 
+## 0.7 樂句與選版
+
+[Studio](skills/opusmith/references/studio.md) 可用 phrases 修改指定樂器和時間窗，調整樂句力度、連奏、換氣、微時差或置換音符。picture_mix 預設關閉，開啟後依前景與伴奏的頻帶能量和字幕時窗動態讓位。舊樂譜保留原渲染方式。
+
+相似度依秒與拍各比較一次，支援 ±12 半音移調，打擊樂保持鍵號。以一對一起音配對率 90% 作初步辨識，另比對不同速度下的重複樂句，並檢查有音高聲部，避免共用鼓組蓋過旋律差異。這是製作輔助，無法判斷作品權利。畫面選版分開記錄技術合格、技術成本、用途與曲風成本，平手可優先保留指定合格版本，否則依母帶 SHA-256 選版。仍需實際聽審才能表示主觀偏好。
+
 ## 0.6 製作流程
 
 先試作 4–12 秒，再用 [Studio](skills/opusmith/references/studio.md) 的 motifs 跨軌變奏。使用 prism 的雙波表調變、subbass 低音、clubkit 電子鼓、sweep 漸升與 impact 撞擊。另加入 68 個 [VSCO 2 CE](https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2) CC0 取樣，提供 bowed、spiccato、pizzbass 與相應 SFZ。來源與雜湊請見 regions.json。內建演奏只重播有限長度的取樣。啟用 production 後，同組分軌共享壓縮增益，分軌仍能重建 premaster。

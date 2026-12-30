@@ -1,4 +1,12 @@
-# Opusmith Studio 0.6
+# Opusmith Studio 0.7
+
+## 樂句修訂與畫面混音
+
+- 在 Arrangement 的 phrases 陣列加入局部修改。例子 {"track":"keys","start_sec":6,"end_sec":9,"velocity":[0.83,1.06],"articulation":"legato","breath_ms":45,"lean_ms":9,"gain_db":-2}。時間窗以秒為單位，含頭不含尾。力度倍率 0.25–2，依和弦起音順序從首值漸變至末值。lean_ms 在樂句中間最多提前或延後 24 ms，首尾不移動。normal 保留音長，legato 延長到下一個起音或原音長的 1.5 倍，detached 縮短至七成。breath_ms 在句尾縮短 0–300 ms。依樂器選用，打擊樂通常不需連奏。
+- phrase 可用 notes 取代窗內所有起音，格式與 clip 相同，第一拍相對於窗起點，時值不得超窗。空陣列可刪除這段，整軌不可為空。gain_db 是相對調整 −15 至 +6 dB，自動加入最長 80 ms 斜坡。窗外起音與原增益曲線不動，跨界尾音、群組壓縮與母帶仍會連動。最多 32 筆修改，依序套用並匯出實際 MIDI。
+- production=true 時可加 picture_mix=true 及 reading_windows 如 [[18,24]]。前景用 front，和聲用 music。350–3500 Hz 的 50 ms 能量接近時輕壓伴奏，最多 1.5 dB。閱讀段改讓前景退後最多 3 dB。front_windows 依序是起秒、迄秒、處理前的前景與伴奏頻帶差 dB、是否閱讀段。任一側能量不足時差值為 null。picture_reduction_db 為各組最大額外減益。沒有語音素材時不判斷人聲遮蔽。
+- style 可含 edm、lofi、epic 或自訂。editorial 按用途與曲風分開回報可解釋的調整建議與聲音重音變化。先確認技術合格，再看成本與用途，避免一律追求相同動態。兩版應有不同動機與節奏。調速、移調、換音色或微調起音可能被判為同曲修訂。平手時可用 preferred 指定先前認可的合格版本，否則依母帶雜湊穩定選版。技術量測不代表已聆聽。
+
 
 先判讀用途，再挑曲風。用途決定前景空間、能量曲線和轉場，曲風決定音樂語彙。用 opusmith_guide 的 directions 查看清單，use/stream、style/lofi 等可查細節。Python 可用 opusmith.directions.direction("stream", "lofi+groove")["brief"]。用途可省略，style 可自由創作，不需從清單照抄。使用者要求優先。兩版須改變實際節奏、動機或配器，避免只換標籤。
 若畫面允許前景主題，先設計一個能辨識的原創動機。用另一個音域、節拍位置、音色或不同結尾帶它回來，讓第二次出現有意義。舞曲先分開低鼓與貝斯的時值，再試疊主音的起音、主體與空間層。逐一靜音，比較層次是否各有作用。推進可由抽掉一層、濾波、過門、殘響接力做到，避免只靠堆音量。對談或資訊底樂可讓節奏或和聲擔任標記。切忌讓兩個版本只差標籤或速度。

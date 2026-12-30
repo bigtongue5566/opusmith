@@ -186,6 +186,7 @@ RMS 以其他段落的 62% 為比較基準。讀取 candidates 中的 balance �
 
 ## 自由編曲與試作
 
+需要修改某幾秒時，優先用 Studio 的 phrases 指定音軌和時間窗，保留父版本，對照局部音量、前後試聽片段與整體動態。字幕密集段可啟用 picture_mix 並填 reading_windows。檢查相似度、曲風與用途指標，平手必須記錄。無法聽取音訊時保留 not_listened。
 使用 [Studio](references/studio.md) 時，先做短樂句試聽，再發展段落。新製作可設 production=true。依創作目的選用實錄弦群、雙波表、電子鼓與音色自動化。檢查編曲角色、分組處理、限幅與成片，避免只憑響度選版。既有作品未要求變動時保留原處理鏈。
 使用 [Studio](references/studio.md) 建立自訂編曲，依片長和內容自行選擇節奏、配器、段落和音效。
 使用 opusmith.studio 中的 Arrangement、audition、distinct。試作與正式母帶各自留存，對照量測修訂並檢查實際匯出。

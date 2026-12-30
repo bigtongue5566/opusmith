@@ -630,6 +630,29 @@
       "title": "Production",
       "type": "boolean"
     },
+    "picture_mix": {
+      "default": false,
+      "title": "Picture Mix",
+      "type": "boolean"
+    },
+    "reading_windows": {
+      "items": {
+        "maxItems": 2,
+        "minItems": 2,
+        "prefixItems": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "number"
+          }
+        ],
+        "type": "array"
+      },
+      "maxItems": 64,
+      "title": "Reading Windows",
+      "type": "array"
+    },
     "title": {
       "minLength": 1,
       "title": "Title",
