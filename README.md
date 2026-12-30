@@ -18,6 +18,11 @@ v0.2 新增本地 OpenUtau 歌聲：由 Agent 寫詞、作曲與調聲，再以�
 將評語寫入 `listening-reviews/vNNN.json` 並更新專案根目錄的 `QUALITY_REPORT.md` 與
 `COMPOSITION_REPORT.md`。版本快照保留匯出時的內容。
 
+0.2.2 新增多版本試聽比較。新作或整首重做時，Agent 會比較至少兩個不同編曲，依需求契合、
+音色質感、段落發展、混音清晰度與辨識度評分。每項至少 7 分、平均至少 8 分且試聽者同意才可入選。
+未達門檻須記錄修訂方式並重新試聽。同分時保留待選狀態。舊版評語仍可讀取，未評分不能入選。
+評分由實際試聽者提供，程式負責核對母帶與判斷門檻。詳見[選版流程](skills/opusmith/SKILL.md#試作退回與選版)。
+
 ## 快速開始
 
 原始碼：[bigtongue5566/opusmith](https://github.com/bigtongue5566/opusmith)。

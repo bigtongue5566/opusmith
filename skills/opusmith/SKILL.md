@@ -124,3 +124,26 @@ verdict 填整體判斷及剩餘問題。所有欄位必填。紀錄表示已評
     from pathlib import Path
     from opusmith.project import record_listening_review
     record_listening_review(root, json.loads(Path("listening-review.json").read_text(encoding="utf-8")))
+
+## 試作、退回與選版
+
+製作新配樂或整首重做時，先依需求列出可聽見的判準和禁忌，再試作至少兩個有實質差異的版本。
+改變配器、動機或節奏設計，不把換檔名、改音量當另一版。局部修改、指定只做一版或單純轉檔時遵守原範圍。
+比較時對齊播放響度，記錄差異及方法。配樂需將各版套在同一畫面，另聽最終編碼後的混音。
+
+實際聽完才填 scores。五項分別為 fit（場合及需求）、timbre（音色質感）、development（段落發展）、
+clarity（混音清晰度）和 identity（辨識度）。各項 0 到 10 分，使用整數。5 分代表問題明顯，
+7 分代表有具體缺點但不妨礙使用，9 分代表表現突出且有可指出的時間點。分數要有聽感依據。
+decision 填 accept 或 revise。平均至少 8 分、每項至少 7 分且試聽者同意才可入選。
+有任何妨礙需求的問題，即使高分也填 revise。未過門檻或主動退回時，revision 必須指出要改的段落和做法。
+
+    from opusmith.project import compare_listening_reviews, record_listening_review
+    for version, review in reviews.items():
+        record_listening_review(root, review, version=version)
+    result = compare_listening_reviews(root, list(reviews), rationale=comparison_notes)
+    (root / "comparison.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+
+每次交付前重新核對。selected 才能依所選版本路徑交付，不能假設 CURRENT.json 就是優勝版。
+tie 時針對需求重聽再判斷。revise 時依 revision 修訂，另存新版本，重新渲染、複聽、評分後再比較。
+不可沿用舊分數或為通過而提高評分。若反覆試作後仍無合格版，交代不足並明確標示試作。
+沒有試聽工具或使用舊版無分數紀錄時，保留未驗證狀態，不能宣稱通過。

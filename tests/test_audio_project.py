@@ -156,3 +156,52 @@ def test_review_rejects_replaced_master_even_with_matching_review(tmp_path, scor
         record_listening_review(root, review)
     assert not (root/"listening-reviews/v001.json").exists()
     assert sha(root/"QUALITY_REPORT.md") == sha(version/"QUALITY_REPORT.md")
+
+
+def test_listening_comparison_does_not_promote_unqualified_audio(tmp_path, score):
+    from opusmith.project import LISTENING_CRITERIA, compare_listening_reviews, record_listening_review
+    root = create_project(tmp_path/"song", "test", "brief")
+    first = publish(root, score, request="A", sample_rate=22050, mp3=False)
+    changed = score.model_copy(deep=True)
+    changed.tracks[0].notes[0].pitch += 3
+    second = publish(root, changed, request="B", sample_rate=22050, mp3=False)
+
+    def compare(versions=("v001", "v002")):
+        return compare_listening_reviews(root, list(versions), rationale="matched playback test")
+
+    def save(folder, **changes):
+        review = dict(master_sha256=sha(folder/"audio/master.wav"), reviewer="test", method="fixture",
+                      verdict="fixture", observations=[dict(time="0s", note="fixture")])
+        return record_listening_review(root, review | changes, version=folder.name)
+
+    passing = dict(scores=dict.fromkeys(LISTENING_CRITERIA, 8), decision="accept")
+    root_report = sha(root/"QUALITY_REPORT.md")
+    with pytest.raises(ValueError, match="尚未試聽"):
+        compare()
+    save(first)
+    with pytest.raises(ValueError, match="尚未評分"):
+        compare()
+    for bad in (True, -1, 11, 7.5, None, "9"):
+        with pytest.raises(ValueError, match="整數"):
+            save(first, scores=passing["scores"] | {"fit": bad}, decision="accept")
+    weak = dict(scores=dict.fromkeys(LISTENING_CRITERIA, 10) | {"fit": 6}, decision="accept")
+    with pytest.raises(ValueError, match="修訂建議"):
+        save(first, **weak)
+    save(first, **weak, revision="rewrite intro")
+    assert sha(root/"QUALITY_REPORT.md") == root_report
+    save(second, scores=passing["scores"], decision="revise", revision="tame noise")
+    assert compare()["status"] == "revise"
+    assert "退回重做" in (root/"QUALITY_REPORT.md").read_text(encoding="utf-8")
+    save(second, **passing)
+    assert compare()["selected"] == "v002"
+    save(first, **passing)
+    assert compare()["status"] == "tie" and compare()["selected"] is None
+    save(second, scores=passing["scores"] | {"fit": 7}, decision="accept", revision="intro")
+    assert compare()["selected"] == "v001"
+    with pytest.raises(ValueError, match="重複"):
+        compare(["v001", "v001"])
+    with pytest.raises(ValueError, match="至少兩個"):
+        compare(["v001"])
+    (second/"audio/master.wav").write_bytes(b"changed")
+    with pytest.raises(ValueError, match="母帶與匯出紀錄不符"):
+        compare()

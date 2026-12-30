@@ -216,7 +216,73 @@ def _validate_listening(review: dict, digest: str) -> None:
         raise ValueError("需要試聽者、方法、具體時間與聽感、結論")
 
 
-def record_listening_review(root: Path, review: dict) -> Path:
+LISTENING_CRITERIA = {
+    "fit": "需求契合", "timbre": "音色質感", "development": "段落發展",
+    "clarity": "混音清晰度", "identity": "辨識度",
+}
+
+
+def _assessment(review: dict) -> dict:
+    """Evaluate listener-supplied ratings. Never infer musical quality from signal analysis."""
+    if "scores" not in review and "decision" not in review:
+        return {"status": "unscored", "average": None}
+    scores = review.get("scores")
+    if (not isinstance(scores, dict) or scores.keys() != LISTENING_CRITERIA.keys()
+            or any(type(n) is not int or not 0 <= n <= 10 for n in scores.values())):
+        raise ValueError("五項試聽分數須為 0 到 10 的整數")
+    if review.get("decision") not in ("accept", "revise"):
+        raise ValueError("試聽決定須為 accept 或 revise")
+    average = sum(scores.values()) / len(scores)
+    eligible = average >= 8 and min(scores.values()) >= 7 and review["decision"] == "accept"
+    if not eligible and (not isinstance(review.get("revision"), str) or not review["revision"].strip()):
+        raise ValueError("未達門檻或要求重做時需提供修訂建議")
+    return {"status": "eligible" if eligible else "revise", "average": average}
+
+
+def _master(root: Path, version: str):
+    if not isinstance(version, str) or not version.startswith("v") or not version[1:].isdigit():
+        raise ValueError("無效的版本資訊")
+    out = inside(root, f"versions/{version}")
+    manifest = json.loads((out / "version.json").read_text(encoding="utf-8"))
+    digest = sha(out / "audio/master.wav")
+    if manifest["status"] != "complete" or manifest["sha256"]["audio/master.wav"] != digest:
+        raise ValueError("母帶與匯出紀錄不符")
+    return out, manifest, digest
+
+
+def compare_listening_reviews(root: Path, versions: list[str], *, rationale: str) -> dict:
+    """Recheck each candidate against its WAV and select only an eligible, scored take."""
+    root = Path(root)
+    if not isinstance(versions, (list, tuple)) or len(versions) < 2:
+        raise ValueError("請提供至少兩個不同版本")
+    if not isinstance(rationale, str) or not rationale.strip():
+        raise ValueError("請記錄音量對齊方式及試聽比較理由")
+    rows = []
+    seen = set()
+    for version in versions:
+        _, _, digest = _master(root, version)
+        if digest in seen:
+            raise ValueError("不可重複計入同一份母帶")
+        seen.add(digest)
+        path = inside(root, f"listening-reviews/{version}.json")
+        if not path.is_file():
+            raise ValueError(f"{version} 尚未試聽")
+        review = json.loads(path.read_text(encoding="utf-8"))
+        _validate_listening(review, digest)
+        assessment = _assessment(review)
+        if assessment["status"] == "unscored":
+            raise ValueError(f"{version} 尚未評分")
+        rows.append({"version": version, "master_sha256": digest, "scores": review["scores"],
+                     "verdict": review["verdict"], "revision": review.get("revision"), **assessment})
+    viable = [row for row in rows if row["status"] == "eligible"]
+    best = max((row["average"] for row in viable), default=None)
+    leaders = [row["version"] for row in viable if row["average"] == best]
+    return {"status": "selected" if len(leaders) == 1 else "tie" if leaders else "revise",
+            "selected": leaders[0] if len(leaders) == 1 else None,
+            "rationale": rationale, "candidates": rows}
+
+
+def record_listening_review(root: Path, review: dict, *, version: str | None = None) -> Path:
     """Record an observed listening session without modifying the published snapshot."""
     root = Path(root)
     lock = root / ".publishing"
@@ -224,17 +290,23 @@ def record_listening_review(root: Path, review: dict) -> Path:
         pass
     try:
         current = json.loads((root / "CURRENT.json").read_text(encoding="utf-8"))
-        version = current["version"]
-        if (not isinstance(version, str) or not version.startswith("v") or not version[1:].isdigit()
-                or current["path"] != f"versions/{version}"):
+        if current["path"] != f"versions/{current['version']}":
             raise ValueError("無效的版本資訊")
-        out = inside(root, current["path"])
-        manifest = json.loads((out / "version.json").read_text(encoding="utf-8"))
-        digest = sha(out / "audio/master.wav")
-        if manifest["status"] != "complete" or manifest["sha256"]["audio/master.wav"] != digest:
-            raise ValueError("母帶與匯出紀錄不符")
+        if version is None:
+            version = current["version"]
+        out, manifest, digest = _master(root, version)
         _validate_listening(review, digest)
+        assessment = _assessment(review)
         lines = [f"試聽者：{review['reviewer']}。{review['method']}", ""]
+        if assessment["status"] == "unscored":
+            lines.extend(["已試聽，尚未評分。", ""])
+        else:
+            state = "可參與選版" if assessment["status"] == "eligible" else "退回重做"
+            lines.extend(["、".join(f"{name} {review['scores'][key]}" for key, name
+                                   in LISTENING_CRITERIA.items()),
+                          f"平均 {assessment['average']:.1f}/10，{state}。", ""])
+            if assessment["status"] == "revise":
+                lines.extend([f"修訂建議：{review['revision']}", ""])
         lines.extend(f"- {item['time']}　{item['note']}" for item in review["observations"])
         lines.extend(["", review["verdict"], "", f"母帶 SHA256：{digest}", ""])
         rendered = out / "audio/render.json"
@@ -258,8 +330,9 @@ def record_listening_review(root: Path, review: dict) -> Path:
         path = inside(root, f"listening-reviews/{version}.json")
         path.parent.mkdir(exist_ok=True)
         json_write(path, review)
-        for name, text in reports.items():
-            (root / name).write_text(text, encoding="utf-8")
+        if version == current["version"]:
+            for name, text in reports.items():
+                (root / name).write_text(text, encoding="utf-8")
         return path
     finally:
         lock.unlink(missing_ok=True)
