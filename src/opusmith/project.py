@@ -87,7 +87,8 @@ def _asset_check(root: Path, score: Score) -> list[dict]:
             raise ValueError(f"sample needs verified provenance/hash: {track.patch.sample}")
         if track.id not in record.get("used_by_tracks", []):
             raise ValueError(f"asset usage location missing: {track.id}")
-    return ledger
+    from .instruments import credits
+    return ledger + list(credits(score))
 
 
 def snapshot_runtime(root: Path, repository: Path):
@@ -130,7 +131,7 @@ def publish(root: Path, score: Score, *, request: str, author: str = "agent",
         out.mkdir(exist_ok=False)
         score.save(out/"score.json")
         shutil.copyfile(root/"CREATIVE_BRIEF.md", out/"CREATIVE_BRIEF.md")
-        shutil.copyfile(root/"assets.json", out/"assets.json")
+        json_write(out/"assets.json", assets)
         if (root/"LYRICS.md").is_file():
             shutil.copyfile(root/"LYRICS.md", out/"LYRICS.md")
         if vocals:

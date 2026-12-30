@@ -1,6 +1,7 @@
 """Declarative, bounded arrangements. No scripts, dynamic imports or external assets in a plan."""
 from __future__ import annotations
 
+import hashlib
 from pathlib import Path
 
 import numpy as np
@@ -43,6 +44,8 @@ class Part(Model):
     patch: Patch
     effects: Effects = Field(default_factory=Effects)
     automation: dict[str, list[tuple[float, float]]] = Field(default_factory=dict)
+    timing_ms: float = Field(default=0, ge=0, le=24)
+    velocity_jitter: int = Field(default=0, ge=0, le=12)
     clips: list[Clip] = Field(min_length=1, max_length=64)
 
     @model_validator(mode="after")
@@ -50,6 +53,8 @@ class Part(Model):
         p = self.patch
         if p.engine == "sample" or p.sample is not None:
             raise ValueError("file-backed instruments require a local asset project")
+        if p.engine in ("kit", "grand") and self.automation.keys() & {"cutoff_hz", "lfo_hz"}:
+            raise ValueError("use gain_db or pan automation for sampled instruments")
         if p.release > 3 or len(p.wavetable) > 512 or len(p.partials) > 20:
             raise ValueError("reduce release to <=3 s, wavetable to <=512 or partials to <=20")
         if not self.automation.keys() <= {"gain_db", "pan", "cutoff_hz", "lfo_hz"}:
@@ -57,6 +62,33 @@ class Part(Model):
         if any(len(points) > 64 for points in self.automation.values()):
             raise ValueError("reduce automation points")
         return self
+
+
+def perform(part, notes, bpm, end):
+    """Bake reproducible microtiming and dynamics into the score and exported MIDI."""
+    if not (part.timing_ms or part.velocity_jitter):
+        return notes
+    rng = np.random.default_rng(int.from_bytes(hashlib.sha256(part.id.encode()).digest()[:4], "big"))
+    moves = {}
+    last = {}
+    for n in sorted(notes, key=lambda n: (n.start, n.pitch)):
+        if n.start not in moves:
+            shift = rng.uniform(-1, 1)*part.timing_ms*bpm/60000
+            moves[n.start] = n.start if n.start == 0 else min(end-.002, max(0, n.start+shift))
+        original = n.start
+        if n.pitch in last:
+            prior, previous_end = last[n.pitch]
+            if original < previous_end-1e-7:
+                raise ValueError(f"{part.id}: overlapping same-pitch notes")
+            if moves[original] <= prior.start+.002:
+                raise ValueError(f"{part.id}: reduce timing_ms for fast notes")
+            prior.duration = min(prior.duration, moves[original]-prior.start)
+        last[n.pitch] = n, original+n.duration
+        n.start = moves[original]
+        n.duration = min(n.duration, end-n.start)
+        change = rng.integers(-part.velocity_jitter, part.velocity_jitter+1)
+        n.velocity = int(np.clip(n.velocity+change, 1, 127))
+    return notes
 
 
 class Arrangement(Model):
@@ -83,7 +115,7 @@ class Arrangement(Model):
             patch = part.patch
             notes = []
             cost = {"chamber": 3*patch.voices, "supersaw": patch.voices, "pad": patch.voices,
-                    "felt": 4, "additive": max(1, len(patch.partials)/4)}.get(patch.engine, 1)
+                    "drift": patch.voices, "felt": 4, "additive": max(1, len(patch.partials)/4)}.get(patch.engine, 1)
             for clip in part.clips:
                 if clip.at >= end:
                     raise ValueError(f"{part.id}: clip starts beyond beat {end}")
@@ -97,8 +129,9 @@ class Arrangement(Model):
                     notes.append(note)
             if not notes:
                 raise ValueError(f"{part.id}: no notes within picture")
+            notes = perform(part, notes, self.bpm, end)
             tracks.append(Track(id=part.id, name=part.id, role=part.role, program=part.program,
-                                is_drum=patch.engine in ("kick", "snare", "hat"),
+                                is_drum=patch.engine in ("kit", "kick", "snare", "hat"),
                                 gain_db=part.gain_db, pan=part.pan, patch=patch, effects=part.effects,
                                 automation=[Automation(parameter=k, points=v)
                                             for k, v in part.automation.items()],
@@ -162,6 +195,14 @@ def inspect_mix(score: Score, wav: Path, stats: dict, cues: list[dict]) -> dict:
     if lead and bed and max(lead) > max(bed)+7:
         flags.append("foreground exceeds harmony by >7 dB; review gain and sustain")
         cost += (max(lead)-max(bed)-7)*.35
+    # Flag relentless short calls in competing foreground parts. A warning, not a genre rule.
+    phrases = [t for t in score.tracks if t.role in ("lead", "theme", "counter", "pulse")
+               and not t.is_drum]
+    busy = {t.id: sum(n.pitch >= 57 and n.duration*60/score.bpm <= .36 for n in t.notes)
+            for t in phrases}
+    if len([n for n in busy.values() if n >= score.seconds*.6]) >= 2 and sum(busy.values()) > score.seconds*2:
+        flags.append("competing short foreground notes; try rests or one sustained layer")
+        cost += 2
     previous = 0
     onsets = [n.start*60/score.bpm for t in score.tracks for n in t.notes]
     for cue in cues:
@@ -188,7 +229,7 @@ def inspect_mix(score: Score, wav: Path, stats: dict, cues: list[dict]) -> dict:
     lufs = master["integrated_lufs"]
     if lufs is None or abs(lufs-score.target_lufs) > 4:
         flags.append("check transient peaks and target loudness")
-    return dict(stem_rms_db=stems, scene_rms_db=levels, motion_onset_gap_s=sync,
+    return dict(short_foreground_notes=busy, stem_rms_db=stems, scene_rms_db=levels, motion_onset_gap_s=sync,
                 spectral_fraction=bands, lufs=None if lufs is None else round(lufs, 2),
                 peak_db=round(master["estimated_true_peak_dbfs"], 2),
                 warnings=flags, penalty=round(cost, 3), subjective="not_listened")

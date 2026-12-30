@@ -210,6 +210,12 @@ Openverse 結果不視為授權證明。API 故障不阻止合成路徑。全部
 
 MIT 為本專案程式與知識庫授權；外部音訊、聲庫與歌聲的條款見各作品 `ASSET_CREDITS.md` 及收據。
 
+## Studio 0.4
+
+grand 和 kit 含 50 個 [Versilian VCSL](https://github.com/sgossner/VCSL) 的 CC0 單音，音高映射、各原檔與處理後雜湊在 src/opusmith/bank/regions.json。內建取樣器離線播放，另提供 grand.sfz 和 kit.sfz。加入慢漂移合成器 drift、力度與時間微調及前景短音密度提示。壓縮、合唱、相位、延遲、飽和與殘響可逐軌搭配。
+
+已授權的本地 MIDI 與音源也可用 opusmith.instruments.render_instrument(midi, bank, output) 輸出 WAV。SF2/SF3 需另裝 fluidsynth，SFZ 需 sfizz-render。只供受信任的本機路徑。此工具不會自動核准外部素材的散布權。模型只接觸內建音源 ID，不提供任意路徑或指令。
+
 ## Studio 0.3
 
 詳見 [自由編曲與試作](skills/opusmith/references/studio.md)。編曲物件可自訂拍號、曲速、循環長度與次數、切分、移調、配器與效果自動化。合唱、相位、飽和、柔音琴鍵和弦樂合成擴充了可用音色。支援檢查兩版差異、22.05 kHz 試作與依畫面分段量測。技術比較不會代填主觀試聽紀錄。

@@ -54,7 +54,7 @@ class Automation(Model):
 
 class Patch(Model):
     engine: Literal["supersaw", "pluck", "acid", "wobble", "reese", "pad", "fm",
-                    "felt", "chamber", "additive", "wavetable", "kick", "snare", "hat", "noise", "sample"]
+                    "grand", "kit", "drift", "felt", "chamber", "additive", "wavetable", "kick", "snare", "hat", "noise", "sample"]
     attack: float = Field(default=0.008, ge=0.001, le=10)
     decay: float = Field(default=0.2, ge=0.001, le=10)
     sustain: float = Field(default=0.55, ge=0, le=1)

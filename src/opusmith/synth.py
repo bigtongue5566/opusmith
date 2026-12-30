@@ -84,6 +84,23 @@ def _voice(note: Note, track: Track, score: Score, sr: int, root: Path,
     elif p.engine == "fm":
         index = p.fm_index*np.exp(-t/max(p.decay, .001))
         raw = np.sin(2*np.pi*phase+index*np.sin(2*np.pi*phase*p.fm_ratio))
+    elif p.engine == "drift":
+        # Stereo triangle and octave blend. Independent oscillator drift, slow evolving partials.
+        stereo = np.zeros((count, 2))
+        for i in range(p.voices):
+            pan = 2*i/(p.voices-1)-1 if p.voices > 1 else 0
+            wobble = np.sin(2*np.pi*rng.uniform(.11, .33)*t + rng.uniform(0, 2*np.pi))
+            phase_v = np.cumsum(freq*2**((pan*p.detune_cents + 2.5*wobble)/1200))/osr
+            angle = 2*np.pi*(phase_v+rng.random())
+            tone = np.sin(angle) + .12*np.sin(3*angle)*(freq*3 < osr*.44)
+            tone += (.12 + .09*wobble)*np.sin(2*angle)*(freq*2 < osr*.44)
+            sheen = (.05 + .12*(note.velocity/127) + .045*wobble)
+            for harmonic, strength in ((4, 1.), (5, .74), (6, .53), (8, .34)):
+                tone += strength*sheen*np.sin(harmonic*angle)*(freq*harmonic < osr*.44)
+            tone *= (.9+.08*wobble) / (1.48*np.sqrt(p.voices))
+            stereo[:, 0] += tone*np.sqrt((1-.7*pan)/2)
+            stereo[:, 1] += tone*np.sqrt((1+.7*pan)/2)
+        stereo *= env[:, None]
     elif p.engine == "felt":
         # Hammer energy excites short bright modes first, then the paired strings ring.
         # Slight stiffness and unequal damping keep held notes from sounding like a buzzer.
@@ -189,13 +206,29 @@ def render_track(track: Track, score: Score, sr: int, root: Path) -> np.ndarray:
         out[:len(data)] = data
     elif track.patch.engine == "sample":
         sample_data = sf.read(inside(root, track.patch.sample), dtype="float32", always_2d=True)
-    for note in ([] if track.vocal else sorted(track.notes, key=lambda n: (n.start, n.pitch))):
-        voice = _voice(note, track, score, sr, root, rng, sample_data)
+    rotations = {}
+    ordered = [] if track.vocal else sorted(track.notes, key=lambda n: (n.start, n.pitch))
+    closed = [n.start for n in ordered if n.pitch == 42]
+    for note in ordered:
+        if track.patch.engine in ("kit", "grand"):
+            from .instruments import sampled_voice
+            index = rotations.get(note.pitch, 0)
+            rotations[note.pitch] = index + 1
+            voice = sampled_voice(note, track, score, sr, index)
+            if track.patch.engine == "kit" and note.pitch == 46:
+                choke = next((t for t in closed if t > note.start), None)
+                if choke is not None:
+                    offset = round((choke-note.start)*60/score.bpm*sr)
+                    if offset < len(voice):
+                        voice = voice[:offset+round(sr*.025)]
+                        voice[offset:] *= np.linspace(1, 0, len(voice)-offset)[:, None]
+        else:
+            voice = _voice(note, track, score, sr, root, rng, sample_data)
         start = round(note.start*60/score.bpm*sr)
         count = min(len(voice), frames-start)
         out[start:start+count] += voice[:count]
     p = track.patch
-    if not track.vocal and p.engine not in ("kick", "snare", "hat", "sample"):
+    if not track.vocal and p.engine not in ("kick", "snare", "hat", "sample", "grand", "kit"):
         filt = LadderFilter(mode=LadderFilter.LPF24, cutoff_hz=min(p.cutoff_hz, sr*.45),
                             resonance=min(.95, p.resonance/15), drive=p.drive)
         dynamic = p.engine in ("wobble", "acid") or any(
