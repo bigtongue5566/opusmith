@@ -219,3 +219,10 @@ grand 和 kit 含 50 個 [Versilian VCSL](https://github.com/sgossner/VCSL) 的 
 ## Studio 0.3
 
 詳見 [自由編曲與試作](skills/opusmith/references/studio.md)。編曲物件可自訂拍號、曲速、循環長度與次數、切分、移調、配器與效果自動化。合唱、相位、飽和、柔音琴鍵和弦樂合成擴充了可用音色。支援檢查兩版差異、22.05 kHz 試作與依畫面分段量測。技術比較不會代填主觀試聽紀錄。
+
+## 用途與曲風
+
+可直接說「日常旅行，輕快帶一點放克」、「遊戲探索，Lo-fi」或「直播開場，史詩混電子舞曲」。
+用 opusmith.studio.guide("directions") 列出組合，opusmith.directions.direction("game", "epic+edm") 提供給作曲者的製作簡報。
+支援 report、daily、focus、trailer、dance、game、stream，自選 auto 或指定最多三個方向。編曲本身仍可用任意 style。
+舊作品可省略 purpose。評估依用途調整前景與和聲的相對音量提示，報告、專注和直播另檢查前景密度。用途與曲風會留在樂譜和試作結果中。

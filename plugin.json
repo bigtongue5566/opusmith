@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "opusmith",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Agent-native music composition, sound design and reproducible local audio production.",
   "author": {"name": "Opusmith contributors"},
   "license": "MIT",

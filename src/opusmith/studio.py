@@ -9,6 +9,7 @@ import soundfile as sf
 from pydantic import Field, StrictInt, model_validator
 
 from .audio import render
+from .directions import lookup, purpose_id, references
 from .midi import write_midi
 from .model import Automation, Effects, Model, Note, Patch, Score, Section, Track
 
@@ -93,6 +94,7 @@ def perform(part, notes, bpm, end):
 
 class Arrangement(Model):
     title: str = Field(min_length=1, max_length=100)
+    purpose: str = Field(default="", max_length=60)
     style: str = Field(min_length=1, max_length=100)
     intent: str = Field(min_length=1, max_length=600)
     bpm: float = Field(ge=30, le=300)
@@ -136,7 +138,8 @@ class Arrangement(Model):
                                 automation=[Automation(parameter=k, points=v)
                                             for k, v in part.automation.items()],
                                 notes=sorted(notes, key=lambda n: (n.start, n.pitch))))
-        return Score(title=self.title, genres=[self.style], decisions=[self.intent],
+        return Score(title=self.title, purpose=purpose_id(self.purpose) if self.purpose else "",
+                     genres=[self.style], decisions=[self.intent],
                      key=self.key, bpm=self.bpm, meter=self.meter, length_beats=end,
                      sections=sections, tracks=tracks, target_lufs=target_lufs,
                      ceiling_db=-1.8, tail_seconds=.35)
@@ -192,9 +195,18 @@ def inspect_mix(score: Score, wav: Path, stats: dict, cues: list[dict]) -> dict:
         cost += 2
     lead = [level for name, level in stems.items() if roles[name] in ("lead", "theme")]
     bed = [level for name, level in stems.items() if roles[name] in ("chords", "pad", "harmony")]
-    if lead and bed and max(lead) > max(bed)+7:
-        flags.append("foreground exceeds harmony by >7 dB; review gain and sustain")
-        cost += (max(lead)-max(bed)-7)*.35
+    # Editorial guidance, not hard genre requirements. Keep the legacy mix for old projects.
+    margin = {"stream": 1, "focus": 2, "report": 4, "game": 5, "dance": 9, "trailer": 10}.get(score.purpose, 7)
+    # Avoid comparing unconnected solos and pads that play in different scenes.
+    def active(roles):
+        return {i for t in score.tracks if t.role in roles for n in t.notes
+                for i in range(int(n.start*60/score.bpm*10),
+                               int((n.start+n.duration)*60/score.bpm*10)+1)}
+    coincident = not score.purpose or (lead and bed and
+                  active(("lead", "theme")) & active(("chords", "pad", "harmony")))
+    if coincident and lead and bed and max(lead) > max(bed)+margin:
+        flags.append(f"foreground exceeds harmony by >{margin} dB; review gain and sustain")
+        cost += (max(lead)-max(bed)-margin)*.35
     # Flag relentless short calls in competing foreground parts. A warning, not a genre rule.
     phrases = [t for t in score.tracks if t.role in ("lead", "theme", "counter", "pulse")
                and not t.is_drum]
@@ -203,6 +215,13 @@ def inspect_mix(score: Score, wav: Path, stats: dict, cues: list[dict]) -> dict:
     if len([n for n in busy.values() if n >= score.seconds*.6]) >= 2 and sum(busy.values()) > score.seconds*2:
         flags.append("competing short foreground notes; try rests or one sustained layer")
         cost += 2
+    # Count simultaneous notes as a single gesture. Measure events, not perceived speech masking.
+    attacks = {round(n.start*60/score.bpm, 2) for t in phrases for n in t.notes}
+    rate = len(attacks)/score.seconds
+    limit = {"stream": 1., "focus": .8, "report": 1.6}.get(score.purpose)
+    if limit and rate > limit:
+        flags.append("frequent foreground attacks for this use; leave space between phrases")
+        cost += min(2., (rate-limit)*.8)
     previous = 0
     onsets = [n.start*60/score.bpm for t in score.tracks for n in t.notes]
     for cue in cues:
@@ -225,11 +244,16 @@ def inspect_mix(score: Score, wav: Path, stats: dict, cues: list[dict]) -> dict:
             flags.append("check dialogue contrast against the picture")
     if min(levels) <= -50:
         flags.append("uncovered scene")
+    span = max(levels)-min(levels)
+    if score.purpose in ("stream", "focus") and len(levels) >= 2 and span > 7:
+        flags.append("large scene level changes; check steady background under speech or reading")
+        cost += min(1., (span-7)*.15)
     master = stats["master"]
     lufs = master["integrated_lufs"]
     if lufs is None or abs(lufs-score.target_lufs) > 4:
         flags.append("check transient peaks and target loudness")
-    return dict(short_foreground_notes=busy, stem_rms_db=stems, scene_rms_db=levels, motion_onset_gap_s=sync,
+    return dict(purpose=score.purpose, style=score.genres, foreground_attacks_per_s=round(rate, 2),
+                scene_range_db=round(span, 1), short_foreground_notes=busy, stem_rms_db=stems, scene_rms_db=levels, motion_onset_gap_s=sync,
                 spectral_fraction=bands, lufs=None if lufs is None else round(lufs, 2),
                 peak_db=round(master["estimated_true_peak_dbfs"], 2),
                 warnings=flags, penalty=round(cost, 3), subjective="not_listened")
@@ -249,9 +273,10 @@ def audition(plan: dict, folder: Path, cues: list[dict]):
 
 def guide(topic: str) -> str:
     """Only read bundled music documentation, never a caller-supplied path."""
-    base = Path(__file__).resolve().parent/"guides"
-    if not base.is_dir():
-        base = Path(__file__).resolve().parents[2]/"skills/opusmith/references"
+    result = lookup(topic)
+    if result is not None:
+        return result
+    base = references()
     options = {"studio": base/"studio.md"}
     for category in ("genres", "production"):
         options.update({p.stem: p for p in (base/category).glob("*.md")})

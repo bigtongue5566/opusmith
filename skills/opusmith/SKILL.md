@@ -29,6 +29,10 @@ For a copied song's self-contained runtime, use its `rebuild/` directory as the 
 Read [tools.md](references/tools.md) for executable Python examples, project layout,
 renderer limits, import/edit operations and optional external renderers.
 
+## 用途與曲風
+
+先讀 [用途和音樂方向](references/directions.json)。從內容和使用者要求判斷主要用途，列出哪些聲音要讓位、何時能升高能量，再選曲風。兩個維度能任意搭配，例如直播聊天可用輕放克，遊戲探索可用 Lo-fi，史詩風可用於遊戲或預告。方向只是提示，允許自創與混搭。未指定用途時可省略，避免硬套最近使用的音色。將取捨寫入創作簡報和 Arrangement.intent。評估要符合使用情境，直播要試疊人聲，遊戲需要循環時要連播兩次檢查接點。做不到的項目須明列。
+
 ## Creative freedom
 
 User requirements outrank genre conventions. Choose your own themes, harmonic language,

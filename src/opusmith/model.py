@@ -145,6 +145,7 @@ class Score(Model):
     meter: tuple[int, int] = (4, 4)
     length_beats: float = Field(gt=0)
     seed: int = Field(default=42, ge=0, le=2**32 - 1)
+    purpose: str = Field(default="", max_length=60)
     genres: list[str] = Field(default_factory=list)
     sections: list[Section] = Field(min_length=1)
     tracks: list[Track] = Field(min_length=1)

@@ -628,6 +628,12 @@
       "title": "Seed",
       "type": "integer"
     },
+    "purpose": {
+      "default": "",
+      "maxLength": 60,
+      "title": "Purpose",
+      "type": "string"
+    },
     "genres": {
       "items": {
         "type": "string"
