@@ -43,9 +43,10 @@ Lo-fi：飽和、降取樣是美學選擇，仍需避免意外削波、過大底
 分清 sample peak、estimated true peak、RMS、LUFS integrated。LUFS 是聽感相關量測，
 不是主觀音樂品質。目標依用途決定；-14 LUFS/-1dBTP 不是所有發行平台永遠不變的要求。
 不要承諾每首都同響度，也不要固定追求最大音量。
-本地 helper 用 pyloudnorm 量 LUFS、4x SciPy 過取樣估峰值，採固定增益保留瞬態；
+production=true 使用群組壓縮、動態等化、三頻段壓縮、軟削峰與前瞻限制。render.json 的 dynamics 與 buses 記錄實際減益。檢查成片壓縮後的峰值。同組修改會影響共享增益。
+舊版處理用 pyloudnorm 量 LUFS、4x SciPy 過取樣估峰值，採固定增益保留瞬態；
 若峰值先碰 ceiling，實際 LUFS 可能低於目標，render.json 明確記錄。
-若需要真正 limiter，可用成熟外掛／FFmpeg loudnorm 等並保存全部設定、量測與 gain reduction；
+使用其他母帶處理時，保留參數與量測。
 只有實際使用時才在報告聲稱 limiting。MP3 編碼可能增加峰值，WAV 是交付權威。
 
 交付前檢查：非靜音、無NaN/Inf、無 PCM clipping、DC、實際長度、stereo/mono、尾音、

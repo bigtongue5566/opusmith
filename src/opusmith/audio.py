@@ -11,9 +11,10 @@ import imageio_ffmpeg
 import numpy as np
 import pyloudnorm as pyln
 import soundfile as sf
-from pedalboard import Compressor, Delay, HighpassFilter, LowpassFilter, Pedalboard, Reverb
+from pedalboard import Chorus, Distortion, Gain, Phaser, Compressor, Delay, HighpassFilter, LowpassFilter, Pedalboard, Reverb
 from scipy.signal import resample_poly
 
+from .production import groups, shape, finish
 from .model import Score, json_write
 from .synth import render_track
 
@@ -87,6 +88,13 @@ def render(score: Score, project: Path, output: Path, *, sample_rate: int = 4410
         chain.append(LowpassFilter(cutoff_frequency_hz=min(fx.lowpass_hz, sample_rate*.45)))
         chain.append(Compressor(threshold_db=fx.compressor_db, ratio=fx.ratio,
                                 attack_ms=8, release_ms=100))
+        if fx.saturation_db:
+            chain.append(Distortion(drive_db=fx.saturation_db))
+            chain.append(Gain(gain_db=-fx.saturation_db))
+        if fx.chorus_mix:
+            chain.append(Chorus(rate_hz=fx.modulation_hz, mix=fx.chorus_mix))
+        if fx.phaser_mix:
+            chain.append(Phaser(rate_hz=fx.modulation_hz, mix=fx.phaser_mix))
         if fx.delay_mix:
             chain.append(Delay(delay_seconds=fx.delay_seconds, feedback=.25, mix=fx.delay_mix))
         if fx.reverb_mix:
@@ -120,17 +128,26 @@ def render(score: Score, project: Path, output: Path, *, sample_rate: int = 4410
         track_stats.append({"id": track.id, "notes": len(track.notes),
                             "peak_dbfs": db(peak), "rms_dbfs": db(np.sqrt(np.mean(signal**2))),
                             "frames": len(signal), "effects": fx.model_dump()})
+    buses = groups(score, stems, mix, sample_rate, track_stats) if score.production else {}
     # Floating-point premaster preserves unclipped summation and is useful for further mastering.
     sf.write(output/"premaster.wav", mix, sample_rate, subtype="FLOAT")
     rms = float(np.sqrt(np.mean(mix**2)))
     if rms <= 1e-6:
         raise ValueError("silent render cannot be delivered")
+    chain_info = {}
+    if score.production:
+        mix, chain_info = shape(mix, sample_rate)
     measured = float(pyln.Meter(sample_rate).integrated_loudness(mix))
     desired_gain = 10**((score.target_lufs-measured)/20)
     ceiling = 10**(score.ceiling_db/20)
-    gain = min(desired_gain, ceiling/max(true_peak(mix), 1e-12))
-    # Prefer preserved transients to pretending every mix attained a loudness target.
-    master = mix*gain
+    if not np.isfinite(desired_gain):
+        raise ValueError("mix below loudness gate")
+    if score.production:
+        master, gain, peaks = finish(mix, sample_rate, desired_gain, ceiling, true_peak)
+        chain_info.update(peaks)
+    else:
+        gain = min(desired_gain, ceiling/max(true_peak(mix), 1e-12))
+        master = mix*gain
     sf.write(output/"master.wav", master, sample_rate, subtype="PCM_24")
     actual, _ = sf.read(output/"master.wav", dtype="float32", always_2d=True)
     stats = analyze(actual, sample_rate)
@@ -144,7 +161,9 @@ def render(score: Score, project: Path, output: Path, *, sample_rate: int = 4410
             with path.open("rb") as handle:
                 hashes[path.relative_to(output).as_posix()] = hashlib.file_digest(handle, "sha256").hexdigest()
     result = {"master": stats, "tracks": track_stats, "mastering": {
-        "method": "LUFS 量測後施加固定增益，以 4 倍過取樣峰值限制增益，無動態 limiter。",
+        "method": ("群組壓縮、動態等化、三頻段壓縮、軟削峰、前瞻限制與四倍過取樣估峰校正。"
+                   if score.production else "LUFS 量測後施加固定增益，以 4 倍過取樣峰值限制增益，無動態 limiter。"),
+        "buses": buses, "dynamics": chain_info,
         "target_lufs": score.target_lufs, "ceiling_dbfs": score.ceiling_db,
         "gain_db": db(gain), "target_attained": abs(stats["integrated_lufs"]-score.target_lufs)<.5},
         "dependencies": versions, "sha256": hashes}

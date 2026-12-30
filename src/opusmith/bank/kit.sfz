@@ -1,0 +1,18 @@
+// Versilian Community Sample Library - CC0 1.0
+<control> default_path=./
+<region> lokey=42 hikey=42 pitch_keycenter=42 lovel=1 hivel=77 seq_length=2 seq_position=1 loop_mode=one_shot sample=kit-42-1-1.flac
+<region> lokey=42 hikey=42 pitch_keycenter=42 lovel=1 hivel=77 seq_length=2 seq_position=2 loop_mode=one_shot sample=kit-42-1-2.flac
+<region> lokey=42 hikey=42 pitch_keycenter=42 lovel=78 hivel=127 seq_length=2 seq_position=1 loop_mode=one_shot sample=kit-42-78-1.flac
+<region> lokey=42 hikey=42 pitch_keycenter=42 lovel=78 hivel=127 seq_length=2 seq_position=2 loop_mode=one_shot sample=kit-42-78-2.flac
+<region> lokey=46 hikey=46 pitch_keycenter=46 lovel=1 hivel=127 seq_length=2 seq_position=1 loop_mode=one_shot sample=kit-46-1-1.flac
+<region> lokey=46 hikey=46 pitch_keycenter=46 lovel=1 hivel=127 seq_length=2 seq_position=2 loop_mode=one_shot sample=kit-46-1-2.flac
+<region> lokey=36 hikey=36 pitch_keycenter=36 lovel=1 hivel=77 seq_length=2 seq_position=1 loop_mode=one_shot sample=kit-36-1-1.flac
+<region> lokey=36 hikey=36 pitch_keycenter=36 lovel=1 hivel=77 seq_length=2 seq_position=2 loop_mode=one_shot sample=kit-36-1-2.flac
+<region> lokey=36 hikey=36 pitch_keycenter=36 lovel=78 hivel=127 seq_length=2 seq_position=1 loop_mode=one_shot sample=kit-36-78-1.flac
+<region> lokey=36 hikey=36 pitch_keycenter=36 lovel=78 hivel=127 seq_length=2 seq_position=2 loop_mode=one_shot sample=kit-36-78-2.flac
+<region> lokey=38 hikey=38 pitch_keycenter=38 lovel=1 hivel=77 seq_length=2 seq_position=1 loop_mode=one_shot sample=kit-38-1-1.flac
+<region> lokey=38 hikey=38 pitch_keycenter=38 lovel=1 hivel=77 seq_length=2 seq_position=2 loop_mode=one_shot sample=kit-38-1-2.flac
+<region> lokey=38 hikey=38 pitch_keycenter=38 lovel=78 hivel=127 seq_length=2 seq_position=1 loop_mode=one_shot sample=kit-38-78-1.flac
+<region> lokey=38 hikey=38 pitch_keycenter=38 lovel=78 hivel=127 seq_length=2 seq_position=2 loop_mode=one_shot sample=kit-38-78-2.flac
+<region> lokey=37 hikey=37 pitch_keycenter=37 lovel=1 hivel=127 seq_length=2 seq_position=1 loop_mode=one_shot sample=kit-37-1-1.flac
+<region> lokey=37 hikey=37 pitch_keycenter=37 lovel=1 hivel=127 seq_length=2 seq_position=2 loop_mode=one_shot sample=kit-37-1-2.flac

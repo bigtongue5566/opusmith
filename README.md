@@ -201,7 +201,7 @@ FluidSynth/sfizz/Surge XT 是可選擴充，未打包大型素材、也未宣稱
 同 channel 同音高重疊須先明確分聲部或連結，不可輸出有歧義的 note-off。
 Sample engine 不做連續 pitch bend；wavetable 沒有內建多 frame morph，進階設計可自行寫 Python。
 
-母帶採量測後固定增益，估計4倍過取樣峰值控制 headroom；不是完整商用母帶系統或動態 limiter。
+舊版預設保留固定增益。production=true 啟用群組壓縮、動態等化、三頻段壓縮、軟削峰與前瞻限制，最後以四倍過取樣估計峰值。報告記錄實際減益。
 不保證每首達到指定 LUFS。技術分析與使用者需求、主觀音樂品質分開；**沒有實際聆聽就不宣稱完成聽覺評估**。
 Natural language 在兩個已登入平台的完整現場創作驗收仍需實際帳號／session；本版安裝測試不冒充模型驗收。
 
@@ -209,3 +209,24 @@ Natural language 在兩個已登入平台的完整現場創作驗收仍需實際
 Openverse 結果不視為授權證明。API 故障不阻止合成路徑。全部資料留本地，無自動上傳。
 
 MIT 為本專案程式與知識庫授權；外部音訊、聲庫與歌聲的條款見各作品 `ASSET_CREDITS.md` 及收據。
+
+## Studio 0.4
+
+grand 和 kit 含 50 個 [Versilian VCSL](https://github.com/sgossner/VCSL) 的 CC0 單音，音高映射、各原檔與處理後雜湊在 src/opusmith/bank/regions.json。內建取樣器離線播放，另提供 grand.sfz 和 kit.sfz。加入慢漂移合成器 drift、力度與時間微調及前景短音密度提示。壓縮、合唱、相位、延遲、飽和與殘響可逐軌搭配。
+
+已授權的本地 MIDI 與音源也可用 opusmith.instruments.render_instrument(midi, bank, output) 輸出 WAV。SF2/SF3 需另裝 fluidsynth，SFZ 需 sfizz-render。只供受信任的本機路徑。此工具不會自動核准外部素材的散布權。模型只接觸內建音源 ID，不提供任意路徑或指令。
+
+## Studio 0.3
+
+詳見 [自由編曲與試作](skills/opusmith/references/studio.md)。編曲物件可自訂拍號、曲速、循環長度與次數、切分、移調、配器與效果自動化。合唱、相位、飽和、柔音琴鍵和弦樂合成擴充了可用音色。支援檢查兩版差異、22.05 kHz 試作與依畫面分段量測。技術比較不會代填主觀試聽紀錄。
+
+## 0.6 製作流程
+
+先試作 4–12 秒，再用 [Studio](skills/opusmith/references/studio.md) 的 motifs 跨軌變奏。使用 prism 的雙波表調變、subbass 低音、clubkit 電子鼓、sweep 漸升與 impact 撞擊。另加入 68 個 [VSCO 2 CE](https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2) CC0 取樣，提供 bowed、spiccato、pizzbass 與相應 SFZ。來源與雜湊請見 regions.json。內建演奏只重播有限長度的取樣。啟用 production 後，同組分軌共享壓縮增益，分軌仍能重建 premaster。
+
+## 用途與曲風
+
+可直接說「日常旅行，輕快帶一點放克」、「遊戲探索，Lo-fi」或「直播開場，史詩混電子舞曲」。
+用 opusmith.studio.guide("directions") 列出組合，opusmith.directions.direction("game", "epic+edm") 提供給作曲者的製作簡報。
+支援 report、daily、focus、trailer、dance、game、stream，自選 auto 或指定最多三個方向。編曲本身仍可用任意 style。
+舊作品可省略 purpose。評估依用途調整前景與和聲的相對音量提示，報告、專注和直播另檢查前景密度。用途與曲風會留在樂譜和試作結果中。

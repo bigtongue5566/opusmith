@@ -13,7 +13,7 @@ from opusmith.synth import render_track
 
 
 @pytest.mark.parametrize("engine", ["supersaw", "pluck", "acid", "wobble", "reese", "pad",
-                                     "fm", "additive", "wavetable", "kick", "snare", "hat", "noise"])
+                                     "fm", "felt", "chamber", "additive", "wavetable", "kick", "snare", "hat", "noise"])
 def test_every_synth_engine_is_audible_and_deterministic(score, tmp_path, engine):
     track = score.tracks[0].model_copy(deep=True)
     track.patch = Patch(engine=engine, wavetable=list(np.sin(np.linspace(0, 2*np.pi, 64, endpoint=False))))
@@ -205,3 +205,55 @@ def test_listening_comparison_does_not_promote_unqualified_audio(tmp_path, score
     (second/"audio/master.wav").write_bytes(b"changed")
     with pytest.raises(ValueError, match="母帶與匯出紀錄不符"):
         compare()
+
+
+def test_picture_selection_never_invents_a_listening_review(tmp_path, score):
+    from opusmith.project import compare_picture_mixes
+    root = create_project(tmp_path/"song", "test", "brief")
+    publish(root, score, request="A", sample_rate=22050, mp3=False)
+    changed = score.model_copy(deep=True)
+    changed.tracks[0].notes[0].pitch += 3
+    publish(root, changed, request="B", sample_rate=22050, mp3=False)
+    picture = tmp_path/"clip.mp4"
+    picture.write_bytes(b"test picture identity")
+    cues = [dict(start_sec=0, end_sec=.5), dict(start_sec=.5, end_sec=1, quiet=True)]
+    result = compare_picture_mixes(root, ["v001", "v002"], picture=picture, cues=cues)
+    assert result["subjective"] == "not_listened"
+    assert result["selection"] == "technical_only" and result["picture_sha256"] == sha(picture)
+    assert len(result["candidates"]) == 2
+    assert not (root/"listening-reviews").exists()
+    with pytest.raises(ValueError, match="連續"):
+        compare_picture_mixes(root, ["v001", "v002"], picture=picture, cues=cues[1:])
+    with pytest.raises(ValueError, match="未覆蓋"):
+        compare_picture_mixes(root, ["v001", "v002"], picture=picture,
+                              cues=[dict(start_sec=0, end_sec=1000)])
+
+def test_picture_balance_is_opt_in_and_checks_the_render(tmp_path, score):
+    from opusmith.project import compare_picture_mixes
+    root = create_project(tmp_path/"song", "test", "brief")
+    first = publish(root, score, request="A", sample_rate=22050, mp3=False)
+    boosted = score.model_copy(deep=True)
+    boosted.tracks[1].gain_db -= 15
+    second = publish(root, boosted, request="B", sample_rate=22050, mp3=False)
+    picture = tmp_path/"clip.mp4"
+    picture.write_bytes(b"picture")
+    cues = [dict(start_sec=0, end_sec=4)]
+
+    def compare(limits):
+        return compare_picture_mixes(root, ["v002", "v001"], picture=picture,
+                                     cues=cues, stem_limits=limits, target_lufs=-14)
+
+    assert not compare(None)["candidates"][0]["balance"]
+    stats = json.loads((first/"audio/render.json").read_text(encoding="utf-8"))["tracks"]
+    delta = stats[0]["rms_dbfs"]-stats[1]["rms_dbfs"]
+    limits = {("lead", "bass"): (delta-2, delta+2)}
+    result = compare(limits)
+    assert result["selected"] == "v001"
+    assert result["candidates"][0]["balance"][0]["excess_db"] > 10
+    assert result["candidates"][1]["balance"][0]["excess_db"] == 0
+    assert result["subjective"] == "not_listened"
+    with pytest.raises(ValueError, match="範圍無效"):
+        compare({("none", "bass"): (0, 1)})
+    (second/"audio/render.json").write_text("{}", encoding="utf-8")
+    with pytest.raises(ValueError, match="分軌量測"):
+        compare(limits)

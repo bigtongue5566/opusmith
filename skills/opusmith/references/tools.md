@@ -63,8 +63,7 @@ kick、snare、hat、noise、sample。sample 不支援連續 pitch bend；需另
 wavetable 由使用者提供一周期陣列；不是預訓練模型。
 
 個別軌使用高低通、壓縮、Delay、Reverb，可依另一音軌的 MIDI onset 做 event ducking；
-這個 ducking 並非 audio detector sidechain。Master 使用 LUFS 量測與固定增益，
-以估計過取樣峰值限制增益，不是 brickwall limiter；不保證達到目標 LUFS。
+這個 ducking 由事件觸發。舊版使用固定增益。production=true 啟用群組壓縮、動態等化、三頻段壓縮、軟削峰和前瞻限制器，詳 Studio。
 Stems 是 24-bit FLAC，含處理、同起點及尾音；相加可重建浮點 premaster。
 Master WAV 是 24-bit PCM；MP3 192 kbps（FFmpeg）；MP3 峰值未認證，交付 WAV 為準。
 

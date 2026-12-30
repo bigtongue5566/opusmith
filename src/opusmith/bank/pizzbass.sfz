@@ -1,0 +1,22 @@
+// Versilian Studios Chamber Orchestra Community Edition - CC0 1.0
+<control> default_path=./
+<region> lokey=33 hikey=35 pitch_keycenter=34 seq_length=2 seq_position=1 sample=pizzbass-34-1.flac
+<region> lokey=33 hikey=35 pitch_keycenter=34 seq_length=2 seq_position=2 sample=pizzbass-34-2.flac
+<region> lokey=58 hikey=61 pitch_keycenter=59 seq_length=2 seq_position=1 sample=pizzbass-59-1.flac
+<region> lokey=58 hikey=61 pitch_keycenter=59 seq_length=2 seq_position=2 sample=pizzbass-59-2.flac
+<region> lokey=47 hikey=50 pitch_keycenter=49 seq_length=2 seq_position=1 sample=pizzbass-49-1.flac
+<region> lokey=47 hikey=50 pitch_keycenter=49 seq_length=2 seq_position=2 sample=pizzbass-49-2.flac
+<region> lokey=36 hikey=38 pitch_keycenter=36 seq_length=2 seq_position=1 sample=pizzbass-36-1.flac
+<region> lokey=36 hikey=38 pitch_keycenter=36 seq_length=2 seq_position=2 sample=pizzbass-36-2.flac
+<region> lokey=26 hikey=29 pitch_keycenter=28 seq_length=2 seq_position=1 sample=pizzbass-28-1.flac
+<region> lokey=26 hikey=29 pitch_keycenter=28 seq_length=2 seq_position=2 sample=pizzbass-28-2.flac
+<region> lokey=39 hikey=42 pitch_keycenter=40 seq_length=2 seq_position=1 sample=pizzbass-40-1.flac
+<region> lokey=39 hikey=42 pitch_keycenter=40 seq_length=2 seq_position=2 sample=pizzbass-40-2.flac
+<region> lokey=51 hikey=54 pitch_keycenter=52 seq_length=2 seq_position=1 sample=pizzbass-52-1.flac
+<region> lokey=51 hikey=54 pitch_keycenter=52 seq_length=2 seq_position=2 sample=pizzbass-52-2.flac
+<region> lokey=43 hikey=46 pitch_keycenter=44 seq_length=2 seq_position=1 sample=pizzbass-44-1.flac
+<region> lokey=43 hikey=46 pitch_keycenter=44 seq_length=2 seq_position=2 sample=pizzbass-44-2.flac
+<region> lokey=55 hikey=57 pitch_keycenter=56 seq_length=2 seq_position=1 sample=pizzbass-56-1.flac
+<region> lokey=55 hikey=57 pitch_keycenter=56 seq_length=2 seq_position=2 sample=pizzbass-56-2.flac
+<region> lokey=30 hikey=32 pitch_keycenter=31 seq_length=2 seq_position=1 sample=pizzbass-31-1.flac
+<region> lokey=30 hikey=32 pitch_keycenter=31 seq_length=2 seq_position=2 sample=pizzbass-31-2.flac

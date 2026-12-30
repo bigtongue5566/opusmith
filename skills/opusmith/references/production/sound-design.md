@@ -47,3 +47,9 @@ Pitch bend 為連續事件間 sample-and-hold，需密集事件畫滑音，且�
 `process_asset` 使用 FFmpeg crop/asetrate/atempo/highpass，回傳實際 filter chain；
 加工後在素材帳本記錄 output hash、來源及使用位置。不要以 MP3 預覽冒充無損原檔。
 也可以先 bounce 一段自己的 FM/growl，再切片重排；記錄「本地合成 resampling」，勿虛構外部來源。
+
+## 畫面配樂的動態音色
+
+- felt 使用兩條微量失諧的振弦、隨力度變化的擊弦瞬態和逐階縮短的泛音尾音。試用 attack=.005、decay=.68、sustain=.58、release=.52、detune_cents=4。
+- chamber 為各聲部獨立分配相位和聲像，延遲引入揉弦，以力度控制泛音。試用 voices=3、detune_cents=4、attack=.078、release=.35。長音與伴奏可分別設計起音。
+- 兩者皆為程序合成。不要以原聲錄音或真實演奏描述。使用這兩種音色時，讀取樂譜的工具需支援 0.2.3 的引擎列舉。

@@ -11,6 +11,9 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
+Bus = Literal["auto", "drums", "bass", "front", "music", "bypass"]
+
+
 class Model(BaseModel):
     model_config = ConfigDict(extra="forbid", allow_inf_nan=False, validate_assignment=True)
 
@@ -36,7 +39,7 @@ class Bend(Model):
 
 
 class Automation(Model):
-    parameter: Literal["gain_db", "pan", "cutoff_hz", "lfo_hz"]
+    parameter: Literal["morph", "gain_db", "pan", "cutoff_hz", "lfo_hz"]
     points: list[tuple[float, float]] = Field(min_length=1)
 
     @model_validator(mode="after")
@@ -44,7 +47,7 @@ class Automation(Model):
         times = [p[0] for p in self.points]
         if times != sorted(set(times)) or times[0] < 0:
             raise ValueError("automation beats must be nonnegative, unique and ordered")
-        limits = {"gain_db": (-96, 24), "pan": (-1, 1),
+        limits = {"morph": (0, 1), "gain_db": (-96, 24), "pan": (-1, 1),
                   "cutoff_hz": (20, 20000), "lfo_hz": (0.01, 40)}
         lo, hi = limits[self.parameter]
         if any(not math.isfinite(v) or not lo <= v <= hi for _, v in self.points):
@@ -53,8 +56,12 @@ class Automation(Model):
 
 
 class Patch(Model):
-    engine: Literal["supersaw", "pluck", "acid", "wobble", "reese", "pad", "fm",
-                    "additive", "wavetable", "kick", "snare", "hat", "noise", "sample"]
+    morph: float = Field(default=.45, ge=0, le=1)
+    motion: float = Field(default=.13, ge=0, le=.5)
+    width: float = Field(default=.67, ge=0, le=1)
+    engine: Literal["prism", "clubkit", "subbass", "sweep", "impact",
+                    "bowed", "spiccato", "pizzbass", "supersaw", "pluck", "acid", "wobble", "reese", "pad", "fm",
+                    "grand", "kit", "drift", "felt", "chamber", "additive", "wavetable", "kick", "snare", "hat", "noise", "sample"]
     attack: float = Field(default=0.008, ge=0.001, le=10)
     decay: float = Field(default=0.2, ge=0.001, le=10)
     sustain: float = Field(default=0.55, ge=0, le=1)
@@ -86,6 +93,10 @@ class Effects(Model):
     lowpass_hz: float = Field(default=18000, ge=20, le=20000)
     compressor_db: float = Field(default=-18, ge=-60, le=0)
     ratio: float = Field(default=2, ge=1, le=20)
+    chorus_mix: float = Field(default=0, ge=0, le=1)
+    phaser_mix: float = Field(default=0, ge=0, le=1)
+    modulation_hz: float = Field(default=.6, ge=.01, le=12)
+    saturation_db: float = Field(default=0, ge=0, le=24)
     delay_seconds: float = Field(default=0.375, ge=0.001, le=4)
     delay_mix: float = Field(default=0, ge=0, le=0.6)
     reverb_mix: float = Field(default=0, ge=0, le=0.7)
@@ -106,6 +117,7 @@ class Track(Model):
     id: str = Field(pattern=r"^[a-z][a-z0-9_-]{0,47}$")
     name: str = Field(min_length=1)
     role: str = "instrument"
+    bus: Bus = "auto"
     program: int = Field(default=0, ge=0, le=127)
     is_drum: bool = False
     gain_db: float = Field(default=-12, ge=-96, le=12)
@@ -121,6 +133,8 @@ class Track(Model):
     @model_validator(mode="after")
     def unique_automation(self):
         names = [a.parameter for a in self.automation]
+        if "morph" in names and self.patch.engine != "prism":
+            raise ValueError("morph automation needs prism")
         if len(names) != len(set(names)):
             raise ValueError("one automation lane per parameter")
         return self
@@ -135,12 +149,14 @@ class Section(Model):
 
 class Score(Model):
     format_version: Literal[1] = 1
+    production: bool = False
     title: str = Field(min_length=1)
     bpm: float = Field(gt=0, le=400)
     key: str = "unspecified"
     meter: tuple[int, int] = (4, 4)
     length_beats: float = Field(gt=0)
     seed: int = Field(default=42, ge=0, le=2**32 - 1)
+    purpose: str = Field(default="", max_length=60)
     genres: list[str] = Field(default_factory=list)
     sections: list[Section] = Field(min_length=1)
     tracks: list[Track] = Field(min_length=1)

@@ -29,6 +29,10 @@ For a copied song's self-contained runtime, use its `rebuild/` directory as the 
 Read [tools.md](references/tools.md) for executable Python examples, project layout,
 renderer limits, import/edit operations and optional external renderers.
 
+## 用途與曲風
+
+先讀 [用途和音樂方向](references/directions.json)。從內容和使用者要求判斷主要用途，列出哪些聲音要讓位、何時能升高能量，再選曲風。兩個維度能任意搭配，例如直播聊天可用輕放克，遊戲探索可用 Lo-fi，史詩風可用於遊戲或預告。方向只是提示，允許自創與混搭。未指定用途時可省略，避免硬套最近使用的音色。將取捨寫入創作簡報和 Arrangement.intent。評估要符合使用情境，直播要試疊人聲，遊戲需要循環時要連播兩次檢查接點。做不到的項目須明列。
+
 ## Creative freedom
 
 User requirements outrank genre conventions. Choose your own themes, harmonic language,
@@ -127,6 +131,20 @@ verdict 填整體判斷及剩餘問題。所有欄位必填。紀錄表示已評
 
 ## 試作、退回與選版
 
+替新影片配樂時，先取得已完成的無聲影片和依實際影格建立的時間表。依鏡頭、運動峰值、
+字幕與停留點設計動機和節奏，保留片長與畫面。畫面改動後重新核對並配樂。若使用者要求
+以既有音樂驅動畫面或僅製作音樂，遵循該需求。
+
+當環境無法接收音訊且允許略過聆聽，仍要完成兩版。以實際成片的連續分鏡秒數建立 cues，
+每項含 start_sec、end_sec，字幕密集段可加 quiet=true。使用下列技術選版，保留結果。
+
+    from opusmith.project import compare_picture_mixes
+    result = compare_picture_mixes(root, versions, picture=silent_video, cues=cues)
+
+核對輸出畫面雜湊，使用 selected 指向的母帶混音並完整解碼。若沒有可用版本須重新製作。
+報告標示「技術選版，未主觀試聽」。這條路徑不填聽感分數，不套用舊評語，也不把量測當作審美結論。
+能聆聽時依下列流程選版。
+
 製作新配樂或整首重做時，先依需求列出可聽見的判準和禁忌，再試作至少兩個有實質差異的版本。
 改變配器、動機或節奏設計，不把換檔名、改音量當另一版。局部修改、指定只做一版或單純轉檔時遵守原範圍。
 比較時對齊播放響度，記錄差異及方法。配樂需將各版套在同一畫面，另聽最終編碼後的混音。
@@ -147,3 +165,28 @@ decision 填 accept 或 revise。平均至少 8 分、每項至少 7 分且試�
 tie 時針對需求重聽再判斷。revise 時依 revision 修訂，另存新版本，重新渲染、複聽、評分後再比較。
 不可沿用舊分數或為通過而提高評分。若反覆試作後仍無合格版，交代不足並明確標示試作。
 沒有試聽工具或使用舊版無分數紀錄時，保留未驗證狀態，不能宣稱通過。
+
+### 畫面配樂的分軌平衡
+
+先檢查短音、長音和力度變化。避免只用固定泛音長音冒充銅管、把鋸齒波改名為弦樂，
+或在每個畫面重音上重疊底鼓、低音和噪聲。需要柔和起音時可試 chamber，需要顆粒清楚的
+鍵盤聲可試 felt。兩者皆為合成音色。以實際母帶和分軌決定是否保留。
+
+針對有共同分軌的兩版配樂，可在 compare_picture_mixes 傳入 stem_limits。
+例如本次新聞短片的 stem_limits={("theme", "bed"): (-2, 5), ("kick", "bed"): (-12, 1)}。
+鍵是兩個實際軌道 ID，值是整段效果處理後兩軌 RMS 差的目標 dB 範圍。按創作需求調整。
+指定時，超出範圍的 dB 數會加到選版成本，目標響度 ±0.5 LU 內視為相等，留白段的
+RMS 以其他段落的 62% 為比較基準。讀取 candidates 中的 balance 和 excess_db，
+若兩版同樣失衡，先調整樂器、音長、力度或混音再重算。測量無法驗證美感。
+未指定時沿用一般技術選版。可聆聽時，仍需核對成片音軌並依實際聽感修訂。
+
+## 取樣與演奏
+
+以 [Studio](references/studio.md) 的 grand、kit 使用內建 CC0 取樣。先單獨聽高音和伴奏，再逐軌靜音比較。檢查短音是否像提示聲、相近音域是否互相填滿、鼓是否被峰值限制壓得太薄。允許全曲沒有主奏。若前景持續過密，先移除對位、留下完整休止，重做音色後再決定音量。外部音源限使用者信任且有授權的本地音源庫，按專案保存來源與使用紀錄。
+
+## 自由編曲與試作
+
+使用 [Studio](references/studio.md) 時，先做短樂句試聽，再發展段落。新製作可設 production=true。依創作目的選用實錄弦群、雙波表、電子鼓與音色自動化。檢查編曲角色、分組處理、限幅與成片，避免只憑響度選版。既有作品未要求變動時保留原處理鏈。
+使用 [Studio](references/studio.md) 建立自訂編曲，依片長和內容自行選擇節奏、配器、段落和音效。
+使用 opusmith.studio 中的 Arrangement、audition、distinct。試作與正式母帶各自留存，對照量測修訂並檢查實際匯出。
+手寫 Score 和本地資產工作流程仍可使用。受限資料輸入的 Studio 不接收檔案路徑或執行外部程式。

@@ -5,6 +5,7 @@
       "properties": {
         "parameter": {
           "enum": [
+            "morph",
             "gain_db",
             "pan",
             "cutoff_hz",
@@ -119,6 +120,34 @@
           "maximum": 20,
           "minimum": 1,
           "title": "Ratio",
+          "type": "number"
+        },
+        "chorus_mix": {
+          "default": 0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Chorus Mix",
+          "type": "number"
+        },
+        "phaser_mix": {
+          "default": 0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Phaser Mix",
+          "type": "number"
+        },
+        "modulation_hz": {
+          "default": 0.6,
+          "maximum": 12,
+          "minimum": 0.01,
+          "title": "Modulation Hz",
+          "type": "number"
+        },
+        "saturation_db": {
+          "default": 0,
+          "maximum": 24,
+          "minimum": 0,
+          "title": "Saturation Db",
           "type": "number"
         },
         "delay_seconds": {
@@ -240,8 +269,37 @@
     "Patch": {
       "additionalProperties": false,
       "properties": {
+        "morph": {
+          "default": 0.45,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Morph",
+          "type": "number"
+        },
+        "motion": {
+          "default": 0.13,
+          "maximum": 0.5,
+          "minimum": 0,
+          "title": "Motion",
+          "type": "number"
+        },
+        "width": {
+          "default": 0.67,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Width",
+          "type": "number"
+        },
         "engine": {
           "enum": [
+            "prism",
+            "clubkit",
+            "subbass",
+            "sweep",
+            "impact",
+            "bowed",
+            "spiccato",
+            "pizzbass",
             "supersaw",
             "pluck",
             "acid",
@@ -249,6 +307,11 @@
             "reese",
             "pad",
             "fm",
+            "grand",
+            "kit",
+            "drift",
+            "felt",
+            "chamber",
             "additive",
             "wavetable",
             "kick",
@@ -435,6 +498,19 @@
           "title": "Role",
           "type": "string"
         },
+        "bus": {
+          "default": "auto",
+          "enum": [
+            "auto",
+            "drums",
+            "bass",
+            "front",
+            "music",
+            "bypass"
+          ],
+          "title": "Bus",
+          "type": "string"
+        },
         "program": {
           "default": 0,
           "maximum": 127,
@@ -549,6 +625,11 @@
       "title": "Format Version",
       "type": "integer"
     },
+    "production": {
+      "default": false,
+      "title": "Production",
+      "type": "boolean"
+    },
     "title": {
       "minLength": 1,
       "title": "Title",
@@ -594,6 +675,12 @@
       "minimum": 0,
       "title": "Seed",
       "type": "integer"
+    },
+    "purpose": {
+      "default": "",
+      "maxLength": 60,
+      "title": "Purpose",
+      "type": "string"
     },
     "genres": {
       "items": {
